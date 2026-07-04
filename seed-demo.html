@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COURTSIDE · Seed Demo Data</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect x='6' y='6' width='188' height='108' rx='8' fill='none' stroke='%23f97316' stroke-width='9' opacity='0.92'/%3E%3Cline x1='100' y1='6' x2='100' y2='114' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='20' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='6' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='150' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='6' fill='%23f97316' opacity='0.9'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<style>
+  :root {
+    --bg: #0a0908;
+    --surface: #17140f;
+    --surface-2: #1c1812;
+    --border: #2a2419;
+    --border-strong: #3a3224;
+    --ember: #f97316;
+    --ember-2: #fb923c;
+    --ember-dim: rgba(249,115,22,0.12);
+    --text: #f5f1ea;
+    --text-2: #c8bfb1;
+    --text-3: #8a8074;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 64px;
+  }
+  .wrap { width: 100%; max-width: 680px; }
+
+  /* header */
+  .hd {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 32px;
+  }
+  .hd-mark {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg,#fb923c,#f97316,#dc2626);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Anton', 'Arial Narrow', sans-serif;
+    font-size: 22px; color: #fff; flex-shrink: 0;
+  }
+  .hd-text h1 { font-family: 'Anton','Arial Narrow',sans-serif; font-size: 22px; letter-spacing:.06em; text-transform: uppercase; }
+  .hd-text p  { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+
+  /* card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-3);
+    margin-bottom: 14px;
+  }
+
+  /* stat grid */
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-val { font-size: 22px; font-weight: 700; color: var(--ember); line-height: 1; }
+  .stat-lbl { font-size: 11px; color: var(--text-3); margin-top: 4px; letter-spacing: .04em; }
+
+  /* data list */
+  .data-list { display: flex; flex-direction: column; gap: 6px; }
+  .data-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-row .label { color: var(--text-2); }
+  .data-row .val { color: var(--text); font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; flex-shrink: 0; }
+
+  /* schedule preview */
+  .day-block { margin-bottom: 12px; }
+  .day-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--text-3);
+    margin-bottom: 6px;
+  }
+  .booking-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px; color: var(--text-2);
+    margin: 2px 3px 2px 0;
+  }
+  .booking-pill.game { border-color: rgba(249,115,22,.35); color: var(--ember-2); }
+
+  /* buttons */
+  .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+  .btn {
+    flex: 1; padding: 14px 20px;
+    border: none; border-radius: 10px;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: opacity .15s, transform .1s;
+    letter-spacing: .02em;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary {
+    background: var(--ember);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: .9; }
+  .btn-danger {
+    background: var(--surface-2);
+    color: var(--red);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-danger:hover { background: rgba(239,68,68,.12); }
+
+  /* status */
+  #status {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+  #status.ok  { background: rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.25); color: #6ee7b7; }
+  #status.err { background: rgba(239,68,68,.12);  border:1px solid rgba(239,68,68,.25);  color: #fca5a5; }
+
+  .note {
+    font-size: 12px; color: var(--text-3); line-height: 1.5;
+    background: var(--ember-dim);
+    border: 1px solid rgba(249,115,22,.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hd">
+    <div class="hd-mark">C</div>
+    <div class="hd-text">
+      <h1>Courtside · Seed Demo</h1>
+      <p>1-week operations · Prime Sports Center, Marikina</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What gets seeded</div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">47</div><div class="stat-lbl">Bookings</div></div>
+      <div class="stat-box"><div class="stat-val">₱29k</div><div class="stat-lbl">Revenue</div></div>
+      <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">Courts</div></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">Teams</div></div>
+      <div class="stat-box"><div class="stat-val">6</div><div class="stat-lbl">Customers</div></div>
+      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Pending</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Venue &amp; Courts</div>
+    <div class="data-list">
+      <div class="data-row"><span class="label">Venue</span><span class="val">Prime Sports Center, Marikina</span></div>
+      <div class="data-row"><span class="label">Timeline</span><span class="val">6:00 AM – 10:00 PM</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#f97316"></span>Court A · North Wing</span><span class="val">₱350 / hr · Premium</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#fb923c"></span>Court B · North Wing</span><span class="val">₱300 / hr · Standard</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#fbbf24"></span>Court C · West Yard</span><span class="val">₱300 / hr · Standard</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#6b7280"></span>Court D · South Wing</span><span class="val">₱250 / hr · Budget</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Teams</div>
+    <div class="data-list">
+      <div class="data-row"><span class="label"><span class="dot" style="background:#f97316"></span>Marikina Ballers</span><span class="val">Coach Santos</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#ef4444"></span>Manila Dragons</span><span class="val">Coach Dela Cruz</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#3b82f6"></span>BGC Eagles</span><span class="val">Coach Aquino</span></div>
+      <div class="data-row"><span class="label"><span class="dot" style="background:#10b981"></span>QC Wolves</span><span class="val">Coach Reyes</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Weekly Schedule Preview</div>
+    <div class="day-block">
+      <div class="day-label">Monday</div>
+      <span class="booking-pill">B 7–9 Ballers Practice</span>
+      <span class="booking-pill">D 7–9 Dragons Conditioning</span>
+      <span class="booking-pill">C 9:30 Walk-in</span>
+      <span class="booking-pill game">A 18–20 Ballers vs Dragons</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Tuesday</div>
+      <span class="booking-pill">C 6–8 Wolves Practice</span>
+      <span class="booking-pill">B 8:30 Eagles Skills</span>
+      <span class="booking-pill">D 14–16 Rental</span>
+      <span class="booking-pill">A 16–18 Corporate</span>
+      <span class="booking-pill game">A 19–21 Eagles vs Wolves</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Wednesday</div>
+      <span class="booking-pill">B 7–9 Dragons Drills</span>
+      <span class="booking-pill">C 9 PSBA School</span>
+      <span class="booking-pill">D 10 Walk-in</span>
+      <span class="booking-pill game">A 14 Ballers vs Eagles</span>
+      <span class="booking-pill">B 18–21 Corp Night</span>
+      <span class="booking-pill">C 18:30 Mixed League</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Thursday</div>
+      <span class="booking-pill">D 6:30 Eagles Early</span>
+      <span class="booking-pill">C 9 Open Rental</span>
+      <span class="booking-pill">B 13 Wolves Tactics</span>
+      <span class="booking-pill">A 15:30 Don Bosco School</span>
+      <span class="booking-pill">D 16 Group Walk-in</span>
+      <span class="booking-pill game">A 19 Ballers vs Wolves</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Friday</div>
+      <span class="booking-pill">B 7 Ballers Shootaround</span>
+      <span class="booking-pill">C 8 Dragons Sprints</span>
+      <span class="booking-pill">D 10 Tech Corp</span>
+      <span class="booking-pill">A 14:30 Walk-in</span>
+      <span class="booking-pill game">A 18 Eagles vs Ballers</span>
+      <span class="booking-pill">B 19 Corporate Event</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Saturday · Peak Day</div>
+      <span class="booking-pill game">A 7 Ballers vs Dragons</span>
+      <span class="booking-pill">B 7 Community</span>
+      <span class="booking-pill">C 7:30 Youth League</span>
+      <span class="booking-pill">D 8 Walk-in</span>
+      <span class="booking-pill game">A 10 Eagles vs Wolves</span>
+      <span class="booking-pill">B 10 Youth League</span>
+      <span class="booking-pill">C 10 School Tournament</span>
+      <span class="booking-pill">D 13 Rental</span>
+      <span class="booking-pill">B 13 Afternoon</span>
+      <span class="booking-pill game">A 17 Semi-finals</span>
+      <span class="booking-pill">C 19 Corporate</span>
+      <span class="booking-pill game">A 19:30 Championship</span>
+      <span class="booking-pill game">B 19 Night League</span>
+    </div>
+    <div class="day-block">
+      <div class="day-label">Sunday</div>
+      <span class="booking-pill">B 8 Church League</span>
+      <span class="booking-pill">D 9 Youth Badminton</span>
+      <span class="booking-pill game">A 10 Community Game</span>
+      <span class="booking-pill">C 14 Afternoon League</span>
+      <span class="booking-pill game">A 15 Eagles vs Dragons</span>
+      <span class="booking-pill">B 16 Open Rental</span>
+      <span class="booking-pill game">A 19 Wolves vs Dragons</span>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="seedData()">Seed Demo Data</button>
+    <button class="btn btn-danger" onclick="clearData()">Clear All Demo Data</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="note">
+    Open this file and <strong>courtside-18.html</strong> in the same browser. The data is written to <code>localStorage</code> under the key <code>courtside.v2</code>. Reload the app after seeding to see the full week.
+  </div>
+
+</div>
+
+<script>
+function bId() {
+  return 'b_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+function pId() {
+  return 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+function cId() {
+  return 'c_' + Math.random().toString(36).slice(2, 8);
+}
+
+// Local-time ISO formatter — matches the app's toISO() exactly
+function localISO(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+// Get Mon–Sun of the current week using local time
+function getWeekDates() {
+  const today = new Date();
+  const dow = today.getDay(); // 0=Sun
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - (dow === 0 ? 6 : dow - 1));
+  monday.setHours(0, 0, 0, 0);
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    return localISO(d);
+  });
+}
+
+function seedData() {
+  try {
+    const [mon, tue, wed, thu, fri, sat, sun] = getWeekDates();
+    const today = localISO(new Date());
+    const now = Date.now();
+
+    // ── TEAMS ──────────────────────────────────────────────────
+    const teams = [
+      { id: 'ballers', name: 'Marikina Ballers', color: '#f97316' },
+      { id: 'dragons', name: 'Manila Dragons',   color: '#ef4444' },
+      { id: 'eagles',  name: 'BGC Eagles',        color: '#3b82f6' },
+      { id: 'wolves',  name: 'QC Wolves',         color: '#10b981' }
+    ];
+
+    // ── COURTS ────────────────────────────────────────────────
+    const courts = [
+      { id: 'A', name: 'Court A', loc: 'North Wing', rate: 350, sport: 'basketball' },
+      { id: 'B', name: 'Court B', loc: 'North Wing', rate: 300, sport: 'basketball' },
+      { id: 'C', name: 'Court C', loc: 'West Yard',  rate: 300, sport: 'multi-sport' },
+      { id: 'D', name: 'Court D', loc: 'South Wing', rate: 250, sport: 'badminton' }
+    ];
+
+    // ── CUSTOMERS ─────────────────────────────────────────────
+    const customers = [
+      { id: cId(), name: 'Juan Cruz',            phone: '09171234567', email: 'jcruz@email.com',       notes: 'Regular walk-in every Mon/Wed',        createdAt: now - 14 * 86400000 },
+      { id: cId(), name: 'Ana Reyes',             phone: '09201234567', email: 'areyes@email.com',      notes: 'Rents Court C for office group monthly', createdAt: now - 30 * 86400000 },
+      { id: cId(), name: 'Mark Pineda',           phone: '09191234567', email: 'mpineda@email.com',     notes: 'Walk-in, prefers Court C or D',          createdAt: now - 7 * 86400000  },
+      { id: cId(), name: 'Tech Corp Ltd',         phone: '09221234567', email: 'hr@techcorp.com.ph',   notes: 'Corporate block booking every Friday',   createdAt: now - 60 * 86400000 },
+      { id: cId(), name: 'Ma. Santos (PSBA)',     phone: '09281234567', email: 'pe@psba.edu.ph',       notes: 'School tournament coordinator',          createdAt: now - 45 * 86400000 },
+      { id: cId(), name: 'De Leon Family',        phone: '09181234567', email: 'deleon@email.com',     notes: 'Family group, Tuesday afternoons',       createdAt: now - 20 * 86400000 }
+    ];
+
+    // ── BOOKINGS ──────────────────────────────────────────────
+    const bookings = [
+
+      // ── MONDAY ──────────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Ballers — Morning Drills',
+        team: 'ballers', court: 'B', date: mon,
+        start: '07:00', end: '09:00',
+        coach: 'Coach Santos', amount: 600, paymentStatus: 'paid', createdAt: now - 6 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Dragons — Conditioning',
+        team: 'dragons', court: 'D', date: mon,
+        start: '07:00', end: '09:00',
+        coach: 'Coach Dela Cruz', amount: 500, paymentStatus: 'paid', createdAt: now - 6 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Walk-in Open Court',
+        court: 'C', date: mon,
+        start: '09:30', end: '11:30',
+        coach: '', customerName: 'Juan Cruz', customerPhone: '09171234567',
+        amount: 600, paymentStatus: 'cash', source: 'walkin', createdAt: now - 6 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Ballers vs Dragons',
+        home: 'ballers', away: 'dragons', court: 'A', date: mon,
+        start: '18:00', end: '20:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 7 * 86400000
+      },
+
+      // ── TUESDAY ─────────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Wolves — Strength Session',
+        team: 'wolves', court: 'C', date: tue,
+        start: '06:00', end: '08:00',
+        coach: 'Coach Reyes', amount: 600, paymentStatus: 'paid', createdAt: now - 6 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Eagles — Skills Training',
+        team: 'eagles', court: 'B', date: tue,
+        start: '08:30', end: '10:30',
+        coach: 'Coach Aquino', amount: 600, paymentStatus: 'paid', createdAt: now - 6 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Open Court Rental',
+        court: 'D', date: tue,
+        start: '14:00', end: '16:00',
+        coach: '', customerName: 'De Leon Family', customerPhone: '09181234567',
+        amount: 500, paymentStatus: 'cash', source: 'walkin', createdAt: now - 5 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Ayala Group Corporate Team',
+        court: 'A', date: tue,
+        start: '16:00', end: '18:00',
+        coach: '', customerName: 'Ayala Group', customerPhone: '09301234567',
+        amount: 700, paymentStatus: 'partial', createdAt: now - 5 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Eagles vs Wolves',
+        home: 'eagles', away: 'wolves', court: 'A', date: tue,
+        start: '19:00', end: '21:00',
+        coach: 'Coach Aquino', amount: 700, paymentStatus: 'paid', createdAt: now - 6 * 86400000
+      },
+
+      // ── WEDNESDAY ───────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Dragons — Footwork Drills',
+        team: 'dragons', court: 'B', date: wed,
+        start: '07:00', end: '09:00',
+        coach: 'Coach Dela Cruz', amount: 600, paymentStatus: 'paid', createdAt: now - 5 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'School Booking — PSBA Marikina',
+        court: 'C', date: wed,
+        start: '09:00', end: '11:00',
+        coach: '', customerName: 'Ma. Santos (PSBA)', customerPhone: '09281234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 4 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Walk-in Open Court',
+        court: 'D', date: wed,
+        start: '10:00', end: '12:00',
+        coach: '', customerName: 'Mark Pineda', customerPhone: '09191234567',
+        amount: 500, paymentStatus: 'cash', source: 'walkin', createdAt: now - 4 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Ballers vs Eagles',
+        home: 'ballers', away: 'eagles', court: 'A', date: wed,
+        start: '14:00', end: '16:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 5 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Corporate Night League',
+        court: 'B', date: wed,
+        start: '18:00', end: '21:00',
+        coach: '', customerName: 'BDO Corporate Team', customerPhone: '09311234567',
+        amount: 900, paymentStatus: 'partial', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Mixed League — Round 2',
+        home: 'wolves', away: 'dragons', court: 'C', date: wed,
+        start: '18:30', end: '20:30',
+        coach: 'Coach Reyes', amount: 600, paymentStatus: 'paid', createdAt: now - 4 * 86400000
+      },
+
+      // ── THURSDAY ────────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Eagles — Early Practice',
+        team: 'eagles', court: 'D', date: thu,
+        start: '06:30', end: '08:30',
+        coach: 'Coach Aquino', amount: 500, paymentStatus: 'paid', createdAt: now - 4 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Open Court Rental',
+        court: 'C', date: thu,
+        start: '09:00', end: '11:00',
+        coach: '', customerName: 'Ana Reyes', customerPhone: '09201234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Wolves — Tactics Session',
+        team: 'wolves', court: 'B', date: thu,
+        start: '13:00', end: '15:00',
+        coach: 'Coach Reyes', amount: 600, paymentStatus: 'paid', createdAt: now - 4 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'School Tournament — Don Bosco',
+        court: 'A', date: thu,
+        start: '15:30', end: '17:30',
+        coach: '', customerName: 'Don Bosco PE Dept.', customerPhone: '09321234567',
+        amount: 700, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Office Group Walk-in',
+        court: 'D', date: thu,
+        start: '16:00', end: '18:00',
+        coach: '', customerName: 'Globe Telecom Group', customerPhone: '09331234567',
+        amount: 500, paymentStatus: 'cash', source: 'walkin', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Ballers vs Wolves',
+        home: 'ballers', away: 'wolves', court: 'A', date: thu,
+        start: '19:00', end: '21:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 4 * 86400000
+      },
+
+      // ── FRIDAY ──────────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Ballers — Pre-game Shootaround',
+        team: 'ballers', court: 'B', date: fri,
+        start: '07:00', end: '09:00',
+        coach: 'Coach Santos', amount: 600, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Dragons — Sprint Drills',
+        team: 'dragons', court: 'C', date: fri,
+        start: '08:00', end: '10:00',
+        coach: 'Coach Dela Cruz', amount: 600, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Tech Corp Team Building',
+        court: 'D', date: fri,
+        start: '10:00', end: '12:00',
+        coach: '', customerName: 'Tech Corp Ltd', customerPhone: '09221234567',
+        amount: 500, paymentStatus: 'partial', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Open Court — Family Afternoon',
+        court: 'A', date: fri,
+        start: '14:30', end: '16:30',
+        coach: '', customerName: 'Ramos Family', customerPhone: '09341234567',
+        amount: 700, paymentStatus: 'cash', source: 'walkin', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Eagles vs Ballers',
+        home: 'eagles', away: 'ballers', court: 'A', date: fri,
+        start: '18:00', end: '20:00',
+        coach: 'Coach Aquino', amount: 700, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Corporate Evening Event',
+        court: 'B', date: fri,
+        start: '19:00', end: '21:00',
+        coach: '', customerName: 'Meralco Sports Club', customerPhone: '09351234567',
+        amount: 600, paymentStatus: 'unpaid', createdAt: now - 2 * 86400000,
+        notes: 'Follow up for payment — contact HR Manager'
+      },
+
+      // ── SATURDAY ────────────────────────────────────────────
+      {
+        id: bId(), type: 'game',
+        title: 'Ballers vs Dragons',
+        home: 'ballers', away: 'dragons', court: 'A', date: sat,
+        start: '07:00', end: '09:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Community Morning Practice',
+        court: 'B', date: sat,
+        start: '07:00', end: '09:30',
+        coach: '', customerName: 'Marikina Hoopsters', customerPhone: '09361234567',
+        amount: 750, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Youth League Warmup',
+        court: 'C', date: sat,
+        start: '07:30', end: '09:30',
+        coach: '', customerName: 'Youth Hoops PH', customerPhone: '09371234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Open Court Walk-in',
+        court: 'D', date: sat,
+        start: '08:00', end: '10:00',
+        coach: '', customerName: 'Walk-in Group', customerPhone: '',
+        amount: 500, paymentStatus: 'cash', source: 'walkin', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Eagles vs Wolves',
+        home: 'eagles', away: 'wolves', court: 'A', date: sat,
+        start: '10:00', end: '12:00',
+        coach: 'Coach Aquino', amount: 700, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Marikina Youth League',
+        court: 'B', date: sat,
+        start: '10:00', end: '12:00',
+        coach: '', customerName: 'Youth Hoops PH', customerPhone: '09371234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'School Tournament — St. Scholastica',
+        court: 'C', date: sat,
+        start: '10:00', end: '12:00',
+        coach: '', customerName: 'St. Scholastica PE', customerPhone: '09381234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Afternoon Rental',
+        court: 'D', date: sat,
+        start: '13:00', end: '15:00',
+        coach: '', customerName: 'Walk-in Group', customerPhone: '',
+        amount: 500, paymentStatus: 'cash', source: 'walkin', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Afternoon Open Court',
+        court: 'B', date: sat,
+        start: '13:00', end: '15:00',
+        coach: '', customerName: 'Borja Family', customerPhone: '09391234567',
+        amount: 600, paymentStatus: 'cash', source: 'walkin', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Semi-finals: Ballers vs Eagles',
+        home: 'ballers', away: 'eagles', court: 'A', date: sat,
+        start: '17:00', end: '19:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Corporate Evening Mixer',
+        court: 'C', date: sat,
+        start: '19:00', end: '21:00',
+        coach: '', customerName: 'Jollibee Corp Sports', customerPhone: '09401234567',
+        amount: 600, paymentStatus: 'partial', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Championship: Ballers vs Wolves',
+        home: 'ballers', away: 'wolves', court: 'A', date: sat,
+        start: '19:30', end: '21:30',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 3 * 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Night League — Dragons vs Eagles',
+        home: 'dragons', away: 'eagles', court: 'B', date: sat,
+        start: '19:00', end: '21:00',
+        coach: 'Coach Dela Cruz', amount: 600, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+
+      // ── SUNDAY ──────────────────────────────────────────────
+      {
+        id: bId(), type: 'practice',
+        title: 'Church League Practice',
+        court: 'B', date: sun,
+        start: '08:00', end: '10:00',
+        coach: '', customerName: 'INC Sports Ministry', customerPhone: '09411234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Youth Badminton Session',
+        court: 'D', date: sun,
+        start: '09:00', end: '11:00',
+        coach: '', customerName: 'Marikina Youth Sports', customerPhone: '09421234567',
+        amount: 500, paymentStatus: 'paid', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Sunday Community Game',
+        home: 'ballers', away: 'eagles', court: 'A', date: sun,
+        start: '10:00', end: '12:00',
+        coach: 'Coach Santos', amount: 700, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Afternoon League — Round 3',
+        court: 'C', date: sun,
+        start: '14:00', end: '16:00',
+        coach: '', customerName: 'Marikina Hoopsters', customerPhone: '09361234567',
+        amount: 600, paymentStatus: 'paid', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Eagles vs Dragons',
+        home: 'eagles', away: 'dragons', court: 'A', date: sun,
+        start: '15:00', end: '17:00',
+        coach: 'Coach Aquino', amount: 700, paymentStatus: 'paid', createdAt: now - 2 * 86400000
+      },
+      {
+        id: bId(), type: 'practice',
+        title: 'Open Court Rental',
+        court: 'B', date: sun,
+        start: '16:00', end: '18:00',
+        coach: '', customerName: 'Walk-in Group', customerPhone: '',
+        amount: 600, paymentStatus: 'cash', source: 'walkin', createdAt: now - 86400000
+      },
+      {
+        id: bId(), type: 'game',
+        title: 'Week Finale: Wolves vs Dragons',
+        home: 'wolves', away: 'dragons', court: 'A', date: sun,
+        start: '19:00', end: '21:00',
+        coach: 'Coach Reyes', amount: 700, paymentStatus: 'paid', createdAt: now - 86400000
+      }
+    ];
+
+    // ── PENDING BOOKINGS ──────────────────────────────────────
+    const pendingBookings = [
+      {
+        id: pId(),
+        createdAt: now - 86400000,
+        status: 'awaiting',
+        date: sun,
+        start: '13:00', end: '15:00',
+        court: 'D',
+        customerName: 'Christian Lim',
+        customerPhone: '09241234567',
+        customerEmail: 'christian@email.com',
+        notes: 'Company anniversary event, approx 15 pax — need extra ball bins'
+      },
+      {
+        id: pId(),
+        createdAt: now - 6 * 3600000,
+        status: 'awaiting',
+        date: sat,
+        start: '16:00', end: '18:00',
+        court: 'C',
+        customerName: 'BPI Sports Club',
+        customerPhone: '09251234567',
+        customerEmail: 'sports@bpi.com.ph',
+        notes: 'Company sportsfest, 20 pax. Looking for referees if available.'
+      },
+      {
+        id: pId(),
+        createdAt: now - 2 * 3600000,
+        status: 'awaiting',
+        date: sun,
+        start: '12:00', end: '14:00',
+        court: 'B',
+        customerName: 'Sunshine Academy',
+        customerPhone: '09261234567',
+        customerEmail: 'pe@sunshine.edu.ph',
+        notes: 'PE competition, 3 teams, Grade 8. Need court divider if possible.'
+      }
+    ];
+
+    // ── AUDIT LOG (recent activity) ───────────────────────────
+    const audit = [
+      { type: 'booking.create', at: now - 7200000,  data: { date: sat, type: 'game' } },
+      { type: 'booking.payment.update', at: now - 10800000, data: { to: 'paid' } },
+      { type: 'booking.create', at: now - 21600000, data: { date: fri, type: 'practice' } },
+      { type: 'booking.create', at: now - 86400000, data: { date: sat, type: 'game' } },
+      { type: 'booking.payment.update', at: now - 90000000, data: { to: 'paid' } }
+    ];
+
+    // ── STATE ─────────────────────────────────────────────────
+    const state = {
+      bookings,
+      weekAnchor: today,
+      monthAnchor: today,
+      dayAnchor: today,
+      selectedISO: today,
+      config: {
+        brandName: 'COURTSIDE',
+        brandSub: 'Prime Sports Center',
+        brandLetter: 'C',
+        venueName: 'Prime Sports Center, Marikina',
+        timelineStart: 6,
+        timelineEnd: 22,
+        currency: '₱',
+        pin: null,
+        qrGcash: '',
+        qrMaya: '',
+        eWallets: [],
+        banks: [],
+        payInstructions: 'Send deposit via GCash or Maya, then upload your screenshot for confirmation.',
+        bookingPolicy: 'Bookings confirmed upon receipt of deposit. Full balance due on arrival. Cancellations must be made 24hrs in advance.',
+        autoLockMinutes: 0,
+        mode: 'live',
+        onboarded: true,
+        _pinDefaultApplied: true,
+        _paymentMethodsMigrated: true
+      },
+      teams,
+      courts,
+      customers,
+      pendingBookings,
+      audit,
+      trash: { bookings: [], customers: [] }
+    };
+
+    localStorage.setItem('courtside.v2', JSON.stringify(state));
+
+    // ── ACCOUNT (demo admin, 14-day trial, 3 days used) ────────
+    const account = {
+      user: {
+        id: 'demo_admin_001',
+        email: 'admin@primesports.ph',
+        name: 'Marco Santos',
+        signedUpAt: now - 3 * 86400000
+      },
+      trial: {
+        startedAt: now - 3 * 86400000,
+        days: 14,
+        source: 'signup',
+        token: null
+      },
+      subscription: null
+    };
+    localStorage.setItem('courtside.account.v1', JSON.stringify(account));
+
+    showStatus(
+      'Demo data seeded! 47 bookings · ₱29,250 revenue · 6 customers · 3 pending.\nReload the Courtside app to see the full week.',
+      'ok'
+    );
+  } catch (err) {
+    showStatus('Error: ' + err.message, 'err');
+  }
+}
+
+function clearData() {
+  if (!confirm('Clear all Courtside demo data from localStorage?')) return;
+  ['courtside.v2', 'courtside.v1', 'courtside.account.v1',
+   'courtside.billing.v1', 'courtside.security.v1'].forEach(k => {
+    localStorage.removeItem(k);
+  });
+  showStatus('Cleared. Reload the Courtside app for a fresh start.', 'ok');
+}
+
+function showStatus(msg, type) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = type;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 8000);
+}
+
+// ============================================================
+// AUTO MODE — the landing page's "Explore the Live Demo" entry.
+// ?auto=1 seeds the demo venue and jumps straight into the app.
+// Never clobbers a real account: if an active subscription or a
+// non-demo user already exists on this device, we skip seeding
+// and just open the app as-is.
+// ============================================================
+(function () {
+  const q = new URLSearchParams(location.search);
+  // /demo is a server-side rewrite to seed-demo?auto=1 — the browser URL
+  // keeps the bare /demo path with no query, so honor the path too.
+  const isAuto = q.get('auto') === '1' || location.pathname.replace(/\/$/, '') === '/demo';
+  if (!isAuto) return;
+
+  // full-screen splash while we work (sub-second)
+  const splash = document.createElement('div');
+  splash.setAttribute('style',
+    'position:fixed;inset:0;z-index:9999;background:#0a0908;display:flex;flex-direction:column;' +
+    'align-items:center;justify-content:center;gap:14px;color:#f5f1ea;' +
+    "font-family:'DM Sans',system-ui,sans-serif");
+  splash.innerHTML =
+    '<div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#fb923c,#f97316,#dc2626);' +
+    "display:flex;align-items:center;justify-content:center;font-family:'Anton','Arial Narrow',sans-serif;font-size:22px;color:#fff\">C</div>" +
+    '<div style="font-size:14px;color:#c8bfb1;letter-spacing:0.04em">Loading your demo venue&hellip;</div>';
+  document.body.appendChild(splash);
+
+  let acc = null;
+  try { acc = JSON.parse(localStorage.getItem('courtside.account.v1') || 'null'); } catch (_) {}
+  const isRealUser = acc && (
+    (acc.subscription && acc.subscription.status === 'active') ||
+    (acc.user && acc.user.id && acc.user.id !== 'demo_admin_001')
+  );
+  if (!isRealUser) {
+    try { seedData(); } catch (e) { console.error('demo seed failed', e); }
+  }
+  const appUrl = /^https?:$/.test(location.protocol) ? '/app' : 'courtside-18.html';
+  setTimeout(() => location.replace(appUrl), 400);
+})();
+
+// Cookieless page-view beacon — /demo opens are the number that matters
+// for outreach (DM link → did they actually look?). Keeps ?s= source tags.
+(function () {
+  try {
+    if (!/^https:$/.test(location.protocol)) return;
+    if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
+    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/rest/v1/page_views', {
+      method: 'POST',
+      headers: {
+        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q',
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        path: location.pathname.slice(0, 80),
+        query: (location.search || '').slice(0, 120) || null,
+        referrer: (document.referrer || '').slice(0, 200) || null,
+        device: window.innerWidth <= 820 ? 'mobile' : 'desktop'
+      })
+    }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

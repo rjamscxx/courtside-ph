@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Reset Password · COURTSIDE</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<style>
+  :root {
+    --bg: #0a0908; --surface: #17140f; --border: #2a2419; --border-strong: #3a3224;
+    --ember: #f97316; --ember-2: #fb923c; --text: #f5f1ea; --text-2: #c8bfb1;
+    --text-3: #8a8074; --green: #10b981; --red: #ef4444;
+    --mono: ui-monospace, 'Cascadia Code', Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .card {
+    width: min(420px, 100%); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 16px; padding: 34px 30px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .brand svg { width: 46px; height: auto; color: var(--ember); }
+  .brand .n { font-weight: 800; font-size: 16px; letter-spacing: 0.04em; }
+  .brand .s { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-3); margin-top: 2px; }
+  h1 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  p.sub { font-size: 13.5px; color: var(--text-2); line-height: 1.6; margin-bottom: 20px; }
+  label { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: inherit; font-size: 15px; outline: none;
+  }
+  input:focus { border-color: var(--ember); }
+  button {
+    width: 100%; margin-top: 18px; padding: 13px 18px; border: none; border-radius: 10px;
+    background: var(--ember); color: #fff; font-family: inherit; font-weight: 700;
+    font-size: 14px; letter-spacing: 0.03em; cursor: pointer;
+  }
+  button:hover { background: #ea580c; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #msg { font-size: 12.5px; margin-top: 12px; min-height: 17px; line-height: 1.5; }
+  #msg.err { color: var(--red); }
+  #msg.ok  { color: var(--green); }
+  a.back { display: inline-block; margin-top: 16px; font-size: 12.5px; color: var(--text-3); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+      <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+      <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+      <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+      <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+      <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.9"/>
+    </svg>
+    <div>
+      <div class="n">COURTSIDE</div>
+      <div class="s">Court Scheduler</div>
+    </div>
+  </div>
+
+  <div id="formWrap">
+    <h1>Set a new password</h1>
+    <p class="sub">Choose a new password for your Courtside account. You'll use it to sign in on all your devices.</p>
+    <label for="pw1">New password</label>
+    <input id="pw1" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" />
+    <label for="pw2">Repeat it</label>
+    <input id="pw2" type="password" minlength="6" autocomplete="new-password" placeholder="Same password again" />
+    <button id="go" onclick="doReset()">Update Password</button>
+    <div id="msg" role="alert"></div>
+  </div>
+
+  <div id="doneWrap" style="display:none">
+    <h1>Password updated ✓</h1>
+    <p class="sub">You're set. Sign in with your new password — your venue data is exactly where you left it.</p>
+    <button onclick="location.href='/app'">Open Courtside</button>
+  </div>
+
+  <a class="back" href="/">← courtside-ph.vercel.app</a>
+</div>
+
+<script>
+'use strict';
+var SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
+var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+
+// Supabase recovery links land here with #access_token=...&type=recovery
+var params = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+var token = params.get('access_token');
+var msg = document.getElementById('msg');
+
+if (!token) {
+  msg.className = 'err';
+  msg.textContent = 'This reset link is missing or expired. Request a new one from the app’s Sign In screen ("Forgot password?").';
+  document.getElementById('go').disabled = true;
+}
+// keep the token out of the address bar / history
+try { history.replaceState({}, '', location.pathname); } catch (_) {}
+
+function doReset() {
+  var p1 = document.getElementById('pw1').value;
+  var p2 = document.getElementById('pw2').value;
+  msg.className = ''; msg.textContent = '';
+  if (p1.length < 6) { msg.className = 'err'; msg.textContent = 'Password must be at least 6 characters.'; return; }
+  if (p1 !== p2)     { msg.className = 'err'; msg.textContent = 'The two passwords don’t match.'; return; }
+  var btn = document.getElementById('go');
+  btn.disabled = true; btn.textContent = 'Updating…';
+  fetch(SB_URL + '/auth/v1/user', {
+    method: 'PUT',
+    headers: { apikey: SB_ANON, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: p1 })
+  }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    .then(function (res) {
+      if (!res.ok) {
+        btn.disabled = false; btn.textContent = 'Update Password';
+        msg.className = 'err';
+        msg.textContent = res.j.msg || res.j.error_description || 'This link has expired — request a fresh one from the Sign In screen.';
+        return;
+      }
+      document.getElementById('formWrap').style.display = 'none';
+      document.getElementById('doneWrap').style.display = '';
+    })
+    .catch(function () {
+      btn.disabled = false; btn.textContent = 'Update Password';
+      msg.className = 'err'; msg.textContent = 'Network error — try again.';
+    });
+}
+
+// page-view beacon (cookieless)
+(function () {
+  try {
+    if (!/^https:$/.test(location.protocol)) return;
+    fetch(SB_URL + '/rest/v1/page_views', {
+      method: 'POST',
+      headers: { apikey: SB_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ path: '/reset', query: null, referrer: (document.referrer || '').slice(0, 200) || null,
+        device: window.innerWidth <= 820 ? 'mobile' : 'desktop' })
+    }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

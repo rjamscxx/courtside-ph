@@ -1,0 +1,3292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<!-- === Primary SEO === -->
+<title>COURTSIDE — Stop Losing Bookings. Run Your Court Like a Pro.</title>
+<meta name="description" content="The booking system Philippine sports venues use to eliminate double bookings, automate payments, and reclaim hours every week. Free 14-day trial — no credit card." />
+<meta name="keywords" content="court booking system, court reservation Philippines, sports venue booking, basketball court booking, pickleball booking, badminton court reservation, GCash booking, online court reservation" />
+<meta name="author" content="COURTSIDE" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#f97316" />
+
+<!-- ⚠ Replace https://courtside-ph.vercel.app with your live URL after deploy -->
+<link rel="canonical" href="https://courtside-ph.vercel.app/" />
+
+<!-- === Open Graph (Facebook, Messenger, WhatsApp, LinkedIn) === -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="COURTSIDE" />
+<meta property="og:title" content="COURTSIDE — Stop Losing Bookings. Run Your Court Like a Pro." />
+<meta property="og:description" content="The booking system Philippine sports venues use to eliminate double bookings, automate payments, and reclaim hours every week. Free 14-day trial." />
+<meta property="og:url" content="https://courtside-ph.vercel.app/" />
+<meta property="og:image" content="https://courtside-ph.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="COURTSIDE — Premium court booking system for Philippine sports venues" />
+<meta property="og:locale" content="en_PH" />
+
+<!-- === Twitter / X Card === -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="COURTSIDE — Stop Losing Bookings. Run Your Court Like a Pro." />
+<meta name="twitter:description" content="The booking system Philippine sports venues use to eliminate double bookings, automate payments, and reclaim hours every week." />
+<meta name="twitter:image" content="https://courtside-ph.vercel.app/og-image.png" />
+<meta name="twitter:image:alt" content="COURTSIDE — Premium court booking system" />
+
+<!-- === Favicon (inline SVG of the court logo — works on modern browsers) === -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect x='6' y='6' width='188' height='108' rx='8' fill='none' stroke='%23f97316' stroke-width='9' opacity='0.92'/%3E%3Cline x1='100' y1='6' x2='100' y2='114' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='20' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='6' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='150' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='6' fill='%23f97316' opacity='0.9'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+<!-- === Structured data — Organization + SoftwareApplication (Schema.org) === -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "COURTSIDE",
+      "url": "https://courtside-ph.vercel.app/",
+      "logo": "https://courtside-ph.vercel.app/og-image.png",
+      "email": "rjamscxx@gmail.com",
+      "areaServed": "PH",
+      "description": "Court booking and venue management software for Philippine sports venues."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "COURTSIDE",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web (PWA)",
+      "description": "Premium court reservation and venue management system for Philippine sports venues. Eliminates double bookings, automates payment tracking, manages customer CRM.",
+      "offers": [
+        { "@type": "Offer", "name": "Monthly", "price": "299", "priceCurrency": "PHP" },
+        { "@type": "Offer", "name": "Annual",  "price": "3000", "priceCurrency": "PHP" }
+      ],
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- hero video CDN — shave the first-frame wait -->
+<link rel="preconnect" href="https://videos.pexels.com" />
+<link rel="preconnect" href="https://images.pexels.com" />
+
+<!-- === Structured data — FAQPage (Google rich results) === -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Do I need to know how to code?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Courtside is a finished app. Add your courts, upload your QRs, share your link — that's the entire setup. If you can use Facebook, you can use Courtside." } },
+    { "@type": "Question", "name": "What payment methods do you support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "GCash, BPI, and GoTyme out of the box. You upload the QR codes from your existing accounts — we don't take a cut of your payments. Customers scan, pay, and upload the screenshot as proof." } },
+    { "@type": "Question", "name": "Can my customers cancel their own bookings?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Customers look up their booking with their phone number and cancel any reservation up to 24 hours before the start time — zero work for you." } },
+    { "@type": "Question", "name": "Does it work when the internet is down?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Courtside is local-first — your schedule, customers, and revenue data live on your device and keep working with zero signal. Only the public booking page needs your customers to be online." } },
+    { "@type": "Question", "name": "What if my phone is lost, broken, or stolen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sign in on your new phone and cloud sync pulls your entire venue back. As a second seatbelt, Settings → Backup downloads everything as a single file you can keep in Google Drive. Either way you're back in business in under a minute." } },
+    { "@type": "Question", "name": "Can my staff and I use it on different phones?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your account comes with cloud sync: sign in on a second phone, tablet, or the counter PC and your whole venue pulls right down. Changes sync automatically whenever you're online, and the local-first design keeps every device working even offline." } },
+    { "@type": "Question", "name": "What happens when my free trial ends?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You pick a plan (₱299/month or ₱3,000/year) to keep going. Your data stays on your device either way — nothing is deleted, and you can export everything as CSV anytime." } },
+    { "@type": "Question", "name": "What happens to my data if I cancel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your data stays on your device — Courtside works locally first. You can export everything as CSV anytime. We don't hold your business hostage." } },
+    { "@type": "Question", "name": "Will customers see Courtside branding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your venue name and branding take center stage on the booking page. A small 'Powered by Courtside' line sits at the footer — that's it." } },
+    { "@type": "Question", "name": "What if I need help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Reach out anytime via the contact link in the footer. Annual subscribers get priority support." } }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0908;
+    --surface: #14110f;
+    --surface-2: #1a1714;
+    --surface-3: #221d18;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f5f1ea;
+    --text-2: #c9c2b6;
+    --text-3: #847e74;
+    --text-faint: #4a463f;
+    --ember: #f97316;
+    --ember-2: #fb923c;
+    --gradient-ember: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    --gradient-ember-soft: linear-gradient(135deg, rgba(249,115,22,0.16), rgba(249,115,22,0.04));
+    --gradient-surface: linear-gradient(180deg, #14110f, #100e0c);
+    --shadow-ember: 0 8px 28px rgba(249,115,22,0.32);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+    --font-display: 'Anton', 'Arial Narrow', sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ===== Section foundation ===== */
+  section { padding: 100px 24px; position: relative; }
+  .container { max-width: 1140px; margin: 0 auto; }
+  .section-head {
+    margin-bottom: 56px;
+    max-width: 720px;
+  }
+  .section-head.center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--ember);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--ember);
+    border-radius: 2px;
+  }
+  /* centered heads get a balancing dash on the right */
+  .section-head.center .section-tag::after {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--ember);
+    border-radius: 2px;
+  }
+  .section-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-2);
+    max-width: 620px;
+    line-height: 1.65;
+  }
+  .section-head.center .section-sub { margin-left: auto; margin-right: auto; }
+  .accent { color: var(--ember); }
+  .accent-gradient {
+    background: var(--gradient-ember);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (max-width: 720px) {
+    section { padding: 72px 20px; }
+    .section-head { margin-bottom: 40px; }
+  }
+
+  /* ===== Nav ===== */
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,9,8,0.85);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.15s var(--ease);
+  }
+  .brand:hover { opacity: 0.8; }
+  .brand-mark {
+    width: 48px; height: 30px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark .court-logo {
+    width: 100%; height: auto;
+    color: var(--ember);
+    display: block;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    transition: color 0.15s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ember); }
+  .nav-cta {
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    border: none;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-ember);
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(249,115,22,0.45); }
+  @media (max-width: 720px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ===== Hero — cinematic video ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(620px, 94vh, 940px);
+    display: grid;
+    place-items: center;
+    padding: 110px 24px 96px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -20%, rgba(249,115,22,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(249,115,22,0.05), transparent 60%);
+  }
+  /* depth-0 — video layer */
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    filter: saturate(0.9) contrast(1.05);
+    transition: opacity 1.4s var(--ease);
+  }
+  .hero-video.active { opacity: 1; }
+  /* depth-1 — veil keeps the ember mood + text legible over footage */
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,0.92) 0%, rgba(10,9,8,0.55) 28%, rgba(10,9,8,0.6) 60%, rgba(10,9,8,0.96) 100%),
+      radial-gradient(ellipse 90% 60% at 50% -20%, rgba(249,115,22,0.16), transparent 60%);
+  }
+  .hero-veil::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(5,4,3,0.5) 100%);
+  }
+  /* depth-4 — content
+     width:100% matters: as a grid item under place-items:center this box
+     otherwise sizes to max-content and overflows phones instead of
+     wrapping its text */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  /* staggered entrance */
+  @keyframes heroUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-up {
+    opacity: 0;
+    animation: heroUp 0.9s var(--ease-out) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .hero-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .hero-brand svg {
+    width: 64px;
+    height: auto;
+    color: var(--ember);
+    filter: drop-shadow(0 8px 24px rgba(249,115,22,0.4));
+  }
+  /* live sport chips — sync with the playing footage */
+  .hero-sports {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-sport {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    color: var(--text-3);
+    background: rgba(10,9,8,0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: color 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .hero-sport.live {
+    color: #fff;
+    border-color: rgba(249,115,22,0.6);
+    background: rgba(249,115,22,0.16);
+    box-shadow: 0 0 18px rgba(249,115,22,0.22);
+  }
+  /* scroll cue */
+  .hero-cue {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--text-3);
+    animation: cueBob 2.2s var(--ease) infinite;
+  }
+  .hero-cue svg { width: 20px; height: 20px; }
+  @keyframes cueBob {
+    0%, 100% { transform: translate(-50%, 0); opacity: 0.55; }
+    50%      { transform: translate(-50%, 7px); opacity: 1; }
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: var(--gradient-ember-soft);
+    border: 1px solid rgba(249,115,22,0.3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ember);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-tag .dot { width: 6px; height: 6px; background: var(--ember); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 8vw, 96px);
+    line-height: 0.96;
+    letter-spacing: 0.015em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 .br { display: block; }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-2);
+    max-width: 660px;
+    margin: 0 auto 40px;
+    line-height: 1.55;
+  }
+  .hero-cta-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 18px 36px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    border: none;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-ember);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(249,115,22,0.5); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 18px 32px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--border-strong);
+    text-transform: uppercase;
+    transition: all 0.2s var(--ease);
+  }
+  .btn-ghost:hover { border-color: var(--ember); color: var(--ember); }
+  .hero-meta {
+    margin-top: 38px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero-meta svg { width: 12px; height: 12px; color: var(--ember); }
+
+  /* ===== Pain points section ===== */
+  .pain-section {
+    background: linear-gradient(180deg, transparent, rgba(220,38,38,0.04), transparent);
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid rgba(220,38,38,0.55);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    position: relative;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .pain-card:hover { transform: translateY(-2px); border-left-color: rgba(220,38,38,0.85); }
+  .pain-card .x {
+    font-family: var(--font-display);
+    color: rgba(220,38,38,0.85);
+    font-size: 28px;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .pain-card .title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .pain-card .desc {
+    font-size: 13px;
+    color: var(--text-3);
+    line-height: 1.65;
+  }
+
+  /* ===== Solution section ===== */
+  .solution-section {
+    text-align: center;
+    padding: 64px 24px 64px;
+  }
+  .solution-headline {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    max-width: 940px;
+    margin: 0 auto;
+  }
+  .solution-arrow {
+    width: 2px;
+    height: 64px;
+    background: var(--gradient-ember);
+    margin: 0 auto 32px;
+    border-radius: 1px;
+    opacity: 0.7;
+  }
+
+  /* ===== Features grid ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .feature-card {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gradient-ember);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease);
+  }
+  .feature-card:hover { border-color: var(--ember); transform: translateY(-3px); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(249,115,22,0.12);
+    color: var(--ember);
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+  }
+  .feature-icon svg { width: 20px; height: 20px; }
+  .feature-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+
+  /* ===== Benefits — quantified ===== */
+  .benefits-section {
+    background: linear-gradient(180deg, transparent, rgba(249,115,22,0.04), transparent);
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .benefit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 26px;
+    text-align: center;
+  }
+  .benefit-num {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 4px;
+    background: var(--gradient-ember);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .benefit-unit {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .benefit-desc {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* ===== How it works — 3 step ===== */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    position: relative;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+  }
+  .step-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-ember);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-ember);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+
+  /* ===== Pricing ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    display: flex;
+    flex-direction: column;
+  }
+  .price-card .price-features { flex: 1; }
+  .price-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .price-card.featured {
+    border-color: var(--ember);
+    background: linear-gradient(180deg, rgba(249,115,22,0.08), var(--surface));
+  }
+  .price-card.featured::after {
+    content: 'BEST VALUE';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+  }
+  .price-plan {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .price-amount {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  .price-amount .cur {
+    font-size: 28px;
+    color: var(--ember);
+    margin-right: 4px;
+    vertical-align: top;
+    position: relative;
+    top: 12px;
+  }
+  .price-period {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-3);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .price-savings {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ember);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    min-height: 14px;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  .price-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .price-features svg {
+    width: 14px; height: 14px;
+    color: var(--ember);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .price-cta {
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+  .price-cta.primary {
+    background: var(--gradient-ember);
+    color: #fff;
+    box-shadow: var(--shadow-ember);
+  }
+  .price-cta.primary:hover { transform: translateY(-2px); }
+  .price-cta.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .price-cta.ghost:hover { border-color: var(--ember); color: var(--ember); }
+
+  /* ===== FAQ ===== */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    transition: padding 0.2s var(--ease);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.15s var(--ease);
+  }
+  .faq-item summary:hover { color: var(--ember); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--ember);
+    transition: transform 0.2s var(--ease);
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item .answer {
+    padding-top: 14px;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+
+  /* ===== Final CTA ===== */
+  .final-cta {
+    text-align: center;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 50%, rgba(249,115,22,0.15), transparent 60%);
+    padding: 120px 24px;
+  }
+  .final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .final-cta p {
+    font-size: 17px;
+    color: var(--text-2);
+    max-width: 540px;
+    margin: 0 auto 32px;
+  }
+
+  /* ===== Footer ===== */
+  footer.site-footer {
+    background: #050403;
+    border-top: 1px solid var(--border);
+    padding: 48px 24px 32px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+  .footer-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-brand-wrap .brand-mark { width: 40px; height: 24px; }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .footer-links a {
+    color: var(--text-3);
+    transition: color 0.15s var(--ease);
+  }
+  .footer-links a:hover { color: var(--ember); }
+  .footer-copy {
+    text-align: right;
+    color: var(--text-faint);
+  }
+  @media (max-width: 880px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 24px;
+    }
+    .footer-brand-wrap { justify-content: center; }
+    .footer-copy { text-align: center; }
+  }
+
+  /* ===== Social proof strip ===== */
+  .social-proof {
+    padding: 36px 24px 12px;
+    text-align: center;
+  }
+  .social-proof-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .social-proof-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 36px;
+    flex-wrap: wrap;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .social-proof-row .sep {
+    width: 4px;
+    height: 4px;
+    background: var(--text-faint);
+    border-radius: 50%;
+  }
+
+  /* ===== Product preview mockup ===== */
+  .preview-section {
+    padding-top: 60px;
+    padding-bottom: 96px;
+  }
+  .mockup-wrap {
+    margin-top: 32px;
+    position: relative;
+    perspective: 1400px;
+  }
+  /* clickable mockup → opens the real dashboard */
+  .mockup-link {
+    display: block;
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+  .mockup-link .mockup {
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .mockup-link:hover .mockup,
+  .mockup-link:focus-visible .mockup {
+    transform: translateY(-4px);
+    border-color: rgba(249,115,22,0.45);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  }
+  .mockup-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(5,4,3,0);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease), background 0.3s var(--ease);
+    pointer-events: none;
+  }
+  .mockup-link:hover .mockup-overlay,
+  .mockup-link:focus-visible .mockup-overlay {
+    opacity: 1;
+    background: rgba(5,4,3,0.5);
+  }
+  .mockup-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-ember);
+  }
+  .mockup-open-btn svg { width: 15px; height: 15px; }
+  .preview-cta-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .mockup-glow {
+    position: absolute;
+    inset: -40px 0; /* vertical bleed only — horizontal bleed widened the page on phones */
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(249,115,22,0.25), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .mockup {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mockup-chrome {
+    background: #050403;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mockup-chrome .dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+  }
+  .mockup-chrome .red { background: #ef4444; }
+  .mockup-chrome .yellow { background: #eab308; }
+  .mockup-chrome .green { background: #22c55e; }
+  .mockup-chrome .url {
+    margin-left: 18px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+    padding: 4px 12px;
+    background: var(--bg);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .mockup-body {
+    padding: 24px;
+  }
+  .mockup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .mockup-brand {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--ember);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mockup-nav {
+    display: flex;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .mockup-nav span.active { color: var(--ember); border-bottom: 1px solid var(--ember); padding-bottom: 4px; }
+  .mockup-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .mockup-stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ember);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .mockup-stat .lbl {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .mockup-stat .val {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .mockup-timeline-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .mockup-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mockup-row:last-child { border-bottom: none; }
+  .mockup-row-name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-transform: uppercase;
+    min-width: 90px;
+  }
+  .mockup-row-track {
+    flex: 1;
+    height: 22px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mockup-block {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var(--gradient-ember);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: #fff;
+    letter-spacing: 0.06em;
+    overflow: hidden;
+  }
+  .mockup-block.alt { background: rgba(249,115,22,0.4); color: #fed7aa; }
+  .mockup-block.maint { background: repeating-linear-gradient(135deg, rgba(220,38,38,0.5) 0 6px, rgba(220,38,38,0.25) 6px 12px); color: #fee2e2; }
+
+  @media (max-width: 720px) {
+    .mockup-stats { grid-template-columns: repeat(2, 1fr); }
+    .mockup-nav { display: none; }
+    .mockup-row-name { font-size: 10px; min-width: 60px; }
+    .mockup-body { padding: 16px; }
+  }
+
+  /* ===== Testimonials ===== */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    position: relative;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    display: flex;
+    flex-direction: column;
+  }
+  .testimonial-card:hover { border-color: var(--ember); transform: translateY(-3px); }
+  .testimonial-quote-mark {
+    font-family: 'Georgia', serif;
+    font-size: 56px;
+    color: var(--ember);
+    line-height: 0.6;
+    height: 24px;
+    margin-bottom: 14px;
+    opacity: 0.45;
+  }
+  .testimonial-quote {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .testimonial-stars {
+    color: #fbbf24;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    background: var(--gradient-ember);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: #fff;
+  }
+  .testimonial-meta .name {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .testimonial-meta .role {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ===== Contact / lead capture ===== */
+  .contact-section {
+    background:
+      radial-gradient(ellipse 60% 50% at 25% 100%, rgba(249,115,22,0.10), transparent 60%);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .contact-left .section-head { margin-bottom: 32px; }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contact-info-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .ci-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--gradient-ember-soft);
+    border: 1px solid rgba(249,115,22,0.25);
+    color: var(--ember);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ci-icon svg { width: 18px; height: 18px; }
+  .ci-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .ci-value {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .ci-value a { color: var(--text); transition: color 0.15s var(--ease); }
+  .ci-value a:hover { color: var(--ember); }
+
+  .contact-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-form-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gradient-ember);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .form-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .form-label .req { color: var(--ember); margin-left: 2px; }
+  .form-input, .form-textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-faint); }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--ember);
+    background: var(--surface-3);
+  }
+  .form-textarea {
+    min-height: 110px;
+    resize: vertical;
+    font-family: var(--font-body);
+    line-height: 1.55;
+  }
+  .form-submit {
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: var(--shadow-ember);
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(249,115,22,0.5); }
+  .form-submit svg { width: 14px; height: 14px; }
+  .form-honey { display: none !important; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .form-success.show { display: block; }
+  .form-success-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gradient-ember);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    box-shadow: var(--shadow-ember);
+  }
+  .form-success-icon svg { width: 24px; height: 24px; }
+  .form-success-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .form-success-msg {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-form-card { padding: 28px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* ===== Comparison table ===== */
+  .compare-section {
+    background: linear-gradient(180deg, transparent, rgba(249,115,22,0.03), transparent);
+  }
+  .compare-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+  }
+  .compare-table th, .compare-table td {
+    padding: 17px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .compare-table th {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-strong);
+    vertical-align: middle;
+  }
+  .compare-table th.feature-col,
+  .compare-table td.feature-name {
+    text-align: left;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    min-width: 230px;
+  }
+  .compare-table td.feature-name {
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.55;
+    text-wrap: balance; /* two-line names break evenly, not one orphan word */
+  }
+  /* the "What You Get" header mirrors the column headers: title + sublabel,
+     left-aligned, so every header shares the same baseline rhythm */
+  .compare-col-header.left { align-items: flex-start; }
+  .compare-col-name.what { color: var(--text); }
+  .compare-table th.us {
+    background: linear-gradient(180deg, rgba(249,115,22,0.12), var(--surface-2));
+    position: relative;
+  }
+  .compare-table td.us-col {
+    background: rgba(249,115,22,0.04);
+    border-left: 1px solid rgba(249,115,22,0.15);
+    border-right: 1px solid rgba(249,115,22,0.15);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td:not(.feature-name) { background: rgba(255,255,255,0.02); }
+  .compare-table tr:hover td.us-col { background: rgba(249,115,22,0.08); }
+
+  .compare-col-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .compare-col-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  .compare-col-name.us {
+    background: var(--gradient-ember);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .compare-col-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+
+  .compare-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+  }
+  .compare-mark.yes {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.35);
+  }
+  .compare-mark.no {
+    background: rgba(220,38,38,0.12);
+    color: #fca5a5;
+    border: 1px solid rgba(220,38,38,0.3);
+  }
+  .compare-mark.partial {
+    background: rgba(234,179,8,0.12);
+    color: #fde047;
+    border: 1px solid rgba(234,179,8,0.3);
+  }
+  .compare-mark svg { width: 14px; height: 14px; }
+  .compare-note {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .compare-cost {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .compare-cost.free { color: #4ade80; }
+  .compare-cost.us {
+    background: var(--gradient-ember);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Mobile: collapse into stacked cards */
+  @media (max-width: 720px) {
+    .compare-wrap { background: transparent; border: none; }
+    .compare-table thead { display: none; }
+    .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; }
+    .compare-table tr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      padding: 16px;
+    }
+    .compare-table tr:hover td:not(.feature-name) { background: transparent; }
+    .compare-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .compare-table td:last-child { border-bottom: none; }
+    .compare-table td.feature-name {
+      min-width: 0;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ember);
+      justify-content: flex-start;
+    }
+    .compare-table td:not(.feature-name)::before {
+      content: attr(data-col);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      text-transform: uppercase;
+    }
+    .compare-table td.us-col {
+      background: rgba(249,115,22,0.06);
+      border-left: 0;
+      border-right: 0;
+      margin: 4px -16px;
+      padding: 10px 16px;
+    }
+    .compare-table td.us-col::before { color: var(--ember); font-weight: 700; }
+  }
+
+  /* ===== ROI Calculator ===== */
+  .roi-section {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(220,38,38,0.06), transparent 60%);
+  }
+  .roi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .roi-inputs {
+    padding: 36px 38px;
+    border-right: 1px solid var(--border);
+  }
+  .roi-output {
+    padding: 36px 38px;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 20%, rgba(249,115,22,0.12), transparent 60%),
+      var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .roi-input-row {
+    margin-bottom: 24px;
+  }
+  .roi-input-row:last-child { margin-bottom: 0; }
+  .roi-input-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .roi-input-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .roi-input-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--ember);
+  }
+  .roi-input-value .unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    margin-left: 4px;
+    text-transform: uppercase;
+  }
+  .roi-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--surface-3);
+    border-radius: 4px;
+    outline: none;
+    margin-top: 4px;
+  }
+  .roi-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-ember);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(249,115,22,0.5);
+    transition: transform 0.15s var(--ease);
+  }
+  .roi-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  .roi-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #f97316;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 12px rgba(249,115,22,0.5);
+  }
+  .roi-output-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(252,165,165,0.85);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .roi-loss-amount {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 9vw, 88px);
+    line-height: 1;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .roi-loss-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .roi-breakdown {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .roi-breakdown-item {
+    flex: 1;
+  }
+  .roi-breakdown-item .lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .roi-breakdown-item .val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .roi-cta {
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: var(--shadow-ember);
+    transition: transform 0.18s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .roi-cta:hover { transform: translateY(-2px); }
+  .roi-cta svg { width: 14px; height: 14px; }
+  @media (max-width: 880px) {
+    .roi-card { grid-template-columns: 1fr; }
+    .roi-inputs { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+    .roi-output { padding: 32px 24px; }
+  }
+
+  /* ===== Mobile sticky CTA bar ===== */
+  .mobile-cta-bar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0;
+    bottom: 0;
+    z-index: 100;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom)) 16px;
+    background: rgba(10,9,8,0.95);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-top: 1px solid rgba(249,115,22,0.25);
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+    transform: translateY(100%);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .mobile-cta-bar.visible { transform: translateY(0); }
+  .mobile-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .mobile-cta-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .mobile-cta-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .mobile-cta-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .mobile-cta-btn {
+    background: var(--gradient-ember);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    box-shadow: var(--shadow-ember);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .mobile-cta-btn svg { width: 12px; height: 12px; }
+  @media (max-width: 720px) {
+    .mobile-cta-bar { display: block; }
+    body.has-mobile-cta { padding-bottom: 70px; }
+  }
+
+  /* ===== Reveal animation ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== Real-screenshot tabs (preview section) ===== */
+  .shot-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+  }
+  .shot-tab {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+  .shot-tab:hover { color: var(--text); border-color: var(--border-strong); }
+  .shot-tab.active {
+    color: #fff;
+    background: var(--gradient-ember-soft);
+    border-color: rgba(249,115,22,0.5);
+    box-shadow: 0 0 16px rgba(249,115,22,0.15);
+  }
+  .shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0d0b09;
+  }
+
+  /* ===== Founder + founding offer ===== */
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; } }
+  .founder-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 34px 36px 30px;
+    position: relative;
+  }
+  .founder-quote-mark {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.5;
+    color: var(--ember);
+    opacity: 0.35;
+    margin-bottom: 18px;
+  }
+  .founder-note {
+    font-size: 15px;
+    color: var(--text-2);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .founder-sig {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .founder-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-ember);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .founder-meta .name { font-weight: 700; font-size: 14px; }
+  .founder-meta .role {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-top: 3px;
+  }
+  .offer-card {
+    background:
+      radial-gradient(ellipse 100% 80% at 50% 0%, rgba(249,115,22,0.12), transparent 60%),
+      var(--surface);
+    border: 1px solid rgba(249,115,22,0.4);
+    border-radius: var(--radius-lg);
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .offer-badge {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gradient-ember);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+  .offer-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+  .offer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .offer-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .offer-list svg { width: 14px; height: 14px; color: var(--ember); flex-shrink: 0; margin-top: 2px; }
+  .offer-cta { margin-top: auto; justify-content: center; }
+
+  /* ===== Sport chips: single scrolling row on small screens ===== */
+  @media (max-width: 720px) {
+    .hero-sports {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 0 4px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-sports::-webkit-scrollbar { display: none; }
+    .hero-sport { flex-shrink: 0; }
+  }
+
+  /* ===== Reduced motion — kill animation, keep everything visible ===== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .hero-up, .reveal { opacity: 1 !important; transform: none !important; }
+    .hero-cue { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">
+        <svg class="court-logo" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+          <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.90"/>
+        </svg>
+      </div>
+      <span class="brand-name">COURTSIDE</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="/app" class="nav-cta">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <!-- depth-0 · sports footage (sources injected by JS — picks 720p/540p by viewport, skipped on reduced-motion / save-data) -->
+  <div class="hero-media" aria-hidden="true">
+    <video class="hero-video active" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="hero-video" muted loop playsinline preload="none" tabindex="-1"></video>
+  </div>
+  <!-- depth-1 · veil -->
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <!-- depth-4 · content -->
+  <div class="hero-content">
+    <div class="hero-brand hero-up" style="--d:0.05s">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+        <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+        <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+        <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+        <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+        <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.90"/>
+      </svg>
+    </div>
+    <span class="hero-tag hero-up" style="--d:0.15s"><span class="dot"></span>Built for Philippine sports venues</span>
+    <h1>
+      <span class="hero-up" style="--d:0.25s;display:block">Stop losing bookings</span>
+      <span class="accent-gradient hero-up" style="--d:0.37s;display:block">to chaos.</span>
+    </h1>
+    <p class="hero-sub hero-up" style="--d:0.5s">
+      Pen-and-paper schedules, missed Messenger replies, double bookings on Friday nights —
+      Courtside replaces all of it with one premium booking system your customers will actually love using.
+    </p>
+    <div class="hero-cta-row hero-up" style="--d:0.62s">
+      <a href="/app" class="btn-primary">
+        Start Free 14-Day Trial
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="seed-demo.html?auto=1" class="btn-ghost">Explore the Live Demo</a>
+      <a href="viber://chat?number=639764086021" class="btn-ghost" style="display:inline-flex;align-items:center;gap:8px;border-color:rgba(124,77,255,0.35);color:#a78bfa" title="Chat on Viber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M20.3 5.7C19 4.4 16.2 3.1 12 3.1S5 4.4 3.7 5.7C2.4 7 1.1 9.8 1.1 14s1.3 7 2.6 8.3c1.3 1.3 4.1 2.6 8.3 2.6s7-1.3 8.3-2.6c1.3-1.3 2.6-4.1 2.6-8.3s-1.3-7-2.6-8.3z"/><path d="M15.5 16.5c-.3.3-.7.5-1.1.5h-.1c-3.3-.5-6-3.2-6.5-6.5 0-.4.1-.8.5-1.1l1.2-1.2c.4-.4 1-.4 1.4 0l1.1 1.1c.4.4.4 1 0 1.4l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.4-.4 1-.4 1.4 0l1.1 1.1c.4.4.4 1 0 1.4l-1.3 1z"/></svg>
+        Viber
+      </a>
+    </div>
+    <div class="hero-meta hero-up" style="--d:0.74s">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> No credit card required</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Setup in under 10 minutes</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Cancel anytime</span>
+    </div>
+    <div class="hero-sports hero-up" style="--d:0.86s" role="list" aria-label="Sports Courtside supports">
+      <span class="hero-sport live" role="listitem">Basketball</span>
+      <span class="hero-sport" role="listitem">Badminton</span>
+      <span class="hero-sport" role="listitem">Volleyball</span>
+      <span class="hero-sport" role="listitem">Tennis</span>
+      <span class="hero-sport" role="listitem">Futsal</span>
+      <span class="hero-sport" role="listitem">Pickleball</span>
+      <span class="hero-sport" role="listitem">Padel</span>
+    </div>
+  </div>
+
+  <div class="hero-cue" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ====== SOCIAL PROOF BAR ====== -->
+<section class="social-proof">
+  <div class="container">
+    <div class="social-proof-label">Early access · Now onboarding the first venues</div>
+    <div class="social-proof-row">
+      <span>20 Founding Slots</span>
+      <span class="sep"></span>
+      <span>Pricing Locked for Life</span>
+      <span class="sep"></span>
+      <span>Direct Line to the Builder</span>
+      <span class="sep"></span>
+      <span>Shape the Roadmap</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PAIN POINTS ====== -->
+<section class="pain-section" id="problem">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">The Old Way</span>
+      <h2 class="section-h2">What You're Losing<br/>Every Week.</h2>
+      <p class="section-sub">
+        Most court owners we talk to are running on tools built for spreadsheets, not for businesses.
+        Here's what that costs you.
+      </p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">Double Bookings on Peak Hours</div>
+        <div class="desc">Two groups show up Friday at 7 PM. One walks away angry. You eat the refund and lose a customer for life.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">Missed Messenger Replies</div>
+        <div class="desc">Your DMs blow up after work. By the time you reply, the customer booked somewhere else.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">Confusing Payment Process</div>
+        <div class="desc">"Send to which GCash? Did the transfer go through? Where's my screenshot?" Daily back-and-forth.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">No Customer Records</div>
+        <div class="desc">Who books most? Who's your top spender? Who hasn't returned in 6 weeks? No way to know.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">Hours Lost to Admin</div>
+        <div class="desc">Manually writing the schedule. Texting confirmations. Hunting receipts. Time you could spend growing.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">Looking Unprofessional</div>
+        <div class="desc">A Google Sheet or a notebook tells customers you're a hobby. They book the venue that looks like a real business.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">No-Shows Eat Your Revenue</div>
+        <div class="desc">Customer books, never shows. Court sits empty for two hours. You couldn't rebook it because they "might" still come. Pure loss.</div>
+      </div>
+      <div class="pain-card">
+        <div class="x">✕</div>
+        <div class="title">No Waitlist When You're Full</div>
+        <div class="desc">Friday 7 PM is fully booked. Three customers ask if anything's open. You say no. They book somewhere else — even when a cancellation opens up later.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ROI / LOST REVENUE CALCULATOR ====== -->
+<section class="roi-section" id="roi">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">Reality Check</span>
+      <h2 class="section-h2">How Much Is The<br/>Chaos Actually Costing You?</h2>
+      <p class="section-sub">
+        Drag the sliders to your venue's numbers. We'll show you the revenue you're quietly bleeding every month.
+      </p>
+    </div>
+
+    <div class="roi-card">
+      <div class="roi-inputs">
+        <div class="roi-input-row">
+          <div class="roi-input-header">
+            <span class="roi-input-label">Number of Courts</span>
+            <span class="roi-input-value" id="roiCourtsVal">4</span>
+          </div>
+          <input type="range" class="roi-slider" id="roiCourts" min="1" max="20" value="4" />
+        </div>
+        <div class="roi-input-row">
+          <div class="roi-input-header">
+            <span class="roi-input-label">Average Rate</span>
+            <span class="roi-input-value">₱<span id="roiRateVal">500</span><span class="unit">/ hr</span></span>
+          </div>
+          <input type="range" class="roi-slider" id="roiRate" min="150" max="2000" step="50" value="500" />
+        </div>
+        <div class="roi-input-row">
+          <div class="roi-input-header">
+            <span class="roi-input-label">Hours Open per Day</span>
+            <span class="roi-input-value" id="roiHoursVal">14<span class="unit">hrs</span></span>
+          </div>
+          <input type="range" class="roi-slider" id="roiHours" min="6" max="24" value="14" />
+        </div>
+        <div class="roi-input-row">
+          <div class="roi-input-header">
+            <span class="roi-input-label">Missed Bookings / Week</span>
+            <span class="roi-input-value" id="roiMissedVal">5</span>
+          </div>
+          <input type="range" class="roi-slider" id="roiMissed" min="0" max="40" value="5" />
+        </div>
+        <div class="roi-input-row" style="margin-top:12px;font-family:var(--font-mono);font-size:10px;color:var(--text-3);letter-spacing:0.1em;line-height:1.6;text-transform:uppercase">
+          "Missed" = double bookings, slow Messenger replies, payment confusion, lost customers.
+          Most venues we talk to estimate 5–15 per week.
+        </div>
+      </div>
+
+      <div class="roi-output">
+        <div class="roi-output-label">You're Losing An Estimated</div>
+        <div class="roi-loss-amount">₱<span id="roiLossMonthly">16,238</span></div>
+        <div class="roi-loss-period">Per Month</div>
+
+        <div class="roi-breakdown">
+          <div class="roi-breakdown-item">
+            <div class="lbl">Per Week</div>
+            <div class="val">₱<span id="roiLossWeekly">3,750</span></div>
+          </div>
+          <div class="roi-breakdown-item">
+            <div class="lbl">Per Year</div>
+            <div class="val">₱<span id="roiLossYearly">195K</span></div>
+          </div>
+        </div>
+
+        <a href="/app" class="roi-cta">
+          Stop The Bleeding
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOLUTION ====== -->
+<section class="solution-section">
+  <div class="container">
+    <div class="solution-arrow"></div>
+    <h2 class="solution-headline">
+      One system replaces<br/>
+      <span class="accent-gradient">all of it.</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ====== FEATURES ====== -->
+<section id="features">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">Built-In Features</span>
+      <h2 class="section-h2">Everything Your Venue Needs.<br/>Out of the Box.</h2>
+      <p class="section-sub">
+        No plugins. No add-ons. No "upgrade to access this." Everything below ships in every plan.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="feature-name">Live Schedule</div>
+        <div class="feature-desc">Every court, every slot, all visible at a glance. Conflicts caught before they happen.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg></div>
+        <div class="feature-name">Walk-In QR Codes</div>
+        <div class="feature-desc">Print and post a unique QR per court. Customers scan and self-book in seconds — no staff needed.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div class="feature-name">Self-Serve Booking Page</div>
+        <div class="feature-desc">Share one link. Customers pick a court, pick a time, pay, get confirmed. You wake up to filled slots.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div class="feature-name">Built-in Payments</div>
+        <div class="feature-desc">GCash, BPI, and GoTyme QRs shown right on the booking page. Customer uploads proof — done.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="feature-name">Customer CRM</div>
+        <div class="feature-desc">Every booking auto-builds a customer profile. See VIPs, lifetime spend, last visit — at a glance.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+        <div class="feature-name">Revenue Dashboard</div>
+        <div class="feature-desc">Daily, weekly, monthly earnings. Which court makes the most. Which day of the week is dead.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <div class="feature-name">Waitlist Management</div>
+        <div class="feature-desc">Court fully booked? Customers join a waitlist. You're notified when a slot opens — turn no-shows into revenue.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="feature-name">Customer Self-Lookup</div>
+        <div class="feature-desc">Customers find and cancel their own bookings via phone number. Zero "where's my reservation?" messages.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8a8 8 0 0116 0c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="feature-name">Maintenance Block-Outs</div>
+        <div class="feature-desc">Court closing for cleaning, repair, or a private event? Block it with one tap — without ruining your revenue numbers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COMPARISON TABLE ====== -->
+<section class="compare-section" id="compare">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">vs The Alternatives</span>
+      <h2 class="section-h2">Why Not Just Stick<br/>With What You're Using?</h2>
+      <p class="section-sub">
+        Honest comparison against the three tools most PH court owners actually use today.
+      </p>
+    </div>
+
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="feature-col">
+              <div class="compare-col-header left">
+                <span class="compare-col-name what">What You Get</span>
+                <span class="compare-col-sub">Feature by Feature</span>
+              </div>
+            </th>
+            <th class="us">
+              <div class="compare-col-header">
+                <span class="compare-col-name us">COURTSIDE</span>
+                <span class="compare-col-sub">From ₱299/mo</span>
+              </div>
+            </th>
+            <th>
+              <div class="compare-col-header">
+                <span class="compare-col-name">Pen &amp; Paper</span>
+                <span class="compare-col-sub">Old School</span>
+              </div>
+            </th>
+            <th>
+              <div class="compare-col-header">
+                <span class="compare-col-name">Spreadsheets</span>
+                <span class="compare-col-sub">Excel / Sheets</span>
+              </div>
+            </th>
+            <th>
+              <div class="compare-col-header">
+                <span class="compare-col-name">Generic Tools</span>
+                <span class="compare-col-sub">Calendly / Cal.com</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feature-name">Real-Time Schedule</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Customer Self-Booking Page</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Built-In PH Payments<br/><span class="compare-note">GCash · BPI · GoTyme</span></td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Walk-In QR Codes</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Customer CRM &amp; VIP Tiers</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Revenue Dashboard &amp; Trends</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Waitlist Auto-Notify</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Customer Self-Cancellation</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Maintenance Block-Outs</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-mark yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            <td data-col="Pen & Paper"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td data-col="Spreadsheets"><span class="compare-mark partial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+            <td data-col="Generic Tools"><span class="compare-mark no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Setup Time</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-cost us">10 min</span></td>
+            <td data-col="Pen & Paper"><span class="compare-cost free">0 min</span></td>
+            <td data-col="Spreadsheets"><span class="compare-cost">2–4 hrs</span></td>
+            <td data-col="Generic Tools"><span class="compare-cost">1–2 hrs</span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Monthly Cost</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-cost us">₱299</span></td>
+            <td data-col="Pen & Paper"><span class="compare-cost free">Free</span></td>
+            <td data-col="Spreadsheets"><span class="compare-cost free">Free</span></td>
+            <td data-col="Generic Tools"><span class="compare-cost">$8–$15</span><span class="compare-note">(₱450–₱850)</span></td>
+          </tr>
+          <tr>
+            <td class="feature-name">Hidden Cost</td>
+            <td class="us-col" data-col="Courtside"><span class="compare-cost us" style="font-size:13px;font-family:var(--font-mono);letter-spacing:0.1em">NONE</span></td>
+            <td data-col="Pen & Paper"><span class="compare-note" style="font-size:11px;color:#fca5a5">Lost bookings · Missed DMs · Disputes</span></td>
+            <td data-col="Spreadsheets"><span class="compare-note" style="font-size:11px;color:#fca5a5">Hours of manual work · No customer-facing</span></td>
+            <td data-col="Generic Tools"><span class="compare-note" style="font-size:11px;color:#fca5a5">No PH payments · No walk-ins · Generic UI</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="text-align:center;margin-top:18px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--text-3);text-transform:uppercase">
+      <span class="compare-mark yes" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:9px;height:9px"><polyline points="20 6 9 17 4 12"/></svg></span> Yes &nbsp;&nbsp;
+      <span class="compare-mark partial" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:9px;height:9px"><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Partial &nbsp;&nbsp;
+      <span class="compare-mark no" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:9px;height:9px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> No
+    </p>
+  </div>
+</section>
+
+<!-- ====== PRODUCT DEMO VIDEO ====== -->
+<section style="padding:56px 0 40px;background:var(--bg-deep,#060504);border-top:1px solid var(--border,#2a2419)">
+  <div class="container" style="max-width:900px">
+    <div class="section-head center" style="margin-bottom:28px">
+      <span class="section-tag">Product Walkthrough</span>
+      <h2 class="section-h2">See Courtside in Action.</h2>
+      <p class="section-sub">60 seconds. From signup to first booking approved. No fluff.</p>
+    </div>
+    <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border,#2a2419);box-shadow:0 0 60px rgba(249,115,22,0.12)">
+      <video
+        src="Courtside-PH-Presentation.mp4"
+        controls
+        preload="none"
+        style="width:100%;display:block;background:#0a0908;max-height:540px;object-fit:contain"
+        poster="shots/app-schedule.png"
+        aria-label="Courtside PH product walkthrough video"
+      ></video>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--text-muted,#5a5247);margin-top:14px">Prefer to explore yourself? <a href="/demo" style="color:var(--ember,#f97316);text-decoration:none;font-weight:600">Try the live demo →</a></p>
+  </div>
+</section>
+
+<!-- ====== PRODUCT PREVIEW ====== -->
+<section class="preview-section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">See It Live</span>
+      <h2 class="section-h2">Your Whole Venue.<br/>One Clean Dashboard.</h2>
+      <p class="section-sub">
+        These are real screenshots from the live product — not mockups. Click any of them to open the actual app.
+      </p>
+    </div>
+    <div class="mockup-wrap">
+      <div class="mockup-glow"></div>
+      <div class="shot-tabs" role="tablist" aria-label="Product screenshots">
+        <button class="shot-tab active" data-shot="schedule" data-alt="Courtside schedule — every court and booking for the week at a glance" role="tab" aria-selected="true">Schedule</button>
+        <button class="shot-tab" data-shot="revenue" data-alt="Courtside revenue dashboard — earnings, trends, and peak hours" role="tab" aria-selected="false">Revenue</button>
+        <button class="shot-tab" data-shot="customers" data-alt="Courtside customer CRM — visits, hours, and lifetime spend per customer" role="tab" aria-selected="false">Customers</button>
+        <button class="shot-tab" data-shot="booking" data-alt="Courtside public booking page — customers pick a court, time, and pay" role="tab" aria-selected="false">Booking Page</button>
+      </div>
+      <a class="mockup-link" href="/app" aria-label="Open the live Courtside dashboard">
+      <div class="mockup">
+        <div class="mockup-chrome">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="url">your-venue.courtside.app</span>
+        </div>
+        <img class="shot-img" id="shotImg" src="shots/app-schedule.png" width="1360" height="850"
+             alt="Courtside schedule — every court and booking for the week at a glance"
+             loading="lazy" decoding="async" />
+      </div>
+      <div class="mockup-overlay" aria-hidden="true">
+        <span class="mockup-open-btn">
+          Open the Live Dashboard
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+      </a>
+    </div>
+    <div class="preview-cta-row">
+      <a href="seed-demo.html?auto=1" class="btn-primary">
+        Explore the Live Demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="/book" class="btn-ghost">Try the Booking Page</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BENEFITS — QUANTIFIED ====== -->
+<section class="benefits-section" id="benefits">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">The Outcome</span>
+      <h2 class="section-h2">Your First 30 Days,<br/>Quantified.</h2>
+      <p class="section-sub">
+        What changes after switching from spreadsheets, notebooks, or other booking tools.
+      </p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-num">12+</div>
+        <div class="benefit-unit">Hours Saved / Week</div>
+        <div class="benefit-desc">Stop manually writing schedules, replying to DMs at midnight, and hunting payment screenshots.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">0</div>
+        <div class="benefit-unit">Double Bookings</div>
+        <div class="benefit-desc">Conflict detection catches every overlap the moment a customer tries to book — before money's involved.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">24/7</div>
+        <div class="benefit-unit">Booking Availability</div>
+        <div class="benefit-desc">Customers can book at 3 AM. Your business is open even when you're asleep.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">100%</div>
+        <div class="benefit-unit">Payment Tracking</div>
+        <div class="benefit-desc">Every transaction tied to a booking. Every booking tied to a customer. No more "did they pay?" guesswork.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">From the Builder</span>
+      <h2 class="section-h2">No Fake Reviews.<br/>Just a Builder You Can Talk To.</h2>
+      <p class="section-sub">
+        Courtside is brand new — so instead of made-up testimonials, here's the honest pitch and a founding deal you won't get later.
+      </p>
+    </div>
+    <div class="founder-grid">
+      <div class="founder-card">
+        <div class="founder-quote-mark">"</div>
+        <p class="founder-note">
+          I'm RJ — an indie builder from the Philippines. I built Courtside after watching court owners
+          juggle notebooks, Messenger threads, and GCash screenshots while their Friday slots double-booked.
+          That chaos isn't a software problem owners should solve — it's mine.
+        </p>
+        <p class="founder-note">
+          Every feature in here came from a real complaint: walk-in QR codes, payment proof uploads,
+          the waitlist, the no-show tracking. When you message me, you're not talking to support —
+          you're talking to the person who writes the code that night.
+        </p>
+        <div class="founder-sig">
+          <div class="founder-avatar">RJ</div>
+          <div class="founder-meta">
+            <div class="name">RJ Cabansay</div>
+            <div class="role">Builder · Courtside PH</div>
+          </div>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-badge">Founding Venues · 20 Slots</div>
+        <div class="offer-title">Get in first.<br/>Keep the price forever.</div>
+        <ul class="offer-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> ₱299/month locked for life — even when the price goes up</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Direct line to the builder — feature requests get heard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> New features land on your venue first</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Free hands-on setup — we configure your courts together</li>
+        </ul>
+        <a href="#contact" class="btn-primary offer-cta">
+          Claim a Founding Slot
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS ====== -->
+<section id="how">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">Get Started</span>
+      <h2 class="section-h2">3 Steps. 10 Minutes.<br/>You're Live.</h2>
+      <p class="section-sub">
+        No installation. No training course. No technical co-founder required.
+      </p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Add Your Courts</div>
+        <div class="step-desc">Name them, set your hourly rates, set your operating hours. Done in 2 minutes.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Upload Payment QRs</div>
+        <div class="step-desc">Drop in your GCash, BPI, GoTyme QR codes from the apps you already use. They appear instantly on the booking page.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Share Your Link</div>
+        <div class="step-desc">Post it on Facebook, Instagram, your venue door. Customers book themselves. You manage the schedule.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRICING ====== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">Simple Pricing</span>
+      <h2 class="section-h2">One Price. Every Feature.</h2>
+      <p class="section-sub">
+        No "Pro" tier locking the features you actually need. Start with a 14-day free trial — no credit card.
+      </p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-plan">Monthly</div>
+        <div class="price-amount"><span class="cur">₱</span>299</div>
+        <div class="price-period">per month</div>
+        <div class="price-savings">&nbsp;</div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Unlimited courts &amp; bookings</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Public booking page</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Walk-in QR codes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Customer CRM &amp; revenue dashboard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Cancel anytime</li>
+        </ul>
+        <a href="/app"><button class="price-cta ghost">Start Trial</button></a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-plan">Annual</div>
+        <div class="price-amount"><span class="cur">₱</span>3,000</div>
+        <div class="price-period">per year (₱250/month)</div>
+        <div class="price-savings">Save ₱588 (16%)</div>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Everything in Monthly</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> 2 months free</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Locked-in pricing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Cancel anytime</li>
+        </ul>
+        <a href="/app"><button class="price-cta primary">Start Trial</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-h2">Quick Questions.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Do I need to know how to code?</summary>
+        <div class="answer">No. Courtside is a finished app. Add your courts, upload your QRs, share your link — that's the entire setup. If you can use Facebook, you can use Courtside.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What payment methods do you support?</summary>
+        <div class="answer">GCash, BPI, and GoTyme out of the box. You upload the QR codes from your existing accounts — we don't take a cut of your payments. Customers scan, pay, and upload the screenshot as proof.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can my customers cancel their own bookings?</summary>
+        <div class="answer">Yes. Customers look up their booking with their phone number and cancel any reservation up to 24 hours before the start time — zero work for you.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work when the internet is down?</summary>
+        <div class="answer">Yes. Courtside is local-first — your schedule, customers, and revenue data live on your device and keep working with zero signal. Brownout, Globe acting up, doesn't matter: your counter keeps running. Only the public booking page needs your customers to be online.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What if my phone is lost, broken, or stolen?</summary>
+        <div class="answer">Sign in on your new phone and cloud sync pulls your entire venue back — bookings, customers, courts, settings. And as a second seatbelt, Settings → Backup downloads everything as a single file you can keep in Google Drive; the app reminds you when a backup is getting old. Either way you're back in business in under a minute.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can my staff and I use it on different phones?</summary>
+        <div class="answer">Yes. Your account comes with cloud sync: sign in on a second phone, tablet, or the counter PC and your whole venue — bookings, customers, courts, settings — pulls right down. Changes sync automatically whenever you're online, and because Courtside is local-first, every device keeps working even when the connection drops.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens when my free trial ends?</summary>
+        <div class="answer">You pick a plan — ₱299/month or ₱3,000/year — and keep going. Your data stays on your device either way: nothing gets deleted, nothing gets locked hostage, and you can export everything as CSV before deciding.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens to my data if I cancel?</summary>
+        <div class="answer">Your data stays on your device — Courtside works locally first, syncing optionally. You can export everything as CSV anytime. We don't hold your business hostage.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Will customers see "Courtside" branding?</summary>
+        <div class="answer">Your venue name and branding take center stage on the booking page. A small "Powered by Courtside" line sits at the footer — that's it.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What if I need help?</summary>
+        <div class="answer">Reach out anytime via the contact link in the footer. Annual subscribers get priority support.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT / LEAD CAPTURE ====== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-head" style="margin-bottom:32px">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-h2">Have Questions?<br/>Talk to Us.</h2>
+          <p class="section-sub">
+            Not ready to start a trial yet? Got a custom requirement, a tournament setup,
+            or just want a quick walkthrough? Drop us a message and we'll get back within 24 hours.
+          </p>
+        </div>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value"><a href="mailto:rjamscxx@gmail.com">rjamscxx@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="ci-label">Response Time</div>
+              <div class="ci-value">Within 24 hours · Mon–Sat</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="ci-label">Based In</div>
+              <div class="ci-value">Philippines · Serving venues nationwide</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon" style="background:rgba(124,77,255,0.1);border-color:rgba(124,77,255,0.2)">
+              <!-- Viber logo mark -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="2"><path d="M20.3 5.7C19 4.4 16.2 3.1 12 3.1S5 4.4 3.7 5.7C2.4 7 1.1 9.8 1.1 14s1.3 7 2.6 8.3c1.3 1.3 4.1 2.6 8.3 2.6s7-1.3 8.3-2.6c1.3-1.3 2.6-4.1 2.6-8.3s-1.3-7-2.6-8.3z"/><path d="M15.5 16.5c-.3.3-.7.5-1.1.5h-.1c-3.3-.5-6-3.2-6.5-6.5 0-.4.1-.8.5-1.1l1.2-1.2c.4-.4 1-.4 1.4 0l1.1 1.1c.4.4.4 1 0 1.4l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.4-.4 1-.4 1.4 0l1.1 1.1c.4.4.4 1 0 1.4l-1.3 1z"/></svg>
+            </div>
+            <div>
+              <div class="ci-label">Viber / Call</div>
+              <div class="ci-value"><a href="viber://chat?number=639764086021">0976 408 6021</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <form id="contactForm" action="https://formsubmit.co/rjamscxx@gmail.com" method="POST">
+          <!-- FormSubmit configuration -->
+          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="New lead — Courtside landing page" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="#contact-success" />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="cf-name">Your Name<span class="req">*</span></label>
+              <input type="text" id="cf-name" name="name" class="form-input" required autocomplete="name" maxlength="60" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cf-email">Email<span class="req">*</span></label>
+              <input type="email" id="cf-email" name="email" class="form-input" required autocomplete="email" maxlength="80" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="cf-venue">Venue Name</label>
+              <input type="text" id="cf-venue" name="venue" class="form-input" placeholder="(optional)" maxlength="80" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cf-phone">Phone</label>
+              <input type="tel" id="cf-phone" name="phone" class="form-input" placeholder="09XX XXX XXXX" maxlength="20" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cf-message">Message<span class="req">*</span></label>
+            <textarea id="cf-message" name="message" class="form-textarea" required placeholder="Tell us about your venue and what you're looking for — number of courts, current setup, biggest pain points..." maxlength="1000"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send Message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="form-success" id="contactSuccess">
+          <div class="form-success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="form-success-title">Message Sent</div>
+          <div class="form-success-msg">Thanks for reaching out — we'll get back to you within 24 hours at the email you provided.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FINAL CTA ====== -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Take Your Venue<br/><span class="accent-gradient">Out of Spreadsheet Hell.</span></h2>
+    <p>14 days free. No credit card. Setup takes under 10 minutes. If it doesn't save you time in the first week, walk away.</p>
+    <a href="/app" class="btn-primary">
+      Start Your Free Trial
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-wrap">
+      <div class="brand-mark">
+        <svg class="court-logo" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+          <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.70"/>
+          <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.90"/>
+        </svg>
+      </div>
+      <span class="footer-brand">COURTSIDE</span>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="seed-demo.html?auto=1">Live Demo</a>
+      <a href="/book">Booking Demo</a>
+      <a href="/app">Sign In</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 COURTSIDE · Built for the Court</div>
+  </div>
+</footer>
+
+<!-- ====== MOBILE STICKY CTA BAR ====== -->
+<div class="mobile-cta-bar" id="mobileCta">
+  <div class="mobile-cta-inner">
+    <div class="mobile-cta-text">
+      <div class="mobile-cta-title">Start your free trial</div>
+      <div class="mobile-cta-sub">14 days · No credit card</div>
+    </div>
+    <a href="/app" class="mobile-cta-btn">
+      Try Free
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // HERO VIDEO ROTATOR — sports footage of the target market
+  // (basketball → badminton → volleyball, crossfading every 9s).
+  // Sources from Pexels (free license, hotlink-friendly CDN).
+  // Skipped entirely on reduced-motion or Save-Data — the ember
+  // gradient behind the veil is the fallback.
+  // ============================================================
+  (function() {
+    const vids = Array.from(document.querySelectorAll('.hero-video'));
+    const hero = document.querySelector('.hero');
+    if (!vids.length || !hero) return;
+
+    const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduced || saveData) { vids.forEach(v => v.remove()); return; }
+
+    // 720p on desktop, 540p on small screens — keeps mobile data sane
+    const hd = window.innerWidth >= 900;
+    // Order matches the .hero-sport chips: basketball → badminton → volleyball
+    // → tennis → futsal → pickleball → padel. The live chip follows the clip.
+    // `p` = poster frame (not every clip has one on Pexels' image CDN).
+    const sources = [
+      { // Basketball — night game under court lights
+        hd: 'https://videos.pexels.com/video-files/19570050/19570050-hd_1280_720_24fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/19570050/19570050-sd_960_540_24fps.mp4',
+        p:  'https://images.pexels.com/videos/19570050/pictures/preview-0.jpeg?auto=compress&cs=tinysrgb&w=1280' },
+      { // Badminton — doubles rally, indoor court
+        hd: 'https://videos.pexels.com/video-files/8053653/8053653-hd_1280_720_25fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/8053653/8053653-sd_960_540_25fps.mp4',
+        p:  'https://images.pexels.com/videos/8053653/pictures/preview-0.jpeg?auto=compress&cs=tinysrgb&w=1280' },
+      { // Volleyball — match at the net
+        hd: 'https://videos.pexels.com/video-files/6216958/6216958-hd_1280_720_30fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/6216958/6216958-sd_960_540_30fps.mp4' },
+      { // Tennis — baseline rally
+        hd: 'https://videos.pexels.com/video-files/8224602/8224602-hd_1280_720_30fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/8224602/8224602-sd_960_540_30fps.mp4',
+        p:  'https://images.pexels.com/videos/8224602/pictures/preview-0.jpeg?auto=compress&cs=tinysrgb&w=1280' },
+      { // Futsal — five-a-side match action
+        // (Pexels' "sd" renditions of this clip are actually 240p — too soft,
+        //  so mobile gets the 720p file as well)
+        hd: 'https://videos.pexels.com/video-files/19216281/19216281-hd_1280_720_30fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/19216281/19216281-hd_1280_720_30fps.mp4',
+        p:  'https://images.pexels.com/videos/19216281/pictures/preview-0.jpeg?auto=compress&cs=tinysrgb&w=1280' },
+      { // Pickleball — outdoor match at a shopping mall (very PH)
+        hd: 'https://videos.pexels.com/video-files/37318760/15806636_1280_720_30fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/37318760/15806635_960_540_30fps.mp4',
+        p:  'https://images.pexels.com/videos/37318760/pexels-photo-37318760.jpeg?auto=compress&cs=tinysrgb&w=1280' },
+      { // Padel — aerial court match in play
+        hd: 'https://videos.pexels.com/video-files/32210388/13737625_1280_720_24fps.mp4',
+        sd: 'https://videos.pexels.com/video-files/32210388/13737624_960_540_24fps.mp4' }
+    ];
+    const chips = Array.from(document.querySelectorAll('.hero-sport'));
+    const HOLD = 9000;
+    let cur = 0, timer = null, heroVisible = true;
+
+    function setChip(i) { chips.forEach((c, j) => c.classList.toggle('live', j === i)); }
+    function loadVid(v, i) {
+      if (sources[i].p) v.poster = sources[i].p;
+      v.src = hd ? sources[i].hd : sources[i].sd;
+      v.load();
+      v.dataset.loaded = '1';
+    }
+
+    loadVid(vids[0], 0);
+    vids[0].play().catch(() => {});
+
+    function next() {
+      const n = (cur + 1) % sources.length;
+      const nv = vids[n];
+      if (!nv.dataset.loaded) loadVid(nv, n);
+      let done = false;
+      const go = () => {
+        if (done) return;
+        done = true;
+        nv.play().catch(() => {});
+        nv.classList.add('active');
+        const prev = cur;
+        vids[prev].classList.remove('active');
+        cur = n;
+        setChip(cur);
+        setTimeout(() => vids[prev].pause(), 1500); // after crossfade
+        schedule();
+      };
+      if (nv.readyState >= 3) go();
+      else {
+        nv.addEventListener('canplaythrough', go, { once: true });
+        // slow network: skip this rotation, retry on the next tick
+        setTimeout(() => { if (!done) { done = true; schedule(); } }, 10000);
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (heroVisible && !document.hidden) next(); else schedule();
+      }, HOLD);
+    }
+    schedule();
+
+    // Pause playback when hero is off-screen or tab is hidden
+    new IntersectionObserver((entries) => {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) vids[cur].play().catch(() => {}); else vids[cur].pause();
+    }, { threshold: 0.05 }).observe(hero);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) vids[cur].pause();
+      else if (heroVisible) vids[cur].play().catch(() => {});
+    });
+
+    // Subtle depth parallax — video drifts slower than the content (fine pointers only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const media = document.querySelector('.hero-media');
+      const content = document.querySelector('.hero-content');
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, hero.offsetHeight);
+          media.style.transform = 'translateY(' + (y * 0.22) + 'px)';
+          content.style.transform = 'translateY(' + (y * 0.12) + 'px)';
+          content.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * 0.85));
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  })();
+
+  // ============================================================
+  // PRODUCT SCREENSHOT TABS — swap the real app screenshots
+  // ============================================================
+  (function() {
+    const tabs = document.querySelectorAll('.shot-tab');
+    const img = document.getElementById('shotImg');
+    if (!tabs.length || !img) return;
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        });
+        img.src = 'shots/app-' + tab.dataset.shot + '.png';
+        img.alt = tab.dataset.alt;
+      });
+    });
+    // warm the other screenshots once the first becomes visible
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      tabs.forEach(t => { new Image().src = 'shots/app-' + t.dataset.shot + '.png'; });
+    }, { rootMargin: '200px' }).observe(img);
+  })();
+
+  // ============================================================
+  // COUNT-UP — benefit numbers tick up when they scroll into view
+  // ============================================================
+  (function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = document.querySelectorAll('.benefit-num');
+    if (!els.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const m = (e.target.textContent || '').trim().match(/^(\d+)(.*)$/);
+        if (!m || parseInt(m[1], 10) === 0) return;
+        const target = parseInt(m[1], 10), suffix = m[2];
+        const t0 = performance.now(), dur = 1100;
+        (function tick(now) {
+          // clamp both ends — rAF timestamps can precede performance.now()
+          const p = Math.min(Math.max((now - t0) / dur, 0), 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          e.target.textContent = (Math.round(target * eased) || 0) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ============================================================
+  // CLEAN APP URLS — when served over http(s) the netlify.toml /
+  // vercel.json rewrites are live, so swap the raw filename links
+  // for /app, /book, and /demo. Untouched on file:// so local
+  // preview works.
+  // ============================================================
+  (function() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!h) return;
+      if (h.indexOf('seed-demo.html') !== -1) { a.setAttribute('href', '/demo'); return; }
+      if (h.indexOf('/app') === -1) return;
+      a.setAttribute('href', h.indexOf('book=1') !== -1 ? '/book' : '/app');
+    });
+  })();
+
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.pain-card, .feature-card, .benefit-card, .step, .price-card, .faq-item, .founder-card, .offer-card, .mockup, .contact-form-card, .contact-info-item, .roi-card, .compare-wrap').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // Contact form success state — triggered by FormSubmit's _next redirect
+  function _showContactSuccess() {
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('contactSuccess');
+    if (!form || !success) return;
+    form.style.display = 'none';
+    success.classList.add('show');
+    // Scroll to the contact section so the user sees the confirmation
+    const section = document.getElementById('contact');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (location.hash === '#contact-success') {
+    _showContactSuccess();
+    // Clean the hash so a refresh doesn't keep showing success state
+    history.replaceState(null, '', location.pathname + '#contact');
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#contact-success') _showContactSuccess();
+  });
+
+  // ============================================================
+  // ROI / LOST REVENUE CALCULATOR
+  // ============================================================
+  (function() {
+    const courts  = document.getElementById('roiCourts');
+    const rate    = document.getElementById('roiRate');
+    const hours   = document.getElementById('roiHours');
+    const missed  = document.getElementById('roiMissed');
+    if (!courts) return;
+
+    const courtsVal  = document.getElementById('roiCourtsVal');
+    const rateVal    = document.getElementById('roiRateVal');
+    const hoursVal   = document.getElementById('roiHoursVal');
+    const missedVal  = document.getElementById('roiMissedVal');
+    const lossWeekly = document.getElementById('roiLossWeekly');
+    const lossMonth  = document.getElementById('roiLossMonthly');
+    const lossYear   = document.getElementById('roiLossYearly');
+
+    function fmt(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 100000)  return Math.round(n / 1000) + 'K';
+      return Math.round(n).toLocaleString();
+    }
+
+    function recalc() {
+      const c = parseInt(courts.value, 10);
+      const r = parseInt(rate.value, 10);
+      const h = parseInt(hours.value, 10);
+      const m = parseInt(missed.value, 10);
+
+      courtsVal.textContent = c;
+      rateVal.textContent   = r.toLocaleString();
+      hoursVal.innerHTML    = h + '<span class="unit">hrs</span>';
+      missedVal.textContent = m;
+
+      // Lost revenue formula:
+      //   Each missed booking averages ~1.5 hours
+      //   Plus: each court running at <80% utilization wastes (hours × rate × 0.15) per day on idle time
+      //   We weight the missed-bookings number heavier since it's the most concrete pain
+      const avgBookingHrs = 1.5;
+      const directLossWeekly = m * avgBookingHrs * r;
+      // Idle/under-utilization estimate — modest, doesn't dominate the number
+      const idleLossWeekly   = c * h * r * 0.05 * 7;
+      const weekly  = directLossWeekly + idleLossWeekly;
+      const monthly = weekly * 4.33;
+      const yearly  = weekly * 52;
+
+      lossWeekly.textContent = fmt(weekly);
+      lossMonth.textContent  = fmt(monthly);
+      lossYear.textContent   = fmt(yearly);
+    }
+
+    [courts, rate, hours, missed].forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  })();
+
+  // ============================================================
+  // MOBILE STICKY CTA BAR — show after scrolling past hero,
+  // hide on pricing/contact/final-cta sections (no need to compete)
+  // ============================================================
+  (function() {
+    const bar = document.getElementById('mobileCta');
+    if (!bar) return;
+    const hero = document.querySelector('.hero');
+    const hideOn = ['pricing', 'contact', 'roi'].map(id => document.getElementById(id)).filter(Boolean);
+    const finalCta = document.querySelector('.final-cta');
+    if (finalCta) hideOn.push(finalCta);
+
+    let shouldHide = false;
+
+    // Use IntersectionObserver to detect "competing" sections in view
+    const hideObserver = new IntersectionObserver((entries) => {
+      shouldHide = entries.some(e => e.isIntersecting && e.intersectionRatio > 0.3);
+      update();
+    }, { threshold: [0, 0.3, 0.6] });
+    hideOn.forEach(el => hideObserver.observe(el));
+
+    // Show bar only after scrolling past hero
+    let scrolledPastHero = false;
+    if (hero) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        scrolledPastHero = !entries[0].isIntersecting;
+        update();
+      }, { threshold: 0 });
+      heroObserver.observe(hero);
+    } else {
+      scrolledPastHero = true;
+    }
+
+    function update() {
+      if (window.innerWidth > 720) {
+        bar.classList.remove('visible');
+        document.body.classList.remove('has-mobile-cta');
+        return;
+      }
+      const visible = scrolledPastHero && !shouldHide;
+      bar.classList.toggle('visible', visible);
+      document.body.classList.toggle('has-mobile-cta', visible);
+    }
+
+    update();
+    window.addEventListener('resize', update, { passive: true });
+  })();
+</script>
+
+<script>
+// Cookieless page-view beacon → Supabase page_views (owner-only readable).
+// Keeps ?s= source tags from outreach links so DM → demo conversion is visible.
+(function () {
+  try {
+    if (!/^https:$/.test(location.protocol)) return;
+    if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
+    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/rest/v1/page_views', {
+      method: 'POST',
+      headers: {
+        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q',
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        path: location.pathname.slice(0, 80),
+        query: (location.search || '').slice(0, 120) || null,
+        referrer: (document.referrer || '').slice(0, 200) || null,
+        device: window.innerWidth <= 820 ? 'mobile' : 'desktop'
+      })
+    }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
+
+</body>
+</html>

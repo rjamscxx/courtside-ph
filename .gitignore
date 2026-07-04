@@ -1,0 +1,10 @@
+payment qr codes/
+marketing/
+DEPLOY.md
+.vercel/
+.supabase-token
+supabase/.anon-key
+supabase/.dbpass
+supabase/.service-key
+supabase/.temp/
+supabase/smoke-test.mjs

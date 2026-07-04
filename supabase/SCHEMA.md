@@ -1,0 +1,69 @@
+# Courtside PH — Database Schema
+
+**Project:** `courtside-ph` · region `ap-southeast-1` (Singapore) · Postgres 17
+**Project ref:** `ljdcqoeleqtttzjpcwoi` · URL `https://ljdcqoeleqtttzjpcwoi.supabase.co`
+
+## Design in one sentence
+The app stays **local-first** and syncs **one JSON blob per venue** (`venue_state`); a database trigger automatically **shreds that blob into proper relational tables** on every sync. The blob is the *write model* (simple, conflict-safe). The tables are the *read model* (typed, indexed, queryable).
+
+```
+ app (browser, localStorage)
+        │  push_state(blob, rev)        ← optimistic concurrency
+        ▼
+ venue_state  ──trigger: project_venue_state()──►  courts
+ (jsonb blob)                                       bookings
+                                                    teams
+                                                    pending_requests
+                                                    customers   (aggregated)
+        │
+        ▼
+ owner_dashboard (view)  ← RJ's mission control: one row per venue
+```
+
+## Tables
+
+### Account & sync (write side)
+| Table | Purpose | Key |
+|---|---|---|
+| `venue_accounts` | One row per signup. Auto-created by trigger on `auth.users` insert. Holds trial clock + plan. | `user_id` |
+| `venue_state` | The synced app-state blob + `rev` counter. Written via `push_state()` RPC only. | `user_id` |
+| `app_owners` | Who gets the god-view (you). | `user_id` |
+
+### Projection tables (read side — never write directly)
+| Table | Derived from blob path | Notes |
+|---|---|---|
+| `courts` | `state.courts[]` | rate, sport, location |
+| `bookings` | `state.bookings[]` | typed date/time, customer, payment status |
+| `teams` | `state.teams[]` | |
+| `pending_requests` | `state.pendingBookings[]` | public booking approvals |
+| `customers` | aggregated from `bookings` | visits, hours, spend (mirrors the app's CRM logic; key = phone else name) |
+
+### View
+| View | Purpose |
+|---|---|
+| `owner_dashboard` | One row per venue: trial days left, last sync, booking/court/customer counts, lifetime revenue. RLS-respecting. |
+
+## Security (RLS)
+- Every projection + account table: a venue reads **only its own rows** (`venue_id = auth.uid()`); an **app owner reads all**.
+- Projection tables have **no insert/update/delete policies** — only the `SECURITY DEFINER` trigger writes them, so they can never drift from the synced blob.
+- `push_state()` enforces optimistic concurrency: a device must send the `rev` it last saw; a stale write raises `stale_rev` so the device pulls + merges instead of clobbering newer data.
+- Trial/plan fields on `venue_accounts` can only be changed by an app owner (`guard_plan_changes` trigger) — a venue can't extend its own trial.
+
+## Migrations
+| File | What |
+|---|---|
+| `0001_sync_layer.sql` | accounts, state blob, app_owners, `push_state()`, signup trigger, base RLS |
+| `0002_projections.sql` | projection tables, the shredder trigger, customers aggregation, `owner_dashboard` view, plan-guard fix |
+
+## Verified (2026-06-11)
+End-to-end test (`_video/db-test.js`): created a venue user → signup row auto-created (14d trial) → pushed a realistic blob → trigger projected 2 courts, 3 bookings, 1 pending, 2 aggregated customers (Juan Cruz: 2 visits/4h/₱1400 ✓) → owner_dashboard showed venue with ₱1,850 lifetime revenue → cleanup cascaded. **All green.**
+
+## To make yourself the app owner (after you create your real account in the app)
+```sql
+insert into public.app_owners (user_id)
+select id from auth.users where email = 'rjamscxx@gmail.com';
+```
+(Run in the Supabase SQL editor once your account exists.)
+
+## Local keys (gitignored / never deployed)
+`supabase/.dbpass`, `supabase/.service-key`, `supabase/.anon-key`, `.supabase-token` — all in `.vercelignore`. Keep them; losing `.dbpass` means resetting the DB password to run migrations.

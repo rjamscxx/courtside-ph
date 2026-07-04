@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>COURTSIDE · Owner Console</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect x='6' y='6' width='188' height='108' rx='8' fill='none' stroke='%23f97316' stroke-width='9' opacity='0.92'/%3E%3Cline x1='100' y1='6' x2='100' y2='114' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='20' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='6' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Crect x='150' y='32' width='44' height='56' fill='none' stroke='%23f97316' stroke-width='5' opacity='0.7'/%3E%3Ccircle cx='100' cy='60' r='6' fill='%23f97316' opacity='0.9'/%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0908; --surface: #17140f; --surface-2: #1c1812; --surface-3: #221d15;
+    --border: #2a2419; --border-soft: #1f1b14; --border-strong: #3a3224;
+    --ember: #f97316; --ember-2: #fb923c;
+    --text: #f5f1ea; --text-2: #c8bfb1; --text-3: #9a9184;
+    --green: #10b981; --red: #ef4444; --amber: #f59e0b;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(249,115,22,0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 28px 20px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .hd { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .hd svg { width: 52px; height: auto; color: var(--ember); flex-shrink: 0; }
+  .hd h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+  .hd p { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); margin-top: 3px; }
+  .hd .right { margin-left: auto; display: flex; gap: 8px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
+
+  /* gate */
+  #gate { max-width: 380px; margin: 12vh auto 0; text-align: center; }
+  #gate .card { padding: 32px 28px; }
+  #gate h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  #gate p { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 18px; }
+  #gate input {
+    width: 100%; padding: 13px 16px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--mono); font-size: 16px;
+    text-align: center; letter-spacing: 0.3em; outline: none;
+  }
+  #gate input:focus { border-color: var(--ember); }
+  #gateMsg { font-size: 12px; color: var(--red); margin-top: 10px; min-height: 16px; }
+
+  /* summary chips */
+  .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .chip .n { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+  .chip .l { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-top: 4px; }
+  .chip.warn .n { color: var(--amber); }
+  .chip.good .n { color: var(--green); }
+
+  /* venue rows */
+  .venue { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
+  .venue:last-child { border-bottom: none; }
+  .v-av {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.35);
+    color: var(--ember); font-weight: 800; display: grid; place-items: center;
+  }
+  .v-main { flex: 1; min-width: 180px; }
+  .v-name { font-weight: 700; font-size: 14.5px; }
+  .v-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; overflow-wrap: anywhere; }
+  .v-status { text-align: right; min-width: 150px; }
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 9.5px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid;
+  }
+  .badge.trial    { color: var(--ember-2); border-color: rgba(249,115,22,0.4); background: rgba(249,115,22,0.08); }
+  .badge.expiring { color: var(--amber);  border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.08); }
+  .badge.expired  { color: var(--red);    border-color: rgba(239,68,68,0.4);  background: rgba(239,68,68,0.08); }
+  .badge.paid     { color: var(--green);  border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.08); }
+  .v-count { font-family: var(--mono); font-size: 11px; color: var(--text-2); margin-top: 6px; }
+  .v-actions { display: flex; gap: 6px; }
+  .v-actions button {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-3);
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .v-actions button:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .btn {
+    background: var(--ember); border: none; color: #fff; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 12.5px; letter-spacing: 0.04em;
+    padding: 11px 18px; border-radius: 10px;
+  }
+  .btn:hover { background: #ea580c; }
+  .btn.ghost { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
+  .btn.ghost:hover { border-color: var(--border-strong); color: var(--text); }
+
+  .empty { text-align: center; padding: 40px 16px; color: var(--text-3); font-size: 13.5px; line-height: 1.7; }
+
+  /* form modal */
+  #modal { position: fixed; inset: 0; background: rgba(6,5,4,0.75); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  #modal.open { display: flex; }
+  #modal .card { width: 100%; max-width: 440px; margin: 0; }
+  #modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+  .f { margin-bottom: 12px; }
+  .f label { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 5px; }
+  .f input, .f select, .f textarea {
+    width: 100%; padding: 10px 12px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--ember); }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+
+  .note { font-size: 12px; color: var(--text-3); line-height: 1.65; background: rgba(249,115,22,0.06); border: 1px solid rgba(249,115,22,0.18); border-radius: 10px; padding: 12px 14px; }
+  #console { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ PASSCODE GATE ============ -->
+  <div id="gate">
+    <div class="hd" style="justify-content:center">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+        <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="card">
+      <h2 id="gateTitle">Owner Console</h2>
+      <p id="gateDesc">Enter your passcode.</p>
+      <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" />
+      <div id="gateMsg"></div>
+    </div>
+  </div>
+
+  <!-- ============ CONSOLE ============ -->
+  <div id="console">
+    <div class="hd">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="188" height="108" rx="8" fill="none" stroke="currentColor" stroke-width="9" opacity="0.92"/>
+        <line x1="100" y1="6" x2="100" y2="114" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <circle cx="100" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <rect x="6" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <rect x="150" y="32" width="44" height="56" fill="none" stroke="currentColor" stroke-width="5" opacity="0.7"/>
+        <circle cx="100" cy="60" r="6" fill="currentColor" opacity="0.9"/>
+      </svg>
+      <div>
+        <h1>Owner Console</h1>
+        <p>Courtside PH · Venue Registry</p>
+      </div>
+      <div class="right">
+        <button class="btn ghost" onclick="exportRegistry()">Export</button>
+        <button class="btn ghost" onclick="document.getElementById('impFile').click()">Import</button>
+        <input type="file" id="impFile" accept=".json" style="display:none" onchange="importRegistry(event)" />
+        <button class="btn" onclick="openForm()">+ Add Venue</button>
+      </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <!-- ============ CLOUD VENUES (live from Supabase) ============ -->
+    <div class="card" id="cloudCard">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <h3 style="font-size:15px;font-weight:800">Cloud Venues</h3>
+        <span style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3)">live · supabase</span>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn ghost" id="cloudRefreshBtn" onclick="cloudRefresh()" style="display:none">Refresh</button>
+          <button class="btn ghost" id="cloudOutBtn" onclick="cloudSignOut()" style="display:none">Sign Out</button>
+        </div>
+      </div>
+      <div id="cloudTraffic" style="display:none;margin-bottom:16px"></div>
+      <div id="cloudAuth">
+        <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:12px">
+          Sign in with your Courtside owner account to see every venue live — trial countdowns,
+          payment claims, and one-click plan activation after you verify a QR transfer.
+        </p>
+        <div class="f2">
+          <div class="f"><label>Email</label><input id="cloudEmail" type="email" value="" autocomplete="username" /></div>
+          <div class="f"><label>Password</label><input id="cloudPass" type="password" autocomplete="current-password" /></div>
+        </div>
+        <button class="btn" onclick="cloudSignIn()">Sign In to Cloud</button>
+        <div id="cloudAuthMsg" style="font-size:12px;color:var(--red);margin-top:8px;min-height:14px"></div>
+      </div>
+      <div id="cloudList" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <div id="list"></div>
+    </div>
+
+    <div class="note">
+      <strong>How this works:</strong> Cloud Venues (above) is live from the database — every signup appears
+      there automatically with its 14-day countdown. When someone pays via your GCash/BPI/GoTyme QR, you get a
+      "COURTSIDE — PAYMENT CLAIM" email with their reference number; verify the transfer in your bank app, then
+      hit <strong>Activate</strong> on their row — their app unlocks on its next sync. The manual registry below
+      is your offline backup/notes; signup + payment-claim emails still arrive as a paper trail. This page is
+      not linked from anywhere public.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD/EDIT MODAL ============ -->
+<div id="modal">
+  <div class="card">
+    <h3 id="modalTitle">Add Venue</h3>
+    <div class="f"><label>Owner / Contact Name</label><input id="fName" /></div>
+    <div class="f2">
+      <div class="f"><label>Email</label><input id="fEmail" /></div>
+      <div class="f"><label>Phone</label><input id="fPhone" /></div>
+    </div>
+    <div class="f"><label>Venue Name</label><input id="fVenue" /></div>
+    <div class="f2">
+      <div class="f"><label>Trial Started</label><input id="fTrialStart" type="date" /></div>
+      <div class="f"><label>Plan</label>
+        <select id="fPlan">
+          <option value="">Trial only</option>
+          <option value="monthly">Paid — Monthly (₱299)</option>
+          <option value="annual">Paid — Annual (₱3,000)</option>
+        </select>
+      </div>
+    </div>
+    <div class="f" id="fSubWrap" style="display:none"><label>Subscription Started</label><input id="fSubStart" type="date" /></div>
+    <div class="f"><label>Notes</label><textarea id="fNotes" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeForm()">Cancel</button>
+      <button class="btn" onclick="saveForm()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const REG_KEY = 'courtside.owner.v1';
+const PASS_KEY = 'courtside.owner.pass';
+const TRIAL_DAYS = 14;
+const DAY = 86400000;
+
+// ---------- passcode gate ----------
+async function hash(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('cs-owner::' + s));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+const gateInput = document.getElementById('gateInput');
+const stored = localStorage.getItem(PASS_KEY);
+if (!stored) {
+  document.getElementById('gateTitle').textContent = 'Set Your Passcode';
+  document.getElementById('gateDesc').textContent = 'First visit on this browser — choose a passcode (you’ll need it every time).';
+}
+gateInput.addEventListener('keydown', async e => {
+  if (e.key !== 'Enter') return;
+  const v = gateInput.value.trim();
+  if (v.length < 4) { document.getElementById('gateMsg').textContent = 'At least 4 characters.'; return; }
+  const h = await hash(v);
+  if (!localStorage.getItem(PASS_KEY)) {
+    localStorage.setItem(PASS_KEY, h);
+    unlock();
+  } else if (h === localStorage.getItem(PASS_KEY)) {
+    unlock();
+  } else {
+    document.getElementById('gateMsg').textContent = 'Wrong passcode.';
+    gateInput.value = '';
+  }
+});
+function unlock() {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('console').style.display = 'block';
+  render();
+}
+setTimeout(() => gateInput.focus(), 200);
+
+// ---------- registry ----------
+function load() { try { return JSON.parse(localStorage.getItem(REG_KEY) || '[]'); } catch (_) { return []; } }
+function save(list) { localStorage.setItem(REG_KEY, JSON.stringify(list)); }
+
+function statusOf(v) {
+  const now = Date.now();
+  if (v.plan && v.subStart) {
+    const len = v.plan === 'annual' ? 365 * DAY : 30 * DAY;
+    const ends = new Date(v.subStart).getTime() + len;
+    const left = Math.ceil((ends - now) / DAY);
+    if (left < 0)  return { cls: 'expired',  label: 'Sub Expired',  count: Math.abs(left) + 'd overdue', ends, urgency: 0 };
+    if (left <= 5) return { cls: 'expiring', label: v.plan, count: 'renews in ' + left + 'd', ends, urgency: 1 };
+    return { cls: 'paid', label: v.plan, count: 'renews in ' + left + 'd', ends, urgency: 3 };
+  }
+  const start = v.trialStart ? new Date(v.trialStart).getTime() : now;
+  const ends = start + TRIAL_DAYS * DAY;
+  const left = Math.ceil((ends - now) / DAY);
+  if (left < 0)  return { cls: 'expired',  label: 'Trial Expired', count: Math.abs(left) + 'd ago — follow up!', ends, urgency: 0 };
+  if (left <= 3) return { cls: 'expiring', label: 'Trial',         count: left + 'd left — check in', ends, urgency: 1 };
+  return { cls: 'trial', label: 'Trial', count: left + 'd of ' + TRIAL_DAYS + ' left', ends, urgency: 2 };
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function render() {
+  const list = load();
+  const chips = document.getElementById('chips');
+  const el = document.getElementById('list');
+
+  const trials   = list.filter(v => !v.plan);
+  const paid     = list.filter(v => v.plan);
+  const expiring = list.filter(v => { const s = statusOf(v); return s.cls === 'expiring' || s.cls === 'expired'; });
+
+  chips.innerHTML =
+    '<div class="chip"><div class="n">' + list.length + '</div><div class="l">Venues</div></div>' +
+    '<div class="chip"><div class="n">' + trials.length + '</div><div class="l">On Trial</div></div>' +
+    '<div class="chip good"><div class="n">' + paid.length + '</div><div class="l">Paying</div></div>' +
+    '<div class="chip warn"><div class="n">' + expiring.length + '</div><div class="l">Need Attention</div></div>';
+
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty">No venues yet.<br/>When a signup email arrives, hit <strong>+ Add Venue</strong> to start tracking their countdown.</div>';
+    return;
+  }
+
+  const sorted = list.slice().sort((a, b) => statusOf(a).urgency - statusOf(b).urgency || statusOf(a).ends - statusOf(b).ends);
+  el.innerHTML = sorted.map(v => {
+    const s = statusOf(v);
+    const init = (v.name || v.venue || '?').charAt(0).toUpperCase();
+    return '<div class="venue">' +
+      '<div class="v-av">' + esc(init) + '</div>' +
+      '<div class="v-main">' +
+        '<div class="v-name">' + esc(v.venue || v.name || 'Unnamed') + '</div>' +
+        '<div class="v-sub">' + esc(v.name || '') + (v.email ? ' · ' + esc(v.email) : '') + (v.phone ? ' · ' + esc(v.phone) : '') +
+        (v.notes ? '<br/>' + esc(v.notes) : '') + '</div>' +
+      '</div>' +
+      '<div class="v-status">' +
+        '<span class="badge ' + s.cls + '">' + esc(s.label) + '</span>' +
+        '<div class="v-count">' + esc(s.count) + ' · ends ' + new Date(s.ends).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' }) + '</div>' +
+      '</div>' +
+      '<div class="v-actions">' +
+        '<button onclick="openForm(\'' + v.id + '\')" title="Edit">✎</button>' +
+        '<button onclick="removeVenue(\'' + v.id + '\')" title="Delete">✕</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ---------- add / edit ----------
+let editing = null;
+document.getElementById('fPlan').addEventListener('change', e => {
+  document.getElementById('fSubWrap').style.display = e.target.value ? 'block' : 'none';
+});
+function openForm(id) {
+  editing = id || null;
+  const v = editing ? load().find(x => x.id === editing) : null;
+  document.getElementById('modalTitle').textContent = v ? 'Edit Venue' : 'Add Venue';
+  document.getElementById('fName').value = v ? v.name || '' : '';
+  document.getElementById('fEmail').value = v ? v.email || '' : '';
+  document.getElementById('fPhone').value = v ? v.phone || '' : '';
+  document.getElementById('fVenue').value = v ? v.venue || '' : '';
+  document.getElementById('fTrialStart').value = v && v.trialStart ? v.trialStart : new Date().toISOString().slice(0, 10);
+  document.getElementById('fPlan').value = v ? v.plan || '' : '';
+  document.getElementById('fSubStart').value = v && v.subStart ? v.subStart : '';
+  document.getElementById('fSubWrap').style.display = (v && v.plan) ? 'block' : 'none';
+  document.getElementById('fNotes').value = v ? v.notes || '' : '';
+  document.getElementById('modal').classList.add('open');
+  setTimeout(() => document.getElementById('fName').focus(), 100);
+}
+function closeForm() { document.getElementById('modal').classList.remove('open'); editing = null; }
+function saveForm() {
+  const list = load();
+  const data = {
+    id: editing || 'v_' + Math.random().toString(36).slice(2, 10),
+    name: document.getElementById('fName').value.trim(),
+    email: document.getElementById('fEmail').value.trim(),
+    phone: document.getElementById('fPhone').value.trim(),
+    venue: document.getElementById('fVenue').value.trim(),
+    trialStart: document.getElementById('fTrialStart').value,
+    plan: document.getElementById('fPlan').value || null,
+    subStart: document.getElementById('fSubStart').value || null,
+    notes: document.getElementById('fNotes').value.trim(),
+    addedAt: editing ? (list.find(x => x.id === editing) || {}).addedAt || Date.now() : Date.now()
+  };
+  if (!data.name && !data.venue) { alert('Give it at least a name or venue.'); return; }
+  const idx = list.findIndex(x => x.id === data.id);
+  if (idx >= 0) list[idx] = data; else list.push(data);
+  save(list);
+  closeForm();
+  render();
+}
+function removeVenue(id) {
+  if (!confirm('Remove this venue from the registry?')) return;
+  save(load().filter(x => x.id !== id));
+  render();
+}
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeForm(); });
+
+// ---------- export / import ----------
+function exportRegistry() {
+  const blob = new Blob([JSON.stringify({ _format: 'courtside.owner.v1', venues: load() }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'courtside-owner-registry-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 100);
+}
+function importRegistry(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!Array.isArray(parsed.venues)) throw new Error('Invalid registry file');
+      if (!confirm('Replace the current registry with ' + parsed.venues.length + ' venues?')) return;
+      save(parsed.venues);
+      render();
+    } catch (err) { alert('Import failed: ' + err.message); }
+  };
+  r.readAsText(file);
+  e.target.value = '';
+}
+
+// refresh countdowns every minute while open
+setInterval(() => { if (document.getElementById('console').style.display === 'block') render(); }, 60000);
+
+// ============================================================
+// CLOUD VENUES — live venue_accounts/owner_dashboard via Supabase.
+// Sign in with the owner account; RLS + the plan-guard trigger mean
+// only app_owners can read all rows or change plans.
+// ============================================================
+const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+const SB_TOK_KEY = 'courtside.owner.sb';
+
+function sbToken() { try { return JSON.parse(localStorage.getItem(SB_TOK_KEY) || 'null'); } catch (_) { return null; } }
+function sbApi(path, opt = {}) {
+  const t = sbToken();
+  return fetch(SB_URL + path, { ...opt, headers: {
+    apikey: SB_ANON,
+    Authorization: 'Bearer ' + (t ? t.access_token : SB_ANON),
+    'Content-Type': 'application/json',
+    ...(opt.headers || {})
+  } });
+}
+
+async function cloudSignIn() {
+  const msg = document.getElementById('cloudAuthMsg');
+  msg.textContent = '';
+  const email = document.getElementById('cloudEmail').value.trim();
+  const pass = document.getElementById('cloudPass').value;
+  if (!email || !pass) { msg.textContent = 'Enter email and password.'; return; }
+  try {
+    const r = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: { apikey: SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const j = await r.json();
+    if (!j.access_token) { msg.textContent = j.error_description || j.msg || 'Sign-in failed.'; return; }
+    localStorage.setItem(SB_TOK_KEY, JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token }));
+    cloudRefresh();
+  } catch (_) { msg.textContent = 'Network error — try again.'; }
+}
+
+function cloudSignOut() {
+  localStorage.removeItem(SB_TOK_KEY);
+  document.getElementById('cloudAuth').style.display = '';
+  document.getElementById('cloudList').style.display = 'none';
+  document.getElementById('cloudRefreshBtn').style.display = 'none';
+  document.getElementById('cloudOutBtn').style.display = 'none';
+}
+
+async function cloudRefresh() {
+  const host = document.getElementById('cloudList');
+  try {
+    let r = await sbApi('/rest/v1/owner_dashboard?select=*&order=trial_started.desc');
+    if (r.status === 401) {                       // expired — try refresh token once
+      const t = sbToken();
+      if (t && t.refresh_token) {
+        const rr = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', headers: { apikey: SB_ANON, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: t.refresh_token })
+        });
+        const j = await rr.json();
+        if (j.access_token) {
+          localStorage.setItem(SB_TOK_KEY, JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token }));
+          r = await sbApi('/rest/v1/owner_dashboard?select=*&order=trial_started.desc');
+        }
+      }
+      if (r.status === 401) { cloudSignOut(); return; }
+    }
+    const rows = await r.json();
+    document.getElementById('cloudAuth').style.display = 'none';
+    host.style.display = '';
+    document.getElementById('cloudRefreshBtn').style.display = '';
+    document.getElementById('cloudOutBtn').style.display = '';
+    if (!Array.isArray(rows) || !rows.length) {
+      host.innerHTML = '<div class="empty">No cloud venues yet — every new signup lands here automatically.</div>';
+      return;
+    }
+    host.innerHTML = rows.map(v => {
+      const days = v.trial_days_left ?? 0;
+      const badge = v.plan
+        ? `<span class="badge paid">${esc(v.plan)} active</span>`
+        : days <= 0 ? '<span class="badge expired">trial expired</span>'
+        : days <= 3 ? `<span class="badge expiring">${days}d left</span>`
+        : `<span class="badge trial">trial · ${days}d left</span>`;
+      const sync = v.last_sync ? new Date(v.last_sync).toLocaleString() : 'never synced';
+      const rev = Number(v.lifetime_revenue || 0).toLocaleString();
+      const planBtns = v.plan
+        ? `<button class="btn ghost" onclick="setPlan('${esc(v.user_id)}', null)">Clear Plan</button>`
+        : `<button class="btn ghost" onclick="setPlan('${esc(v.user_id)}', 'monthly')">Activate ₱299/mo</button>
+           <button class="btn ghost" onclick="setPlan('${esc(v.user_id)}', 'annual')">Activate ₱3,000/yr</button>`;
+      return `
+        <div class="venue">
+          <div class="v-av">${esc((v.venue_name || v.name || v.email || '?').slice(0, 1).toUpperCase())}</div>
+          <div class="v-main">
+            <div class="v-name">${esc(v.venue_name || '(venue not named yet)')}</div>
+            <div class="v-sub">${esc(v.name || '')} · ${esc(v.email || '')}</div>
+            <div class="v-count">${v.bookings || 0} bookings · ${v.courts || 0} courts · ₱${rev} lifetime · last sync ${esc(sync)}</div>
+          </div>
+          <div class="v-status">${badge}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${planBtns}</div>
+        </div>`;
+    }).join('');
+  } catch (_) {
+    host.innerHTML = '<div class="empty">Could not load cloud venues — check your connection.</div>';
+  }
+}
+
+async function setPlan(userId, plan) {
+  const label = plan ? 'Activate the ' + plan + ' plan' : 'CLEAR the plan';
+  if (!confirm(label + ' for this venue?\n\nOnly do this after the transfer shows in your GCash/BPI/GoTyme app.')) return;
+  const body = plan
+    ? { plan, plan_started_at: new Date().toISOString() }
+    : { plan: null, plan_started_at: null };
+  const r = await sbApi('/rest/v1/venue_accounts?user_id=eq.' + encodeURIComponent(userId), {
+    method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(body)
+  });
+  if (r.status >= 200 && r.status < 300) {
+    cloudRefresh();
+  } else {
+    alert('Plan update failed (' + r.status + ') — are you signed in with the owner account?');
+  }
+}
+
+// ── Traffic (last 7 days, from the page_views beacon) ────────
+async function loadTraffic() {
+  const host = document.getElementById('cloudTraffic');
+  try {
+    const since = new Date(Date.now() - 7 * 86400000).toISOString();
+    const r = await sbApi('/rest/v1/page_views?select=path,query,device,ts&ts=gte.' + since + '&order=ts.desc&limit=5000');
+    if (!r.ok) { host.style.display = 'none'; return; }
+    const rows = await r.json();
+    host.style.display = '';
+    if (!rows.length) {
+      host.innerHTML = '<div style="font-size:12px;color:var(--text-3)">No traffic recorded yet (last 7 days). Views land here the moment someone opens the site.</div>';
+      return;
+    }
+    const byPath = {}, bySource = {}, byDevice = { mobile: 0, desktop: 0 };
+    rows.forEach(v => {
+      byPath[v.path] = (byPath[v.path] || 0) + 1;
+      byDevice[v.device === 'mobile' ? 'mobile' : 'desktop']++;
+      const m = /[?&]s=([^&]+)/.exec(v.query || '');
+      if (m) bySource[decodeURIComponent(m[1]).slice(0, 20)] = (bySource[decodeURIComponent(m[1]).slice(0, 20)] || 0) + 1;
+    });
+    const top = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const pathRows = top(byPath).map(([k, n]) =>
+      `<span style="display:inline-block;margin:0 10px 6px 0;font-family:var(--mono);font-size:11px;color:var(--text-2)"><strong style="color:var(--ember)">${n}</strong> ${esc(k)}</span>`).join('');
+    const srcRows = Object.keys(bySource).length
+      ? top(bySource).map(([k, n]) =>
+        `<span style="display:inline-block;margin:0 10px 6px 0;font-family:var(--mono);font-size:11px;color:var(--text-2)"><strong style="color:var(--green)">${n}</strong> s=${esc(k)}</span>`).join('')
+      : '<span style="font-family:var(--mono);font-size:11px;color:var(--text-3)">no tagged links yet — share /demo?s=dm in DMs, ?s=fb in posts</span>';
+    host.innerHTML =
+      `<div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px">` +
+      `Traffic · last 7 days · ${rows.length} views · ${byDevice.mobile} mobile / ${byDevice.desktop} desktop</div>` +
+      `<div>${pathRows}</div><div style="margin-top:4px">${srcRows}</div>`;
+  } catch (_) { host.style.display = 'none'; }
+}
+
+const _origCloudRefresh = cloudRefresh;
+cloudRefresh = async function () { await _origCloudRefresh(); loadTraffic(); };
+
+// auto-open cloud panel if a session is stored
+if (sbToken()) cloudRefresh();
+</script>
+</body>
+</html>
