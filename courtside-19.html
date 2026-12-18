@@ -7264,32 +7264,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   <!-- ============== OVERVIEW ============== -->
   <section class="view active" id="view-overview">
-    <div class="hero">
-      <span class="hero-tag"><span class="dot"></span><span id="liveLabel">Live Schedule · This Week</span></span>
-      <h1 class="hero-title">RUN THE FLOOR<br><span class="accent">ON COURTSIDE.</span></h1>
-      <p class="hero-desc">A premium court reservation system built for serious programs. Schedule games, manage practices, and keep every court accounted for — without the chaos.</p>
-      <div class="hero-cta">
-        <button class="btn-primary" onclick="setView('schedule')">
-          Open Schedule
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-        <button class="btn-ghost" onclick="setView('courts')">Court Status</button>
-        <button class="btn-ghost" onclick="openPublicView()" title="Opens in a new tab so your admin session stays open">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Public Page
-        </button>
-      </div>
-    </div>
-
-    <div class="briefing-card no-print" id="briefingCard"></div>
+    <!-- Today: what needs the owner right now (filled by renderOverviewToday) -->
+    <div class="ov-today" id="ovToday"></div>
 
     <div class="stats-grid" id="statsGrid"></div>
 
     <div class="section">
       <div class="section-header">
         <div>
-          <span class="section-tag">Up Next</span>
-          <h2 class="section-title">ON THE SCHEDULE</h2>
+          <span class="section-tag">Coming up</span>
+          <h2 class="section-title">Next bookings</h2>
         </div>
         <button class="section-link" onclick="setView('schedule')">
           View All
@@ -7496,9 +7480,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <div class="pending-toolbar">
       <div class="seg" id="pendingFilter">
         <button class="seg-btn active" data-filter="all">All</button>
-        <button class="seg-btn" data-filter="awaiting">Awaiting Payment</button>
-        <button class="seg-btn" data-filter="proof">Proof Submitted</button>
-        <button class="seg-btn" data-filter="verified">Verified</button>
+        <button class="seg-btn" data-filter="awaiting">Not paid yet</button>
+        <button class="seg-btn" data-filter="proof">Proof sent</button>
+        <button class="seg-btn" data-filter="verified">Paid</button>
       </div>
       <input type="search" class="pending-search" id="pendingSearch" placeholder="Search by name, phone, or email" oninput="renderPendingPage()" autocapitalize="off" autocorrect="off" />
       <select class="select" id="pendingSort" onchange="renderPendingPage()">
@@ -8878,6 +8862,7 @@ function defaultConfig() {
     payInstructions: 'Send the deposit via your preferred channel below, then upload the screenshot.',
     address: '', contactPhone: '', facebookUrl: '', mapsUrl: '',
     publicTheme: 'light',   // customer booking page look: 'light' | 'dark'
+    theme: 'daylight',      // owner app look; new venues start light, switch in Settings → Appearance
     bookingPolicy: 'Bookings are confirmed once payment is received. We will reach out shortly.',
     // Security & UX
     autoLockMinutes: 10,    // 0 disables; default re-locks after 10 minutes idle
@@ -10445,7 +10430,7 @@ function renderOnboardStep() {
   if (stepName === 'welcome') {
     next.innerHTML = `Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 1 of 4</div>
+      <div class="onboard-step-tag">Welcome</div>
       <div class="onboard-step-title">WELCOME TO<br>COURTSIDE.</div>
       <div class="onboard-step-desc">
         Let's get your venue set up in about a minute. We'll cover branding, your first court,
@@ -10460,7 +10445,7 @@ function renderOnboardStep() {
   } else if (stepName === 'brand') {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 2 of 4 · Brand</div>
+      <div class="onboard-step-tag">Step 1 of 3 · Brand</div>
       <div class="onboard-step-title">NAME YOUR VENUE.</div>
       <div class="onboard-step-desc">This appears in the topbar, on receipts, and on the public booking page.</div>
       <div class="onboard-field">
@@ -10485,7 +10470,7 @@ function renderOnboardStep() {
   } else if (stepName === 'court') {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 3 of 4 · Court</div>
+      <div class="onboard-step-tag">Step 2 of 3 · Court</div>
       <div class="onboard-step-title">YOUR FIRST COURT.</div>
       <div class="onboard-step-desc">Set up one court to start. You can add more in <strong>Settings → Courts &amp; Rates</strong>.</div>
       <div class="onboard-field">
@@ -10504,7 +10489,7 @@ function renderOnboardStep() {
   } else if (stepName === 'security') {
     next.innerHTML = `Finish Setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 4 of 4 · Security</div>
+      <div class="onboard-step-tag">Step 3 of 3 · Security</div>
       <div class="onboard-step-title">LOCK IT DOWN.</div>
       <div class="onboard-step-desc">Pick a PIN to keep the admin app private. Leave blank to skip — you can set one later in Settings → Security.</div>
       <div class="onboard-field">
@@ -10530,7 +10515,7 @@ function renderOnboardStep() {
     back.style.visibility = 'hidden';
     const cur = d.currency || '₱';
     body.innerHTML = `
-      <div class="onboard-step-tag">All Set</div>
+      <div class="onboard-step-tag">All set</div>
       <div class="onboard-step-title">YOU'RE READY<br>TO RUN THE FLOOR.</div>
       <div class="onboard-step-desc">Here's what we configured:</div>
       <div class="onboard-summary">
@@ -11467,6 +11452,7 @@ function setView(name) {
 
 // ---------- Overview ----------
 function renderOverview() {
+  try { renderOverviewToday(); } catch (e) { console.warn('overview header', e); }
   const today = todayISO();
   const weekStart = startOfWeek(today);
   const weekEnd = addDays(weekStart, 6);
@@ -11476,24 +11462,33 @@ function renderOverview() {
   monthEndDate.setDate(0);
   const monthEnd = toISO(monthEndDate);
 
-  const weekBookings = bookingsByDateRange(weekStart, weekEnd);
-  const upcomingGames = weekBookings.filter(b => b.type === 'game' && b.date >= today);
-  const upcomingPractices = weekBookings.filter(b => b.type === 'practice' && b.date >= today);
-  const activeCourts = new Set(bookingsByDateRange(today, weekEnd).map(b => b.court)).size;
-  const teamCount = new Set(state.bookings.flatMap(b => b.type === 'game' ? [b.home, b.away] : [b.team])).size;
+  // Venue numbers for this week (Mon–Sun), cancelled bookings left out.
+  const weekBookings = bookingsByDateRange(weekStart, weekEnd).filter(b => b.status !== 'cancelled');
+  let weekHours = 0, weekRev = 0, weekPaid = 0;
+  weekBookings.forEach(b => {
+    const court = courtById(b.court);
+    const h = durationHours(b.start, b.end);
+    const earned = h * ((court && Number(court.rate)) || 0);
+    weekHours += h;
+    weekRev += earned;
+    const ps = getPaymentStatus(b);
+    if (ps === 'paid' || ps === 'partial') weekPaid += earned;
+  });
+  const hoursLabel = String(Number(weekHours.toFixed(1)));
 
   const stats = [
-    { label: 'Upcoming Games', value: upcomingGames.length, icon: 'trophy' },
-    { label: 'Practices', value: upcomingPractices.length, icon: 'calendar' },
-    { label: 'Active Courts', value: activeCourts, icon: 'pin' },
-    { label: 'Teams', value: teamCount, icon: 'users' }
+    { label: 'Bookings this week', value: weekBookings.length, icon: 'calendar' },
+    { label: 'Hours booked', value: hoursLabel, icon: 'clock' },
+    { label: 'Expected this week', value: pbMoney(Math.round(weekRev)), icon: 'trophy' },
+    { label: 'Collected', value: pbMoney(Math.round(weekPaid)), icon: 'pin' }
   ];
 
   const icons = {
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>'
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
   };
 
   document.getElementById('statsGrid').innerHTML = stats.map(s => `
@@ -11507,8 +11502,9 @@ function renderOverview() {
   `).join('');
 
   // Up Next: next 4 upcoming bookings from today onward
+  const nowHM = (() => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); })();
   const upcoming = state.bookings
-    .filter(b => b.date >= today)
+    .filter(b => b.status !== 'cancelled' && (b.date > today || (b.date === today && b.end > nowHM)))
     .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start))
     .slice(0, 4);
 
@@ -11518,6 +11514,61 @@ function renderOverview() {
   } else {
     grid.innerHTML = upcoming.map(b => renderCard(b)).join('');
   }
+}
+
+// Overview header: greeting, today's line, and the one or two things to do next.
+function renderOverviewToday() {
+  const el = document.getElementById('ovToday');
+  if (!el) return;
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const today = todayISO();
+  const nowHM = String(hour).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const cfg = state.config || {};
+  const brand = String(cfg.brandName || '').trim();
+  const venue = String(cfg.venueName || (brand && brand.toUpperCase() !== 'COURTSIDE' ? brand : '')).trim();
+  const isAdmin = !document.body.classList.contains('cs-staff');
+
+  const todays = (state.bookings || [])
+    .filter(b => b.date === today && b.status !== 'cancelled')
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const next = todays.find(b => b.end > nowHM);
+  const waiting = isAdmin && typeof pendingCount === 'function' ? pendingCount() : 0;
+
+  let line;
+  if (!todays.length) {
+    line = 'No bookings today yet.';
+  } else {
+    const n = todays.length;
+    line = `${n} ${n === 1 ? 'booking' : 'bookings'} today`;
+    if (next) {
+      const court = courtById(next.court);
+      const where = court && court.name ? ` on ${court.name}` : '';
+      line += next.start <= nowHM ? `, one playing now${where}.` : `, next at ${pbTime(next.start)}${where}.`;
+    } else {
+      line += ', all finished.';
+    }
+  }
+  if (waiting) line += ` ${waiting} ${waiting === 1 ? 'request is' : 'requests are'} waiting for you.`;
+
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  const primary = waiting
+    ? `<button class="btn-primary" onclick="setView('pending')">Review ${waiting} ${waiting === 1 ? 'request' : 'requests'} ${arrow}</button>
+       <button class="btn-ghost" onclick="openModal()">New booking</button>`
+    : `<button class="btn-primary" onclick="openModal()">New booking ${arrow}</button>`;
+
+  el.innerHTML = `
+    <div class="ov-today-head">
+      <div class="ov-today-kicker">${esc(pbLongDate(today))}${venue ? ` · ${esc(venue)}` : ''}</div>
+      <h1 class="ov-today-title">${greeting}</h1>
+      <p class="ov-today-line">${esc(line)}</p>
+    </div>
+    <div class="ov-today-actions">
+      ${primary}
+      <button class="btn-ghost" onclick="setView('schedule')">Open schedule</button>
+      ${isAdmin ? `<button class="btn-ghost" onclick="openPublicView()" title="Opens your customer booking page in a new tab">Booking page</button>` : ''}
+    </div>`;
 }
 
 // ---------- Card renderer ----------
@@ -11547,13 +11598,13 @@ function renderCard(b) {
           <span class="court">${esc((court && court.name) || b.court)}</span>
         </div>
         <div class="card-time">
-          <div class="start">${esc(b.start)}</div>
-          <div class="end">${esc(b.end)}</div>
+          <div class="start">${esc(pbTime(b.start))}</div>
+          <div class="end">to ${esc(pbTime(b.end))}</div>
         </div>
       </div>
       <div class="card-title">${titleHTML}</div>
       <div class="card-info">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(b.start)} – ${esc(b.end)}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(pbRange(b.start, b.end))}</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc((court && court.loc) || '')}</span>
         ${b.coach ? `<span class="sep">·</span><span>${esc(b.coach)}</span>` : ''}
         ${renderPaymentChip(b)}
@@ -13675,6 +13726,14 @@ function renderPendingPage() {
     const c = courtById(p.court);
     return sum + durationHours(p.start, p.end) * ((c && c.rate) || 0);
   }, 0);
+  // Ready = nothing left to check: payment verified, or nothing to pay online.
+  const online = venueCollectsOnline();
+  const readyCount = allPending.filter(p => {
+    if (p.paymentVerified) return true;
+    if (p.hasProof) return false;
+    const c = courtById(p.court);
+    return !(online && durationHours(p.start, p.end) * ((c && c.rate) || 0) > 0);
+  }).length;
   const oldestAge = allPending.length > 0
     ? Math.floor((Date.now() - new Date(allPending.reduce((oldest, p) =>
         p.createdAt < oldest ? p.createdAt : oldest, allPending[0].createdAt)).getTime()) / (1000 * 60 * 60))
@@ -13682,20 +13741,20 @@ function renderPendingPage() {
 
   document.getElementById('pendingStats').innerHTML = `
     <div class="pending-stat ${allPending.length > 0 ? 'warn' : ''}">
-      <div class="lbl">Total Pending</div>
+      <div class="lbl">Waiting</div>
       <div class="val">${allPending.length}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Ready to Approve</div>
-      <div class="val">${filterCounts.verified}</div>
+      <div class="lbl">Ready to approve</div>
+      <div class="val">${readyCount}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Amount Waiting</div>
+      <div class="lbl">Booking value</div>
       <div class="val"><span class="currency-sym">${esc(cur)}</span>${totalAmount.toLocaleString()}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Oldest Request</div>
-      <div class="val">${oldestAge < 1 ? '<1' : oldestAge}<span class="currency">${oldestAge >= 24 ? 'days' : 'hrs'}</span></div>
+      <div class="lbl">Oldest request</div>
+      <div class="val">${oldestAge < 1 ? 'Under 1' : oldestAge >= 24 ? Math.floor(oldestAge / 24) : oldestAge}<span class="currency">${oldestAge >= 24 ? (Math.floor(oldestAge / 24) === 1 ? ' day' : ' days') : (oldestAge === 1 || oldestAge < 1 ? ' hr' : ' hrs')}</span></div>
     </div>
   `;
 
@@ -13737,6 +13796,25 @@ function renderPendingEmptyState() {
   `;
 }
 
+// True when the venue has an e-wallet or bank set up, so customers are asked
+// to pay online before the booking is confirmed.
+function venueCollectsOnline() {
+  const c = state.config || {};
+  const ok = m => m && (m.qr || m.accountNumber);
+  return (c.eWallets || []).some(ok) || (c.banks || []).some(ok);
+}
+// Approve a request that has nothing to pay online (free court, or the venue
+// takes payment at the counter). Skips the "mark paid" step.
+function approveRequestNoPayment(idsStr) {
+  String(idsStr || '').split(',').forEach(pid => {
+    const p = state.pendingBookings.find(x => x.id === pid);
+    if (p && !p.paymentVerified) { p.paymentVerified = true; p.payAtVenue = true; }
+  });
+  approvePendingGroup(idsStr);
+}
+// "10:00" → "10 AM"; owner screens read 12-hour time like customers do.
+function ownerRange(a, b) { return pbRange(a, b); }
+
 function renderPendingPageCard(group, cur) {
   const lead = group.lead;
   const entries = group.entries;
@@ -13758,18 +13836,24 @@ function renderPendingPageCard(group, cur) {
   const ageMs = Date.now() - new Date(lead.createdAt).getTime();
   const ageHrs = Math.floor(ageMs / (1000 * 60 * 60));
   const ageDays = Math.floor(ageHrs / 24);
-  const ageStr = ageDays > 0 ? `${ageDays}d ago` : ageHrs > 0 ? `${ageHrs}h ago` : 'Just now';
+  const ageMin = Math.floor(ageMs / 60000);
+  const ageStr = ageDays > 0 ? `${ageDays}d ago` : ageHrs > 0 ? `${ageHrs}h ago` : ageMin >= 2 ? `${ageMin} min ago` : 'Just now';
+  // Something to collect online only when the court costs money and the venue
+  // has a wallet or bank set up. Otherwise the owner just approves.
+  const payOnline = total > 0 && venueCollectsOnline();
+  const needsPayCheck = !verified && (hasProof || payOnline);
   const isUrgent = ageHrs >= 24;
 
   // Status badge
   let statusBadge;
-  if (verified) statusBadge = `<div class="pending-status verified"><span class="pip"></span>Payment Verified</div>`;
-  else if (hasProof) statusBadge = `<div class="pending-status"><span class="pip"></span>Proof Submitted</div>`;
-  else statusBadge = `<div class="pending-status"><span class="pip"></span>Awaiting Payment</div>`;
+  if (verified) statusBadge = `<div class="pending-status verified"><span class="pip"></span>Payment verified</div>`;
+  else if (hasProof) statusBadge = `<div class="pending-status"><span class="pip"></span>Proof sent</div>`;
+  else if (payOnline) statusBadge = `<div class="pending-status"><span class="pip"></span>Awaiting payment</div>`;
+  else statusBadge = `<div class="pending-status verified"><span class="pip"></span>${total > 0 ? 'Pays at venue' : 'Free'}</div>`;
 
   // Time chips
   const timeChips = entries.map(e =>
-    `<span class="slot-chip" style="font-size:10px;padding:3px 8px 3px 10px"><span class="time">${esc(e.start)}–${esc(e.end)}</span><span class="duration" style="font-size:8px;padding:1px 5px">${durationHours(e.start, e.end)}H</span></span>`
+    `<span class="slot-chip" style="font-size:10px;padding:3px 8px 3px 10px"><span class="time">${esc(ownerRange(e.start, e.end))}</span><span class="duration" style="font-size:8px;padding:1px 5px">${durationHours(e.start, e.end)}H</span></span>`
   ).join('');
 
   // Proof section
@@ -13783,7 +13867,7 @@ function renderPendingPageCard(group, cur) {
            <button onclick="event.stopPropagation();deleteProof('${esc(proofHolder.id)}')">Delete</button>
          </div>
        </div>`
-    : `<div class="pending-no-proof">No payment proof uploaded yet</div>`;
+    : (payOnline && !verified ? `<div class="pending-no-proof">No payment proof uploaded yet</div>` : '');
 
   return `
     <div class="pending-page-card ${isSelected ? 'selected' : ''}" data-group="${esc(groupKey)}">
@@ -13792,7 +13876,7 @@ function renderPendingPageCard(group, cur) {
         <div class="pending-card-row">
           <div class="pending-customer-block">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
-              <div class="pending-meta">${isMulti ? `Multi-Slot · ${entries.length} ranges` : 'Booking Request'}</div>
+              <div class="pending-meta">${isMulti ? `${entries.length} time ranges` : 'Booking request'}</div>
               ${lead.fromRemote ? '<div class="pending-status" style="color:var(--ember);border-color:rgba(249,115,22,0.3);background:rgba(249,115,22,0.06)"><span class="pip" style="background:var(--ember)"></span>Online</div>' : ''}
               ${statusBadge}
             </div>
@@ -13804,7 +13888,7 @@ function renderPendingPageCard(group, cur) {
           </div>
           <div class="pending-amount-block">
             <div class="amount ${rate === 0 ? 'zero' : ''}">${rate > 0 ? esc(cur) + total.toLocaleString() : 'Free'}</div>
-            <div class="hrs">${totalHrs % 1 === 0 ? totalHrs : totalHrs.toFixed(1)}H Total</div>
+            <div class="hrs">${esc(pbHours(totalHrs))}</div>
           </div>
         </div>
 
@@ -13816,21 +13900,21 @@ function renderPendingPageCard(group, cur) {
 
         ${isMulti ? `<div class="pending-slot-grid">${timeChips}</div>` : `
           <div class="pending-times-row">
-            <span style="font-family:var(--font-display);font-size:18px;letter-spacing:0.02em">${esc(lead.start)} – ${esc(lead.end)}</span>
+            <span class="pending-range">${esc(ownerRange(lead.start, lead.end))}</span>
           </div>
         `}
 
         ${proofSection}
 
         <div class="pending-card-actions">
-          ${!verified
+          ${needsPayCheck
             ? `<button class="verify" onclick="verifyPaymentGroup('${esc(allIds)}')">
                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                 ${hasProof ? 'Mark Verified' : 'Verify (No Proof)'}${isMulti ? ` · ${entries.length}` : ''}
+                 ${hasProof ? 'Payment received' : 'Mark as paid'}${isMulti ? ` · ${entries.length}` : ''}
                </button>`
-            : `<button class="approve" onclick="approvePendingGroup('${esc(allIds)}')">
+            : `<button class="approve" onclick="${verified ? 'approvePendingGroup' : 'approveRequestNoPayment'}('${esc(allIds)}')">
                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                 Approve ${isMulti ? `All (${entries.length})` : 'Booking'}
+                 Approve${isMulti ? ` all (${entries.length})` : ''}
                </button>`
           }
           <a class="reject" href="${esc(buildSmsLink(lead))}" target="_blank" rel="noopener">
@@ -13839,7 +13923,7 @@ function renderPendingPageCard(group, cur) {
           </a>
           <button class="reject" onclick="rejectPendingGroup('${esc(allIds)}')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            Reject${isMulti ? ' All' : ''}
+            Decline${isMulti ? ' all' : ''}
           </button>
         </div>
       </div>
@@ -14009,6 +14093,8 @@ function approvePendingGroupSilent(idsStr) {
       customerEmail: p.customerEmail,
       hasProof: !!p.hasProof,
       paymentVerified: true,
+      // Paid online and checked by the owner → counts as collected.
+      paymentStatus: (!p.payAtVenue && ((courtById(p.court) || {}).rate > 0)) ? 'paid' : undefined,
       fromPublic: true,
       sourcePendingId: p.id,
       groupId: p.groupId
@@ -15482,6 +15568,8 @@ function approvePendingGroup(idsStr, force) {
       customerEmail: p.customerEmail,
       hasProof: false, // will be set true on the one we transfer the proof to
       paymentVerified: true,
+      // Paid online and checked by the owner → counts as collected.
+      paymentStatus: (!p.payAtVenue && ((courtById(p.court) || {}).rate > 0)) ? 'paid' : undefined,
       fromPublic: true,
       sourcePendingId: p.id,
       groupId: p.groupId
@@ -16212,17 +16300,17 @@ function renderStatsStrip() {
   const d = fromISO(today);
   const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const dayLabel = dayNames[d.getDay()].toUpperCase() + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()].toUpperCase();
+  const dayLabel = dayNames[d.getDay()] + ', ' + monthNames[d.getMonth()] + ' ' + d.getDate();
 
   // Revenue today
-  const todayBookings = (state.bookings || []).filter(b => b.date === today);
+  const todayBookings = (state.bookings || []).filter(b => b.date === today && b.status !== 'cancelled');
   let revToday = 0;
   todayBookings.forEach(b => {
     const court = COURTS.find(c => c.id === b.court);
     const rate = court && court.rate ? Number(court.rate) : 0;
     if (rate > 0) revToday += rate * durationHours(b.start, b.end);
   });
-  const revenueDisplay = revToday > 0 ? '₱' + Math.round(revToday).toLocaleString() : '₱—';
+  const revenueDisplay = pbMoney(Math.round(revToday));
 
   // Bookings today
   const bookingsToday = todayBookings.length;
@@ -16232,7 +16320,9 @@ function renderStatsStrip() {
   const totalCourts = COURTS.length;
 
   // Pending count
-  const pendingCount = (state.bookings || []).filter(b => (b.status === 'pending' || b.status === 'unverified') && b.date >= today).length;
+  // Requests waiting for the owner live in pendingBookings (customer requests),
+  // not in the confirmed bookings list.
+  const waitingCount = (typeof pendingCount === 'function') ? pendingCount() : 0;
 
   inner.innerHTML = `
     <div class="stat-chip" style="--i:0">
@@ -16240,7 +16330,7 @@ function renderStatsStrip() {
       <div class="stat-chip-value">${dayLabel}</div>
     </div>
     <div class="stat-chip" style="--i:1">
-      <div class="stat-chip-label">Revenue</div>
+      <div class="stat-chip-label">Expected today</div>
       <div class="stat-chip-value" id="scRevenue">${revenueDisplay}</div>
     </div>
     <div class="stat-chip" style="--i:2">
@@ -16253,17 +16343,17 @@ function renderStatsStrip() {
       <div class="stat-chip-value" id="scCourts">0<span style="font-size:13px;color:var(--text-3)"> / ${totalCourts}</span></div>
       <div class="stat-chip-delta">active today</div>
     </div>
-    <div class="stat-chip pending-chip ${pendingCount > 0 ? 'has-pending' : ''}" style="--i:4">
-      <div class="stat-chip-label">Pending</div>
+    <div class="stat-chip pending-chip ${waitingCount > 0 ? 'has-pending' : ''}" style="--i:4">
+      <div class="stat-chip-label">Requests</div>
       <div class="stat-chip-value" id="scPending">0</div>
-      <div class="stat-chip-delta">${pendingCount > 0 ? 'needs review' : 'all clear'}</div>
+      <div class="stat-chip-delta">${waitingCount > 0 ? 'waiting for you' : 'all clear'}</div>
     </div>
   `;
 
   // Count-up animations for numeric chips
   setTimeout(() => countUp(document.getElementById('scBookings'), bookingsToday, 500), 80);
   setTimeout(() => countUp(document.getElementById('scCourts'), activeCourtsToday, 500), 200);
-  setTimeout(() => countUp(document.getElementById('scPending'), pendingCount, 500), 320);
+  setTimeout(() => countUp(document.getElementById('scPending'), waitingCount, 500), 320);
 }
 
 // ---------- Apply stagger indexes to a list container ----------
@@ -23454,5 +23544,139 @@ body.cs-public .pb-pop { animation: pbPop .5s var(--ease-out) both .1s; }
   body.cs-public .pb-slots { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
+<style id="r3-owner">
+/* ============================================================
+   ROUND 3: owner app polish (top bar, light looks, overview, requests)
+   ============================================================ */
+
+/* Top bar fits every screen width: nav takes the free space and scrolls
+   sideways if it must, the right cluster never gets pushed off screen. */
+.topbar-inner { max-width: 1440px; gap: 16px !important; }
+.brand { flex-shrink: 0; }
+.nav {
+  flex: 1 1 auto; min-width: 0;
+  margin-left: 12px !important; gap: 2px !important;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0; white-space: nowrap;
+  text-transform: none !important; letter-spacing: -0.005em !important;
+  font-size: 13.5px !important; font-weight: 600 !important;
+  padding: 8px 12px !important; border-radius: 9px;
+  color: var(--text-3);
+}
+.nav-btn:hover { color: var(--text); background: var(--surface-2); }
+.nav-btn.active { color: var(--text); background: color-mix(in oklab, var(--ember) 11%, transparent); }
+.nav-btn.active::after { display: none !important; }
+.topbar-right { flex-shrink: 0; gap: 8px !important; }
+/* The Pending tab already shows the count, so the bell is for phones only. */
+@media (min-width: 1024px) { .topbar-right .pending-btn { display: none !important; } }
+@media (max-width: 1599px) { .season { display: none !important; } }
+/* Laptops and tablets: drop nav icons and the extra shortcut buttons
+   (share, preview, guide live on Overview and in Settings) so every tab shows. */
+@media (max-width: 1365px) and (min-width: 721px) {
+  .nav-btn svg { display: none !important; }
+  .nav-btn { padding: 8px 10px !important; font-size: 13px !important; }
+  .topbar-right button[onclick="shareBookingLink()"],
+  .topbar-right button[onclick="openPublicView()"],
+  .topbar-right .guide-help-btn { display: none !important; }
+  .brand-mark { width: 48px !important; height: 48px !important; }
+}
+@media (max-width: 1180px) { .brand-sub { display: none; } }
+
+/* Light looks: no dark wash at the bottom of the page, light tab bar on phones. */
+:root[data-theme="daylight"] body,
+:root[data-theme="paper"] body,
+:root[data-theme="sky"] body {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -18%, color-mix(in oklab, var(--ember) 7%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in oklab, var(--ember) 2%, var(--bg)) 0%, var(--bg) 40%) !important;
+}
+.mob-tabs {
+  background: color-mix(in oklab, var(--bg) 94%, transparent) !important;
+}
+.mob-tab { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; font-size: 10.5px !important; font-weight: 600; }
+
+/* Overview: a plain "today" header in place of the old banner. */
+.ov-today {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px 28px; flex-wrap: wrap;
+  padding: 34px 0 26px;
+}
+.ov-today-kicker { font-size: 13px; font-weight: 500; color: var(--text-3); }
+.ov-today-title {
+  font-family: var(--font-body) !important; text-transform: none !important;
+  font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; letter-spacing: -0.025em;
+  line-height: 1.12; margin: 6px 0 8px; color: var(--text);
+}
+.ov-today-line { font-size: 16px; line-height: 1.5; color: var(--text-2); margin: 0; max-width: 620px; }
+.ov-today-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ov-today-actions .btn-primary svg { width: 15px; height: 15px; }
+#view-overview .section-tag { color: var(--ember); opacity: 1; }
+#view-overview .section-title { text-transform: none; letter-spacing: -0.015em; }
+#view-overview .stat-label { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 500; color: var(--text-3); }
+@media (max-width: 720px) {
+  .ov-today { padding: 20px 0 18px; }
+  .ov-today-actions { width: 100%; }
+  .ov-today-actions .btn-primary { flex: 1 1 100%; justify-content: center; }
+  .ov-today-actions .btn-ghost { flex: 1 1 0; justify-content: center; }
+  .ov-today-line { font-size: 15px; }
+}
+
+/* Requests: readable times and plain labels. */
+.pending-range { font-family: var(--font-body); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.pending-page-card .pending-meta,
+.pending-page-card .pending-status,
+.pending-page-card .hrs,
+.pending-stat .lbl { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; }
+.pending-stat .lbl { font-size: 12.5px; font-weight: 500; }
+#pendingFilter { overflow-x: auto; scrollbar-width: none; }
+#pendingFilter .seg-btn { text-transform: none !important; letter-spacing: 0 !important; white-space: nowrap; font-size: 12.5px !important; }
+.stat-chip-label { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; }
+.ov-today-actions .btn-primary, .ov-today-actions .btn-ghost {
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 600 !important; padding: 12px 18px !important; white-space: nowrap;
+}
+#view-overview #statsGrid { margin-top: 0; }
+@media (max-width: 720px) {
+  #view-overview #statsGrid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  #view-overview .stat { padding: 16px !important; }
+  #view-overview .stat-value { font-size: 26px !important; }
+  #view-overview .stat-icon { display: none; }
+  .ov-today-actions .btn-ghost { padding: 11px 10px !important; font-size: 13.5px !important; }
+}
+/* Phones: one tidy top row. Share, preview and the guide stay in Settings
+   and on the Overview buttons. */
+@media (max-width: 520px) {
+  .topbar-inner { flex-wrap: nowrap !important; }
+  .topbar-right { gap: 6px !important; margin-left: auto !important; }
+  .topbar-right button[onclick="shareBookingLink()"],
+  .topbar-right button[onclick="openPublicView()"],
+  .topbar-right .guide-help-btn { display: none !important; }
+  .topbar-right .icon-btn, .topbar-right .pending-btn, .topbar-right .cmdk-btn { width: 36px !important; height: 36px !important; }
+}
+/* Booking cards: 12-hour times read lighter than the condensed 24-hour clock. */
+.card-time .start { font-family: var(--font-body) !important; font-weight: 700 !important; letter-spacing: -0.02em !important; font-size: 20px !important; }
+.card-time .end { font-family: var(--font-body) !important; letter-spacing: 0 !important; font-size: 12px !important; }
+/* The stats row sticks right under the top bar, whatever height the bar has. */
+.stats-strip { top: var(--topbar-h, 86px) !important; }
+</style>
+<script>
+// Keep --topbar-h equal to the real top bar height (it changes with screen width).
+(function () {
+  function sync() {
+    var tb = document.querySelector('.topbar');
+    if (tb && tb.offsetHeight) document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', sync);
+  if (window.ResizeObserver) {
+    var tb = document.querySelector('.topbar');
+    if (tb) new ResizeObserver(sync).observe(tb);
+  }
+  sync();
+})();
+</script>
 </body>
 </html>
