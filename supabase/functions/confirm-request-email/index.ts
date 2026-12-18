@@ -1,71 +1,84 @@
-// confirm-request-email — sends an immediate "request received" email to the
-// customer after they submit a remote booking via /book?v=userId.
-// No JWT required (customers are anonymous). Brevo API key is a server secret.
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
-
-const esc = (s: string) =>
-  String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
-
-function buildHtml(o: Record<string, string>) {
-  const row = (k: string, v: string) =>
-    `<tr><td style="padding:6px 0;color:#8a8074;font-size:13px">${esc(k)}</td>` +
-    `<td style="padding:6px 0;color:#f5f1ea;font-size:13px;font-weight:600;text-align:right">${esc(v)}</td></tr>`;
-  return [
-    '<div style="background:#0a0908;padding:40px 20px;font-family:-apple-system,Segoe UI,sans-serif">',
-    '<div style="max-width:460px;margin:0 auto;background:#17140f;border:1px solid #2a2419;border-radius:16px;padding:34px 30px">',
-    `<div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a8074;margin-bottom:6px">${esc(o.venueName || "Courtside")}</div>`,
-    '<h1 style="font-size:22px;color:#f97316;margin:0 0 6px">Request received &#8987;</h1>',
-    `<p style="font-size:14px;color:#c8bfb1;line-height:1.6;margin:0 0 22px">Hi ${esc(o.customerName || "there")}, we got your booking request! We&rsquo;ll review and confirm it shortly.</p>`,
-    '<table style="width:100%;border-collapse:collapse;border-top:1px solid #2a2419;border-bottom:1px solid #2a2419;margin-bottom:22px">',
-    row("Court", o.court || "—"),
-    row("Date", o.date || "—"),
-    row("Time", (o.start || "") + (o.end ? " – " + o.end : "")),
-    o.ref ? row("Reference", "#" + o.ref) : "",
-    "</table>",
-    '<p style="font-size:13px;color:#c8bfb1;margin:0 0 8px">Keep your reference number handy &mdash; we&rsquo;ll use it when we confirm.</p>',
-    '<p style="font-size:12px;color:#8a8074;line-height:1.6;margin:0">Questions? Just reply to this email or message the venue directly.</p>',
-    "</div>",
-    `<p style="text-align:center;font-size:11px;color:#8a8074;margin-top:18px">${esc(o.venueName || "")} &middot; powered by Courtside</p>`,
-    "</div>",
-  ].join("");
-}
+// confirm-request-email — emails the customer a "request received" note right
+// after they submit a booking from the venue's public page (/book?v=venueId).
+//
+// Called anonymously, so it trusts nothing from the caller except two ids.
+// Recipient, venue name and booking details are read from the database, each
+// request is emailed at most once and only in its first 15 minutes, and each
+// venue has a daily cap. That stops anyone from using it to send mail to
+// arbitrary addresses.
+//
+// Deploy: npx supabase functions deploy confirm-request-email --no-verify-jwt
+import { buildHtml, clean, cors, ID_RE, json, sendBrevo, serviceClient, underDailyCap, UUID_RE, venueProfile } from "../_shared/common.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  let o: Record<string, string>;
-  try { o = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  let body: Record<string, unknown>;
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const venueId = String(body.venue_id || "").trim();
+  const bookingId = String(body.booking_id || "").trim();
+  if (!UUID_RE.test(venueId) || !ID_RE.test(bookingId)) return json({ error: "bad_request" }, 400);
 
-  const to = (o.to || "").trim();
-  if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return json({ error: "invalid_recipient" }, 400);
+  const sb = serviceClient();
+  if (!sb) return json({ error: "server_not_configured" }, 500);
 
-  const apiKey = Deno.env.get("BREVO_API_KEY");
-  const sender = Deno.env.get("BREVO_SENDER") || "rjamscxx@gmail.com";
-  if (!apiKey) return json({ error: "brevo_not_configured" }, 500);
+  // Claim the email atomically: only the first call within 15 minutes wins.
+  const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  const { data: claimed } = await sb
+    .from("public_pending_bookings")
+    .update({ confirm_emailed_at: new Date().toISOString() })
+    .eq("id", bookingId)
+    .eq("venue_id", venueId)
+    .is("confirm_emailed_at", null)
+    .not("customer_email", "is", null)
+    .gte("created_at", since)
+    .select("id, court, date, start_time, end_time, customer_name, customer_email, group_id")
+    .maybeSingle();
+  if (!claimed) return json({ skipped: true });
 
-  try {
-    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": apiKey, "Content-Type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        sender: { name: (o.venueName || "Courtside"), email: sender },
-        to: [{ email: to, name: o.customerName || undefined }],
-        replyTo: { email: sender },
-        subject: `Request received — ${o.venueName || "Courtside"}`,
-        htmlContent: buildHtml(o),
-      }),
-    });
-    const body = await r.text();
-    if (r.status >= 200 && r.status < 300) return json({ sent: true });
-    return json({ error: "brevo_rejected", status: r.status, detail: body.slice(0, 200) }, 502);
-  } catch (e) {
-    return json({ error: "send_failed", detail: String(e).slice(0, 200) }, 500);
+  if (!(await underDailyCap(sb, venueId, "request_received"))) return json({ skipped: "daily_cap" });
+
+  // Show the whole request: all ranges that share its group.
+  let start = claimed.start_time as string, end = claimed.end_time as string;
+  if (claimed.group_id) {
+    const { data: group } = await sb
+      .from("public_pending_bookings")
+      .select("start_time, end_time")
+      .eq("venue_id", venueId)
+      .eq("group_id", claimed.group_id);
+    for (const g of group ?? []) {
+      if (g.start_time < start) start = g.start_time;
+      if (g.end_time > end) end = g.end_time;
+    }
   }
+
+  const v = await venueProfile(sb, venueId);
+  const ref = String(claimed.group_id || claimed.id).slice(-8).toUpperCase();
+  const html = buildHtml({
+    venueName: v.name,
+    heading: "Request received",
+    color: "#f97316",
+    intro: `Hi ${clean(claimed.customer_name, 60) || "there"}, we got your booking request. The venue will review it and confirm shortly.`,
+    rows: [
+      ["Court", v.courtName(claimed.court)],
+      ["Date", clean(claimed.date, 10)],
+      ["Time", `${clean(start, 5)} – ${clean(end, 5)}`],
+      ["Reference", "#" + ref],
+    ],
+    footer: "Keep your reference number handy. Questions? Message the venue directly.",
+    venuePhone: v.phone,
+    venueAddress: v.address,
+  });
+
+  const sent = await sendBrevo({
+    to: claimed.customer_email as string,
+    toName: claimed.customer_name as string,
+    fromName: v.name,
+    subject: `Request received — ${v.name}`,
+    html,
+  });
+  if (!sent.ok) return json({ error: "send_failed", status: sent.status }, 502);
+  await sb.from("email_log").insert({ venue_id: venueId, kind: "request_received", recipient: claimed.customer_email });
+  return json({ sent: true });
 });

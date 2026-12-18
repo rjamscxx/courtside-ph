@@ -54,6 +54,23 @@ The app stays **local-first** and syncs **one JSON blob per venue** (`venue_stat
 |---|---|
 | `0001_sync_layer.sql` | accounts, state blob, app_owners, `push_state()`, signup trigger, base RLS |
 | `0002_projections.sql` | projection tables, the shredder trigger, customers aggregation, `owner_dashboard` view, plan-guard fix |
+| `0003`–`0008` | plan guard update, public booking (`venue_public_config`, `public_pending_bookings`), page views, push subscriptions |
+| `0009_security_hardening.sql` | server-side checks on public booking requests (valid venue/court/date/time, no double-booking, per-phone and per-venue rate limits), column-level grants, `venue_state` writable only through `push_state()`, `email_log` for email caps |
+
+## Public booking safety (0009)
+- Anyone can **insert** a booking request, but a trigger checks it first: the venue and court must exist, the date must be within the booking window, the time must be valid and free (`slot_taken`), the name/phone/email must look real, and there are limits of 12 requests an hour per phone per venue and 150 an hour per venue (`rate_limited`).
+- Anonymous visitors can't read requests or set `pulled`; venues can only flip `pulled` on their own rows.
+- Edge functions never trust names or addresses sent by the browser: `confirm-request-email` and `send-booking-push` take only `{venue_id, booking_id}` and read the rest from the database (one send per request, within 15 minutes); `send-booking-email` and `send-rejection-email` need a signed-in venue and only write to that venue's own customers, with a daily cap of 300 emails per venue.
+
+## Deploying 0009 and the functions
+```bash
+# 1) Supabase dashboard > SQL Editor: paste supabase/migrations/0009_security_hardening.sql and Run
+# 2) Then deploy the four functions:
+npx supabase functions deploy confirm-request-email --no-verify-jwt --project-ref ljdcqoeleqtttzjpcwoi
+npx supabase functions deploy send-booking-push --no-verify-jwt --project-ref ljdcqoeleqtttzjpcwoi
+npx supabase functions deploy send-booking-email --project-ref ljdcqoeleqtttzjpcwoi
+npx supabase functions deploy send-rejection-email --project-ref ljdcqoeleqtttzjpcwoi
+```
 
 ## Verified (2026-06-11)
 End-to-end test (`_video/db-test.js`): created a venue user → signup row auto-created (14d trial) → pushed a realistic blob → trigger projected 2 courts, 3 bookings, 1 pending, 2 aggregated customers (Juan Cruz: 2 visits/4h/₱1400 ✓) → owner_dashboard showed venue with ₱1,850 lifetime revenue → cleanup cascaded. **All green.**

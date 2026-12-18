@@ -7887,8 +7887,24 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <span class="form-label">Venue Name (Optional)</span>
             <input type="text" class="form-input" id="sVenueName" maxlength="60" placeholder="e.g. Hardwood Arena Manila" />
           </div>
+          <div class="form-field full">
+            <span class="form-label">Address (Optional)</span>
+            <input type="text" class="form-input" id="sVenueAddress" maxlength="160" placeholder="e.g. 123 Rizal Ave, San Pedro, Laguna" autocomplete="street-address" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Contact Number (Optional)</span>
+            <input type="tel" class="form-input" id="sContactPhone" maxlength="30" placeholder="0917 123 4567" inputmode="tel" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Facebook or Messenger Link (Optional)</span>
+            <input type="url" class="form-input" id="sFacebookUrl" maxlength="200" placeholder="facebook.com/yourvenue or m.me/yourvenue" autocapitalize="off" autocorrect="off" />
+          </div>
+          <div class="form-field full">
+            <span class="form-label">Google Maps Link (Optional)</span>
+            <input type="url" class="form-input" id="sMapsUrl" maxlength="300" placeholder="Paste the Share link from Google Maps" autocapitalize="off" autocorrect="off" />
+          </div>
         </div>
-        <div class="settings-help">Brand name and logo letter appear in the topbar, lock screen, and public booking page. Venue name shows on the public-facing pages.</div>
+        <div class="settings-help">Brand name and logo letter appear in the topbar, lock screen, and public booking page. Venue name, address and contact details show on your booking page, receipts and customer emails, so players can find and reach you. Leave the Maps link blank and we'll link your address instead.</div>
       </div>
 
       <div class="settings-section" data-tab="account">
@@ -8853,6 +8869,7 @@ function defaultConfig() {
     eWallets: [],
     banks: [],
     payInstructions: 'Send the deposit via your preferred channel below, then upload the screenshot.',
+    address: '', contactPhone: '', facebookUrl: '', mapsUrl: '',
     bookingPolicy: 'Bookings are confirmed once payment is received. We will reach out shortly.',
     // Security & UX
     autoLockMinutes: 10,    // 0 disables; default re-locks after 10 minutes idle
@@ -12940,6 +12957,10 @@ function loadSettingsForm() {
   document.getElementById('sBrandSub').value = c.brandSub;
   document.getElementById('sBrandLetter').value = c.brandLetter;
   document.getElementById('sVenueName').value = c.venueName || '';
+  document.getElementById('sVenueAddress').value = c.address || '';
+  document.getElementById('sContactPhone').value = c.contactPhone || '';
+  document.getElementById('sFacebookUrl').value = c.facebookUrl || '';
+  document.getElementById('sMapsUrl').value = c.mapsUrl || '';
   document.getElementById('sCurrency').value = c.currency;
   document.getElementById('sPayInstructions').value = c.payInstructions;
   document.getElementById('sBookingPolicy').value = c.bookingPolicy;
@@ -13307,6 +13328,14 @@ async function saveAllSettings() {
     c.brandSub = document.getElementById('sBrandSub').value.trim() || 'Court Scheduler';
     c.brandLetter = (document.getElementById('sBrandLetter').value.trim() || 'C').slice(0, 2).toUpperCase();
     c.venueName = document.getElementById('sVenueName').value.trim();
+    c.address = document.getElementById('sVenueAddress').value.trim().slice(0, 160);
+    c.contactPhone = document.getElementById('sContactPhone').value.trim().slice(0, 30);
+    // Links are stored only if they are real web links (https added when missing)
+    const fbRaw = document.getElementById('sFacebookUrl').value.trim();
+    const mapsRaw = document.getElementById('sMapsUrl').value.trim();
+    c.facebookUrl = safeLinkUrl(fbRaw);
+    c.mapsUrl = safeLinkUrl(mapsRaw);
+    if ((fbRaw && !c.facebookUrl) || (mapsRaw && !c.mapsUrl)) toast('A link was not saved because it is not a valid web address', 'error');
     c.currency = document.getElementById('sCurrency').value.trim() || '₱';
     // Locale (Appearance tab) — optional
     const localeEl = document.getElementById('sLocale');
@@ -14443,6 +14472,13 @@ function selectPublicCourt(courtId) {
   publicBookingState.slots = [];
   renderPublicStepSelect();
 }
+// Go back to the details step with what the customer already typed.
+function refillPublicDetails(name, phone, email, notes) {
+  advancePublicStep('details');
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  set('pbName', name); set('pbPhone', phone); set('pbEmail', email); set('pbNotes', notes);
+}
+
 function advancePublicStep(step) {
   publicBookingState.step = step;
   renderPublicBookingPage();
@@ -14502,25 +14538,6 @@ function renderPublicStepDetails() {
           <input type="text" class="form-input" id="pbNotes" maxlength="200" placeholder="Any special requests?" autocapitalize="sentences" />
         </div>
       </div>
-
-      <div class="public-payment-qrs">
-        <div class="payment-qrs-title">Scan to Pay</div>
-        <div class="payment-qrs-sub">Tap a QR to enlarge · Then scan with your banking app</div>
-        <div class="payment-qrs-grid">
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/gcash.jpg','GCash')">
-            <img src="payment%20qr%20codes/gcash.jpg" alt="GCash payment QR" loading="lazy" />
-            <div class="payment-qr-name">GCash</div>
-          </button>
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/BPI.jpg','BPI')">
-            <img src="payment%20qr%20codes/BPI.jpg" alt="BPI payment QR" loading="lazy" />
-            <div class="payment-qr-name">BPI</div>
-          </button>
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/gotyme.jpg','GoTyme')">
-            <img src="payment%20qr%20codes/gotyme.jpg" alt="GoTyme payment QR" loading="lazy" />
-            <div class="payment-qr-name">GoTyme</div>
-          </button>
-        </div>
-      </div>
     </div>
 
     ${isPaid ? `
@@ -14573,7 +14590,10 @@ function renderPublicPaymentMethods() {
   const eWallets = (c.eWallets || []).filter(m => m.qr || m.accountNumber);
   const banks    = (c.banks    || []).filter(m => m.qr || m.accountNumber);
   const hasAny = eWallets.length + banks.length > 0;
-  if (!hasAny) return '';
+  if (!hasAny) {
+    const custom = c.payInstructions && !/channel below/i.test(c.payInstructions) ? c.payInstructions : '';
+    return `<div class="pay-instructions" style="margin-top:0;margin-bottom:14px">${esc(custom || 'Pay at the venue when you arrive. The venue will confirm your booking.')}</div>`;
+  }
 
   // Default to whichever group has items if current tab is empty
   if (publicPayTab === 'eWallets' && eWallets.length === 0 && banks.length > 0) publicPayTab = 'banks';
@@ -14599,7 +14619,7 @@ function renderPublicPaymentMethods() {
   const methodsHTML = activeList.length > 0
     ? `<div class="pay-methods-grid">${activeList.map(m => `
         <div class="pay-method">
-          ${m.qr ? `<img src="${esc(m.qr)}" alt="${esc(m.name)} QR" />` : `<div style="background:#f5f5f5;color:#999;font-family:var(--font-mono);font-size:10px;padding:32px 8px;text-align:center;letter-spacing:0.14em;border-radius:var(--radius-xs)">NO QR<br/>Manual transfer</div>`}
+          ${safeImgSrc(m.qr) ? `<img src="${esc(safeImgSrc(m.qr))}" alt="${esc(m.name)} QR" style="cursor:zoom-in" onclick="openQRLightbox(this.src, ${esc(JSON.stringify(String(m.name || 'Payment')))})" />` : `<div style="background:#f5f5f5;color:#999;font-family:var(--font-mono);font-size:10px;padding:32px 8px;text-align:center;letter-spacing:0.14em;border-radius:var(--radius-xs)">NO QR<br/>Manual transfer</div>`}
           <div class="pm-label">${esc(m.name)}</div>
           ${m.accountName ? `<div class="pm-acct">${esc(m.accountName)}</div>` : ''}
           ${m.accountNumber ? `<div class="pm-acct" style="font-weight:700;color:#000">${esc(m.accountNumber)}</div>` : ''}
@@ -14762,7 +14782,9 @@ function submitPublicBooking() {
   const email = document.getElementById('pbEmail').value.trim();
   const notes = document.getElementById('pbNotes').value.trim();
   if (!name || name.length < 2) { toast('Please enter your name', 'error'); return; }
-  if (!phone || phone.length < 7) { toast('Please enter a valid phone number', 'error'); return; }
+  if (!phone || !/^[0-9+() -]{7,20}$/.test(phone)) { toast('Please enter a valid phone number (digits, spaces, + or -)', 'error'); return; }
+  if (email && (email.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) { toast('Please check your email address', 'error'); return; }
+  if (notes.length > 200) { toast('Notes can be up to 200 characters', 'error'); return; }
   if (publicBookingState.slots.length === 0) {
     toast('Please pick at least one time slot', 'error');
     return;
@@ -14849,43 +14871,41 @@ function submitPublicBooking() {
       method: 'POST',
       headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(rows)
-    }).then(r => {
-      if (!r.ok) { toast('Connection issue — please follow up with the venue to confirm.', 'error'); return; }
-      // Feature #4: send "request received" email to customer (best-effort, silent)
-      const first = created[0];
+    }).then(async r => {
+      if (!r.ok) {
+        // The server checks every request. Explain the common refusals in plain words.
+        let msg = '';
+        try { const j = await r.json(); msg = String((j && (j.message || j.hint)) || ''); } catch (e) {}
+        if (msg.indexOf('slot_taken') >= 0) {
+          toast('Sorry, that time was just booked. Please pick another slot.', 'error');
+          publicBookingState.slots = [];
+          publicBookingState.lastGroup = null;
+          advancePublicStep('select');
+        } else if (msg.indexOf('rate_limited') >= 0) {
+          toast('Too many requests in a short time. Please try again in a little while, or message the venue.', 'error');
+          refillPublicDetails(name, phone, email, notes);
+        } else if (/^invalid_|unknown_court|unknown_venue/.test(msg)) {
+          toast('Some details could not be accepted. Please check your name, phone and email.', 'error');
+          refillPublicDetails(name, phone, email, notes);
+        } else {
+          toast('Connection issue — please follow up with the venue to confirm.', 'error');
+        }
+        return;
+      }
+      // "Request received" email + owner push. The server reads the details from
+      // the saved request, so only the ids are sent (best-effort, silent).
+      const first = created.find(e => e.customerEmail) || created[0];
       if (first && first.customerEmail) {
-        const court = courtById(first.court);
-        const merged = mergeConsecutiveSlots(created.map(e => ({ start: e.start, end: e.end })));
         fetch(SB_URL + '/functions/v1/confirm-request-email', {
           method: 'POST',
           headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            to: first.customerEmail,
-            customerName: first.customerName,
-            venueName: (state.config && (state.config.venueName || state.config.brandName)) || 'The Venue',
-            court: (court && court.name) || first.court,
-            date: formatShortDate(first.date),
-            start: merged[0] ? merged[0].start : first.start,
-            end: merged[merged.length - 1] ? merged[merged.length - 1].end : first.end,
-            ref: (first.groupId || first.id).slice(-8).toUpperCase()
-          })
+          body: JSON.stringify({ venue_id: REMOTE_VENUE_ID, booking_id: first.id })
         }).catch(() => {});
       }
-      // Push notification to venue owner (fire-and-forget, best-effort)
-      const courtName = (function(cid){
-        if (!state || !Array.isArray(state.courts)) return cid;
-        const c = state.courts.find(function(x){ return x.id === cid; });
-        return c ? c.name : cid;
-      })(publicBookingState.court);
       fetch(SB_URL + '/functions/v1/send-booking-push', {
         method: 'POST',
         headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          venue_id: REMOTE_VENUE_ID,
-          booking_id: created[0].id,
-          title: '🏸 New booking request',
-          body: name + ' · ' + courtName + ' · ' + formatShortDate(publicBookingState.date)
-        })
+        body: JSON.stringify({ venue_id: REMOTE_VENUE_ID, booking_id: created[0].id })
       }).catch(function(){});
     }).catch(() => {
       toast('Connection issue — please follow up with the venue to confirm.', 'error');
@@ -15210,6 +15230,23 @@ function verifyPaymentGroup(idsStr) {
 // send-booking-email edge function so the Brevo key stays server-side. No-op if
 // the customer left no email, or the owner isn't signed into cloud sync (the
 // function requires an authenticated JWT). Fire-and-forget — never blocks approval.
+// The email functions only write to this venue's own customers. A booking made on
+// this device may reach the cloud a few seconds after approval, so a "not your
+// customer" answer is retried once after the next sync. Never blocks the UI.
+function _postVenueEmail(fn, payload, anon, token, onOk) {
+  const send = (attempt) => fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/' + fn, {
+    method: 'POST',
+    headers: { apikey: anon, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (r) {
+    if (r.ok) { if (onOk) onOk(); return; }
+    if (r.status === 403 && attempt === 0) {
+      setTimeout(function () { send(1); }, 6000);
+    }
+  }).catch(function () { /* never block approval over an email */ });
+  send(0);
+}
+
 function sendBookingConfirmationEmail(booking) {
   try {
     if (!booking) return;
@@ -15235,13 +15272,9 @@ function sendBookingConfirmationEmail(booking) {
       start: fmt12(booking.start), end: fmt12(booking.end),
       ref: booking.id
     };
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/send-booking-email', {
-      method: 'POST',
-      headers: { apikey: ANON, Authorization: 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (r) {
-      if (r.ok && typeof toast === 'function') toast('Confirmation emailed to ' + email, 'success');
-    }).catch(function () { /* never block approval over an email */ });
+    _postVenueEmail('send-booking-email', payload, ANON, sess.access_token, function () {
+      if (typeof toast === 'function') toast('Confirmation emailed to ' + email, 'success');
+    });
   } catch (_) {}
 }
 
@@ -15270,11 +15303,7 @@ function sendBookingRejectionEmail(booking) {
       start: fmt12(booking.start), end: fmt12(booking.end),
       ref: (booking.groupId || booking.id || '').slice(-8).toUpperCase()
     };
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/send-rejection-email', {
-      method: 'POST',
-      headers: { apikey: ANON, Authorization: 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(function () { /* never block rejection over an email */ });
+    _postVenueEmail('send-rejection-email', payload, ANON, sess.access_token, null);
   } catch (_) {}
 }
 
@@ -17580,6 +17609,33 @@ function toggleSharePreview() {
   width: 11px; height: 11px;
   color: var(--ember);
 }
+.public-contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 12px;
+}
+.public-contact-row .pc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft, rgba(0,0,0,0.08));
+  background: linear-gradient(135deg, rgba(249,115,22,0.10), rgba(249,115,22,0.02));
+  color: var(--text-1, inherit);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.public-contact-row .pc-link:hover { border-color: var(--ember); transform: translateY(-1px); }
+.public-contact-row .pc-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.public-contact-row svg { width: 13px; height: 13px; flex: none; color: var(--ember); }
 
 /* Stepped progress indicator */
 .public-progress {
@@ -18813,7 +18869,7 @@ function _renderSlotTimeline(courtId, date, curStart, curEnd) {
     const s = toMin(b.start);
     const e = toMin(b.end);
     if (e <= DAY_START || s >= DAY_END) return;
-    booked += `<div style="position:absolute;top:0;bottom:0;left:${pct(Math.max(s,DAY_START))};width:${wPct(s,e)};background:rgba(220,38,38,0.65);border-radius:2px;" title="${b.title||'Booked'} ${b.start}–${b.end}"></div>`;
+    booked += `<div style="position:absolute;top:0;bottom:0;left:${pct(Math.max(s,DAY_START))};width:${wPct(s,e)};background:rgba(220,38,38,0.65);border-radius:2px;" title="${esc(b.title||'Booked')} ${esc(b.start)}–${esc(b.end)}"></div>`;
   });
 
   let sel = '';
@@ -19593,6 +19649,43 @@ function _enhancePublicCourtPicker() {
   });
 }
 
+// ---- Venue contact helpers (public page, receipt) ----
+// Only real web links are ever turned into <a href>; images only from data:image or https.
+function safeLinkUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  try {
+    const x = new URL(u);
+    return (x.protocol === 'https:' || x.protocol === 'http:') && x.hostname.indexOf('.') > 0 ? x.href : '';
+  } catch (e) { return ''; }
+}
+function safeImgSrc(u) {
+  u = String(u || '');
+  return /^(data:image\/(png|jpe?g|gif|webp);base64,|https:\/\/)/i.test(u) ? u : '';
+}
+function venueContact() {
+  const c = (typeof state !== 'undefined' && state.config) || {};
+  const address = String(c.address || '').trim().slice(0, 160);
+  const phone = String(c.contactPhone || '').trim().slice(0, 30);
+  const maps = safeLinkUrl(c.mapsUrl) ||
+    (address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address) : '');
+  return { address, phone, maps, facebook: safeLinkUrl(c.facebookUrl) };
+}
+function venueContactRowHTML() {
+  const v = venueContact();
+  const ico = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>',
+    msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>'
+  };
+  const parts = [];
+  if (v.address || v.maps) parts.push(`<a class="pc-link" href="${esc(v.maps)}" target="_blank" rel="noopener noreferrer">${ico.pin}<span>${esc(v.address || 'Get directions')}</span></a>`);
+  if (v.phone) parts.push(`<a class="pc-link" href="tel:${esc(v.phone.replace(/[^0-9+]/g, ''))}">${ico.phone}<span>${esc(v.phone)}</span></a>`);
+  if (v.facebook) parts.push(`<a class="pc-link" href="${esc(v.facebook)}" target="_blank" rel="noopener noreferrer">${ico.msg}<span>Message us</span></a>`);
+  return parts.length ? `<div class="public-contact-row">${parts.join('')}</div>` : '';
+}
+
 function _enhancePublicHeader() {
   const header = document.querySelector('.public-page .public-header');
   if (!header) return;
@@ -19620,10 +19713,12 @@ function _enhancePublicHeader() {
     </span>
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      Instant Booking
+      Book Online 24/7
     </span>
   `;
   header.appendChild(row);
+  const contact = venueContactRowHTML();
+  if (contact) header.insertAdjacentHTML('beforeend', contact);
 }
 
 function _injectPublicTrustFooter() {
@@ -19654,7 +19749,7 @@ function _injectPublicTrustFooter() {
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        Instant Confirmation
+        Confirmed by the Venue
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -19662,7 +19757,7 @@ function _injectPublicTrustFooter() {
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-        Support via Phone
+        ${venueContact().phone ? 'Call ' + esc(venueContact().phone) : 'Questions? Message the venue'}
       </div>
     </div>
     <div class="trust-poweredby">
@@ -19683,47 +19778,8 @@ function _returnToAdmin() {
   window.location.replace(url);
 }
 
-function _injectPaymentQRs() {
-  // Only on the "details" step (where the customer is about to pay)
-  if (!window.publicBookingState || publicBookingState.step !== 'details') return;
-
-  const body = document.getElementById('publicBody');
-  if (!body) return;
-
-  // Find the Your Details public-step (contains #pbNotes)
-  const anchor = body.querySelector('#pbNotes');
-  if (!anchor) return;
-  let step = anchor.closest('.public-step');
-  if (!step) return;
-
-  // Idempotent — don't double-inject
-  if (step.querySelector('.public-payment-qrs')) return;
-
-  // Encode the folder name (it contains spaces)
-  const folder = 'payment%20qr%20codes';
-  const methods = [
-    { file: 'gcash.jpg',  name: 'GCash'  },
-    { file: 'BPI.jpg',    name: 'BPI'    },
-    { file: 'gotyme.jpg', name: 'GoTyme' }
-  ];
-
-  const html = `
-    <div class="public-payment-qrs">
-      <div class="payment-qrs-title">Scan to Pay</div>
-      <div class="payment-qrs-sub">Tap a QR to enlarge · Then scan with your banking app</div>
-      <div class="payment-qrs-grid">
-        ${methods.map(m => `
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('${folder}/${m.file}', '${m.name}')">
-            <img src="${folder}/${m.file}" alt="${m.name} payment QR" loading="lazy" />
-            <div class="payment-qr-name">${m.name}</div>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  step.insertAdjacentHTML('beforeend', html);
-}
+// Payment QRs come only from the venue's own settings (Settings > Payment).
+// The old hard-coded QR images were removed so customers never pay the wrong account.
 
 function openQRLightbox(src, name) {
   document.getElementById('qrLightboxImg').src = src;
@@ -19741,37 +19797,57 @@ function closeQRLightbox() {
 // PUBLIC BOOKING RECEIPT — printable / save-as-PDF download
 // ============================================================
 function _downloadBookingReceipt() {
-  const group = window.publicBookingState && publicBookingState.lastGroup;
+  // publicBookingState is a top-level `let`, so it is not on window.
+  const group = (typeof publicBookingState !== 'undefined' && publicBookingState) ? publicBookingState.lastGroup : null;
   if (!group || !group.entries || !group.entries.length) {
     toast('No booking details available', 'error');
     return;
   }
 
   const c = state.config || {};
-  const venue = (c.venueName || c.brandName || 'COURTSIDE').toUpperCase();
+  const venue = esc((c.venueName || c.brandName || 'COURTSIDE').toUpperCase());
   const first = group.entries[0];
   const court = (typeof courtById === 'function' ? courtById(first.court) : null) || { name: first.court };
   const rate = court.rate || 0;
   const totalHrs = group.totalHours;
   const total = totalHrs * rate;
-  const ref = group.groupId.slice(-8).toUpperCase();
-  const cur = c.currency || '₱';
-  const policy = c.bookingPolicy ||
-    'Cancellations must be made at least 24 hours before the booking start time. Use "Look Up My Booking" on the booking page to cancel.';
+  const ref = esc(String(group.groupId).slice(-8).toUpperCase());
+  const cur = esc(c.currency || '₱');
+  const policy = esc(c.bookingPolicy ||
+    'Cancellations must be made at least 24 hours before the booking start time. Use "Look Up My Booking" on the booking page to cancel.');
 
-  // Absolute URL base so QR images resolve in the new tab
-  const qrBase = new URL('payment%20qr%20codes/', location.href).href;
+  // Payment: only the venue's own methods (Settings > Payment)
+  const payMethods = [].concat(c.eWallets || [], c.banks || []).filter(m => safeImgSrc(m.qr) || m.accountNumber);
+  const payHtml = payMethods.length
+    ? `<p style="font-size:11px;color:#666;margin-bottom:10px">${esc(c.payInstructions || 'Pay using any of the venue channels below.')}</p>
+      <div class="qrs">${payMethods.map(m => `
+        <div class="qr">${safeImgSrc(m.qr) ? `<img src="${esc(safeImgSrc(m.qr))}" alt="${esc(m.name)}" />` : ''}
+          <div class="nm">${esc(m.name)}</div>
+          ${m.accountName ? `<div class="nm" style="text-transform:none">${esc(m.accountName)}</div>` : ''}
+          ${m.accountNumber ? `<div class="nm" style="color:#1a1a1a;font-weight:600">${esc(m.accountNumber)}</div>` : ''}
+        </div>`).join('')}</div>`
+    : `<p style="font-size:12px;color:#666">${esc(c.payInstructions && !/channel below/i.test(c.payInstructions) ? c.payInstructions : 'Pay at the venue when you arrive.')}</p>`;
 
-  const customerName  = first.customerName  || 'Customer';
-  const customerPhone = first.customerPhone || '';
-  const customerEmail = first.customerEmail || '';
+  // Venue contact block
+  const vc = venueContact();
+  const contactRows = [
+    vc.address ? `<div class="row"><span class="k">Address</span><span class="v">${esc(vc.address)}</span></div>` : '',
+    vc.phone ? `<div class="row"><span class="k">Phone</span><span class="v">${esc(vc.phone)}</span></div>` : '',
+    vc.maps ? `<div class="row"><span class="k">Directions</span><span class="v"><a href="${esc(vc.maps)}" target="_blank" rel="noopener noreferrer" style="color:#f97316">Open in Maps</a></span></div>` : '',
+    vc.facebook ? `<div class="row"><span class="k">Message</span><span class="v"><a href="${esc(vc.facebook)}" target="_blank" rel="noopener noreferrer" style="color:#f97316">Facebook / Messenger</a></span></div>` : ''
+  ].join('');
+
+  const customerName  = esc(first.customerName  || 'Customer');
+  const customerPhone = esc(first.customerPhone || '');
+  const customerEmail = esc(first.customerEmail || '');
 
   let dateLabel;
   try { dateLabel = new Date(first.date + 'T00:00').toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
   catch { dateLabel = first.date; }
+  dateLabel = esc(dateLabel);
 
   const slotsHtml = group.entries.map(e =>
-    `<tr><td>${e.start} – ${e.end}</td><td style="text-align:right">${durationHours(e.start, e.end)} hr</td></tr>`
+    `<tr><td>${esc(e.start)} – ${esc(e.end)}</td><td style="text-align:right">${durationHours(e.start, e.end)} hr</td></tr>`
   ).join('');
 
   const printedAt = new Date().toLocaleString('en-PH');
@@ -19829,7 +19905,7 @@ function _downloadBookingReceipt() {
   <div class="receipt">
     <div class="head">
       <h1>${venue}</h1>
-      <div class="sub">Booking Confirmation</div>
+      <div class="sub">Booking Request · Awaiting Venue Confirmation</div>
     </div>
 
     <div class="ref">
@@ -19846,7 +19922,7 @@ function _downloadBookingReceipt() {
 
     <div class="section">
       <div class="section-lbl">Booking Details</div>
-      <div class="row"><span class="k">Court</span><span class="v">${court.name}</span></div>
+      <div class="row"><span class="k">Court</span><span class="v">${esc(court.name)}</span></div>
       <div class="row"><span class="k">Date</span><span class="v">${dateLabel}</span></div>
       <table><tbody>${slotsHtml}</tbody></table>
       <div class="total">
@@ -19858,14 +19934,15 @@ function _downloadBookingReceipt() {
     ${rate ? `
     <div class="section">
       <div class="section-lbl">Payment</div>
-      <p style="font-size:11px;color:#666;margin-bottom:10px">Scan any QR with your banking app:</p>
-      <div class="qrs">
-        <div class="qr"><img src="${qrBase}gcash.jpg" alt="GCash" /><div class="nm">GCash</div></div>
-        <div class="qr"><img src="${qrBase}BPI.jpg" alt="BPI" /><div class="nm">BPI</div></div>
-        <div class="qr"><img src="${qrBase}gotyme.jpg" alt="GoTyme" /><div class="nm">GoTyme</div></div>
-      </div>
+      ${payHtml}
     </div>
     ` : ''}
+
+    ${contactRows ? `
+    <div class="section">
+      <div class="section-lbl">Venue</div>
+      ${contactRows}
+    </div>` : ''}
 
     <div class="section">
       <div class="section-lbl">Cancellation Policy</div>
@@ -19889,7 +19966,7 @@ function _downloadBookingReceipt() {
 }
 
 function _injectReceiptButton() {
-  if (!window.publicBookingState || publicBookingState.step !== 'confirm') return;
+  if (typeof publicBookingState === 'undefined' || !publicBookingState || publicBookingState.step !== 'confirm') return;
   const body = document.getElementById('publicBody');
   if (!body) return;
   const calBtn = body.querySelector('button[onclick^="downloadIcs"]');
@@ -20086,7 +20163,6 @@ function _injectBackToLanding() {
       _injectPublicProgress();
       _enhancePublicCourtPicker();
       _injectPublicTrustFooter();
-      _injectPaymentQRs();
       _injectBackToLanding();
       _injectReceiptButton();
     } catch (e) { /* swallow — never block main render */ }
@@ -21404,7 +21480,9 @@ window.csSync = (function () {
                 timelineStart: c.timelineStart || 6, timelineEnd: c.timelineEnd || 20,
                 currency: c.currency || '₱', bookingPolicy: c.bookingPolicy || '',
                 payInstructions: c.payInstructions || '',
-                eWallets: c.eWallets || [], banks: c.banks || []
+                eWallets: c.eWallets || [], banks: c.banks || [],
+                address: c.address || '', contactPhone: c.contactPhone || '',
+                facebookUrl: c.facebookUrl || '', mapsUrl: c.mapsUrl || ''
               }
             })
           }).catch(function () {});
