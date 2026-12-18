@@ -7264,32 +7264,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   <!-- ============== OVERVIEW ============== -->
   <section class="view active" id="view-overview">
-    <div class="hero">
-      <span class="hero-tag"><span class="dot"></span><span id="liveLabel">Live Schedule · This Week</span></span>
-      <h1 class="hero-title">RUN THE FLOOR<br><span class="accent">ON COURTSIDE.</span></h1>
-      <p class="hero-desc">A premium court reservation system built for serious programs. Schedule games, manage practices, and keep every court accounted for — without the chaos.</p>
-      <div class="hero-cta">
-        <button class="btn-primary" onclick="setView('schedule')">
-          Open Schedule
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-        <button class="btn-ghost" onclick="setView('courts')">Court Status</button>
-        <button class="btn-ghost" onclick="openPublicView()" title="Opens in a new tab so your admin session stays open">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Public Page
-        </button>
-      </div>
-    </div>
-
-    <div class="briefing-card no-print" id="briefingCard"></div>
+    <!-- Today: what needs the owner right now (filled by renderOverviewToday) -->
+    <div class="ov-today" id="ovToday"></div>
 
     <div class="stats-grid" id="statsGrid"></div>
 
     <div class="section">
       <div class="section-header">
         <div>
-          <span class="section-tag">Up Next</span>
-          <h2 class="section-title">ON THE SCHEDULE</h2>
+          <span class="section-tag">Coming up</span>
+          <h2 class="section-title">Next bookings</h2>
         </div>
         <button class="section-link" onclick="setView('schedule')">
           View All
@@ -7496,9 +7480,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <div class="pending-toolbar">
       <div class="seg" id="pendingFilter">
         <button class="seg-btn active" data-filter="all">All</button>
-        <button class="seg-btn" data-filter="awaiting">Awaiting Payment</button>
-        <button class="seg-btn" data-filter="proof">Proof Submitted</button>
-        <button class="seg-btn" data-filter="verified">Verified</button>
+        <button class="seg-btn" data-filter="awaiting">Not paid yet</button>
+        <button class="seg-btn" data-filter="proof">Proof sent</button>
+        <button class="seg-btn" data-filter="verified">Paid</button>
       </div>
       <input type="search" class="pending-search" id="pendingSearch" placeholder="Search by name, phone, or email" oninput="renderPendingPage()" autocapitalize="off" autocorrect="off" />
       <select class="select" id="pendingSort" onchange="renderPendingPage()">
@@ -7887,8 +7871,31 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <span class="form-label">Venue Name (Optional)</span>
             <input type="text" class="form-input" id="sVenueName" maxlength="60" placeholder="e.g. Hardwood Arena Manila" />
           </div>
+          <div class="form-field full">
+            <span class="form-label">Address (Optional)</span>
+            <input type="text" class="form-input" id="sVenueAddress" maxlength="160" placeholder="e.g. 123 Rizal Ave, San Pedro, Laguna" autocomplete="street-address" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Contact Number (Optional)</span>
+            <input type="tel" class="form-input" id="sContactPhone" maxlength="30" placeholder="0917 123 4567" inputmode="tel" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Facebook or Messenger Link (Optional)</span>
+            <input type="url" class="form-input" id="sFacebookUrl" maxlength="200" placeholder="facebook.com/yourvenue or m.me/yourvenue" autocapitalize="off" autocorrect="off" />
+          </div>
+          <div class="form-field full">
+            <span class="form-label">Google Maps Link (Optional)</span>
+            <input type="url" class="form-input" id="sMapsUrl" maxlength="300" placeholder="Paste the Share link from Google Maps" autocapitalize="off" autocorrect="off" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Booking Page Look</span>
+            <select class="form-input" id="sPublicTheme">
+              <option value="light">Light (clean, white)</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
         </div>
-        <div class="settings-help">Brand name and logo letter appear in the topbar, lock screen, and public booking page. Venue name shows on the public-facing pages.</div>
+        <div class="settings-help">Brand name and logo letter appear in the topbar, lock screen, and public booking page. Venue name, address and contact details show on your booking page, receipts and customer emails, so players can find and reach you. Leave the Maps link blank and we'll link your address instead.</div>
       </div>
 
       <div class="settings-section" data-tab="account">
@@ -8853,6 +8860,9 @@ function defaultConfig() {
     eWallets: [],
     banks: [],
     payInstructions: 'Send the deposit via your preferred channel below, then upload the screenshot.',
+    address: '', contactPhone: '', facebookUrl: '', mapsUrl: '',
+    publicTheme: 'light',   // customer booking page look: 'light' | 'dark'
+    theme: 'daylight',      // owner app look; new venues start light, switch in Settings → Appearance
     bookingPolicy: 'Bookings are confirmed once payment is received. We will reach out shortly.',
     // Security & UX
     autoLockMinutes: 10,    // 0 disables; default re-locks after 10 minutes idle
@@ -10420,7 +10430,7 @@ function renderOnboardStep() {
   if (stepName === 'welcome') {
     next.innerHTML = `Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 1 of 4</div>
+      <div class="onboard-step-tag">Welcome</div>
       <div class="onboard-step-title">WELCOME TO<br>COURTSIDE.</div>
       <div class="onboard-step-desc">
         Let's get your venue set up in about a minute. We'll cover branding, your first court,
@@ -10435,7 +10445,7 @@ function renderOnboardStep() {
   } else if (stepName === 'brand') {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 2 of 4 · Brand</div>
+      <div class="onboard-step-tag">Step 1 of 3 · Brand</div>
       <div class="onboard-step-title">NAME YOUR VENUE.</div>
       <div class="onboard-step-desc">This appears in the topbar, on receipts, and on the public booking page.</div>
       <div class="onboard-field">
@@ -10460,7 +10470,7 @@ function renderOnboardStep() {
   } else if (stepName === 'court') {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 3 of 4 · Court</div>
+      <div class="onboard-step-tag">Step 2 of 3 · Court</div>
       <div class="onboard-step-title">YOUR FIRST COURT.</div>
       <div class="onboard-step-desc">Set up one court to start. You can add more in <strong>Settings → Courts &amp; Rates</strong>.</div>
       <div class="onboard-field">
@@ -10479,7 +10489,7 @@ function renderOnboardStep() {
   } else if (stepName === 'security') {
     next.innerHTML = `Finish Setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`;
     body.innerHTML = `
-      <div class="onboard-step-tag">Step 4 of 4 · Security</div>
+      <div class="onboard-step-tag">Step 3 of 3 · Security</div>
       <div class="onboard-step-title">LOCK IT DOWN.</div>
       <div class="onboard-step-desc">Pick a PIN to keep the admin app private. Leave blank to skip — you can set one later in Settings → Security.</div>
       <div class="onboard-field">
@@ -10505,7 +10515,7 @@ function renderOnboardStep() {
     back.style.visibility = 'hidden';
     const cur = d.currency || '₱';
     body.innerHTML = `
-      <div class="onboard-step-tag">All Set</div>
+      <div class="onboard-step-tag">All set</div>
       <div class="onboard-step-title">YOU'RE READY<br>TO RUN THE FLOOR.</div>
       <div class="onboard-step-desc">Here's what we configured:</div>
       <div class="onboard-summary">
@@ -11442,6 +11452,7 @@ function setView(name) {
 
 // ---------- Overview ----------
 function renderOverview() {
+  try { renderOverviewToday(); } catch (e) { console.warn('overview header', e); }
   const today = todayISO();
   const weekStart = startOfWeek(today);
   const weekEnd = addDays(weekStart, 6);
@@ -11451,24 +11462,33 @@ function renderOverview() {
   monthEndDate.setDate(0);
   const monthEnd = toISO(monthEndDate);
 
-  const weekBookings = bookingsByDateRange(weekStart, weekEnd);
-  const upcomingGames = weekBookings.filter(b => b.type === 'game' && b.date >= today);
-  const upcomingPractices = weekBookings.filter(b => b.type === 'practice' && b.date >= today);
-  const activeCourts = new Set(bookingsByDateRange(today, weekEnd).map(b => b.court)).size;
-  const teamCount = new Set(state.bookings.flatMap(b => b.type === 'game' ? [b.home, b.away] : [b.team])).size;
+  // Venue numbers for this week (Mon–Sun), cancelled bookings left out.
+  const weekBookings = bookingsByDateRange(weekStart, weekEnd).filter(b => b.status !== 'cancelled');
+  let weekHours = 0, weekRev = 0, weekPaid = 0;
+  weekBookings.forEach(b => {
+    const court = courtById(b.court);
+    const h = durationHours(b.start, b.end);
+    const earned = h * ((court && Number(court.rate)) || 0);
+    weekHours += h;
+    weekRev += earned;
+    const ps = getPaymentStatus(b);
+    if (ps === 'paid' || ps === 'partial') weekPaid += earned;
+  });
+  const hoursLabel = String(Number(weekHours.toFixed(1)));
 
   const stats = [
-    { label: 'Upcoming Games', value: upcomingGames.length, icon: 'trophy' },
-    { label: 'Practices', value: upcomingPractices.length, icon: 'calendar' },
-    { label: 'Active Courts', value: activeCourts, icon: 'pin' },
-    { label: 'Teams', value: teamCount, icon: 'users' }
+    { label: 'Bookings this week', value: weekBookings.length, icon: 'calendar' },
+    { label: 'Hours booked', value: hoursLabel, icon: 'clock' },
+    { label: 'Expected this week', value: pbMoney(Math.round(weekRev)), icon: 'trophy' },
+    { label: 'Collected', value: pbMoney(Math.round(weekPaid)), icon: 'pin' }
   ];
 
   const icons = {
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>'
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
   };
 
   document.getElementById('statsGrid').innerHTML = stats.map(s => `
@@ -11482,8 +11502,9 @@ function renderOverview() {
   `).join('');
 
   // Up Next: next 4 upcoming bookings from today onward
+  const nowHM = (() => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); })();
   const upcoming = state.bookings
-    .filter(b => b.date >= today)
+    .filter(b => b.status !== 'cancelled' && (b.date > today || (b.date === today && b.end > nowHM)))
     .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start))
     .slice(0, 4);
 
@@ -11493,6 +11514,61 @@ function renderOverview() {
   } else {
     grid.innerHTML = upcoming.map(b => renderCard(b)).join('');
   }
+}
+
+// Overview header: greeting, today's line, and the one or two things to do next.
+function renderOverviewToday() {
+  const el = document.getElementById('ovToday');
+  if (!el) return;
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const today = todayISO();
+  const nowHM = String(hour).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const cfg = state.config || {};
+  const brand = String(cfg.brandName || '').trim();
+  const venue = String(cfg.venueName || (brand && brand.toUpperCase() !== 'COURTSIDE' ? brand : '')).trim();
+  const isAdmin = !document.body.classList.contains('cs-staff');
+
+  const todays = (state.bookings || [])
+    .filter(b => b.date === today && b.status !== 'cancelled')
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const next = todays.find(b => b.end > nowHM);
+  const waiting = isAdmin && typeof pendingCount === 'function' ? pendingCount() : 0;
+
+  let line;
+  if (!todays.length) {
+    line = 'No bookings today yet.';
+  } else {
+    const n = todays.length;
+    line = `${n} ${n === 1 ? 'booking' : 'bookings'} today`;
+    if (next) {
+      const court = courtById(next.court);
+      const where = court && court.name ? ` on ${court.name}` : '';
+      line += next.start <= nowHM ? `, one playing now${where}.` : `, next at ${pbTime(next.start)}${where}.`;
+    } else {
+      line += ', all finished.';
+    }
+  }
+  if (waiting) line += ` ${waiting} ${waiting === 1 ? 'request is' : 'requests are'} waiting for you.`;
+
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  const primary = waiting
+    ? `<button class="btn-primary" onclick="setView('pending')">Review ${waiting} ${waiting === 1 ? 'request' : 'requests'} ${arrow}</button>
+       <button class="btn-ghost" onclick="openModal()">New booking</button>`
+    : `<button class="btn-primary" onclick="openModal()">New booking ${arrow}</button>`;
+
+  el.innerHTML = `
+    <div class="ov-today-head">
+      <div class="ov-today-kicker">${esc(pbLongDate(today))}${venue ? ` · ${esc(venue)}` : ''}</div>
+      <h1 class="ov-today-title">${greeting}</h1>
+      <p class="ov-today-line">${esc(line)}</p>
+    </div>
+    <div class="ov-today-actions">
+      ${primary}
+      <button class="btn-ghost" onclick="setView('schedule')">Open schedule</button>
+      ${isAdmin ? `<button class="btn-ghost" onclick="openPublicView()" title="Opens your customer booking page in a new tab">Booking page</button>` : ''}
+    </div>`;
 }
 
 // ---------- Card renderer ----------
@@ -11522,13 +11598,13 @@ function renderCard(b) {
           <span class="court">${esc((court && court.name) || b.court)}</span>
         </div>
         <div class="card-time">
-          <div class="start">${esc(b.start)}</div>
-          <div class="end">${esc(b.end)}</div>
+          <div class="start">${esc(pbTime(b.start))}</div>
+          <div class="end">to ${esc(pbTime(b.end))}</div>
         </div>
       </div>
       <div class="card-title">${titleHTML}</div>
       <div class="card-info">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(b.start)} – ${esc(b.end)}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(pbRange(b.start, b.end))}</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc((court && court.loc) || '')}</span>
         ${b.coach ? `<span class="sep">·</span><span>${esc(b.coach)}</span>` : ''}
         ${renderPaymentChip(b)}
@@ -12464,6 +12540,14 @@ function detectMode() {
   return 'admin';
 }
 
+// Customer pages use their own look (Settings > Brand > Booking Page Look).
+function applyPublicLook() {
+  const pub = document.body.classList.contains('cs-public');
+  const light = pub && !(state.config && state.config.publicTheme === 'dark');
+  document.body.classList.toggle('pb-light', light);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', light ? '#f7f7f5' : '#0a0908'));
+}
+
 function applyMode() {
   appMode = detectMode();
   const lockScreen = document.getElementById('lockScreen');
@@ -12484,6 +12568,8 @@ function applyMode() {
     const remoteVId = new URLSearchParams(window.location.search).get('v');
     if (remoteVId) {
       REMOTE_VENUE_ID = remoteVId;
+      // Light until the venue's own choice arrives, so the page doesn't flash dark.
+      document.body.classList.add('pb-light');
       const pb = document.getElementById('publicBody');
       if (pb) pb.innerHTML = '<div style="text-align:center;padding:56px 20px;color:var(--text-3)">Loading venue…</div>';
       const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
@@ -12502,6 +12588,7 @@ function applyMode() {
           if (Array.isArray(vpc.booked_slots)) REMOTE_BOOKED_SLOTS = vpc.booked_slots;
           refreshLookups();
           applyBranding();
+          applyPublicLook();
           if (!publicBookingState.court || !state.courts.find(c => c.id === publicBookingState.court)) {
             publicBookingState.court = state.courts[0] ? state.courts[0].id : null;
           }
@@ -12513,6 +12600,7 @@ function applyMode() {
     }
 
     // Kiosk / local mode — state is already loaded from localStorage
+    applyPublicLook();
     if (!publicBookingState.court || !state.courts.find(c => c.id === publicBookingState.court)) {
       publicBookingState.court = state.courts[0] ? state.courts[0].id : null;
     }
@@ -12940,6 +13028,11 @@ function loadSettingsForm() {
   document.getElementById('sBrandSub').value = c.brandSub;
   document.getElementById('sBrandLetter').value = c.brandLetter;
   document.getElementById('sVenueName').value = c.venueName || '';
+  document.getElementById('sVenueAddress').value = c.address || '';
+  document.getElementById('sContactPhone').value = c.contactPhone || '';
+  document.getElementById('sFacebookUrl').value = c.facebookUrl || '';
+  document.getElementById('sMapsUrl').value = c.mapsUrl || '';
+  document.getElementById('sPublicTheme').value = c.publicTheme === 'dark' ? 'dark' : 'light';
   document.getElementById('sCurrency').value = c.currency;
   document.getElementById('sPayInstructions').value = c.payInstructions;
   document.getElementById('sBookingPolicy').value = c.bookingPolicy;
@@ -13307,6 +13400,15 @@ async function saveAllSettings() {
     c.brandSub = document.getElementById('sBrandSub').value.trim() || 'Court Scheduler';
     c.brandLetter = (document.getElementById('sBrandLetter').value.trim() || 'C').slice(0, 2).toUpperCase();
     c.venueName = document.getElementById('sVenueName').value.trim();
+    c.address = document.getElementById('sVenueAddress').value.trim().slice(0, 160);
+    c.contactPhone = document.getElementById('sContactPhone').value.trim().slice(0, 30);
+    // Links are stored only if they are real web links (https added when missing)
+    const fbRaw = document.getElementById('sFacebookUrl').value.trim();
+    const mapsRaw = document.getElementById('sMapsUrl').value.trim();
+    c.facebookUrl = safeLinkUrl(fbRaw);
+    c.mapsUrl = safeLinkUrl(mapsRaw);
+    if ((fbRaw && !c.facebookUrl) || (mapsRaw && !c.mapsUrl)) toast('A link was not saved because it is not a valid web address', 'error');
+    c.publicTheme = document.getElementById('sPublicTheme').value === 'dark' ? 'dark' : 'light';
     c.currency = document.getElementById('sCurrency').value.trim() || '₱';
     // Locale (Appearance tab) — optional
     const localeEl = document.getElementById('sLocale');
@@ -13624,6 +13726,14 @@ function renderPendingPage() {
     const c = courtById(p.court);
     return sum + durationHours(p.start, p.end) * ((c && c.rate) || 0);
   }, 0);
+  // Ready = nothing left to check: payment verified, or nothing to pay online.
+  const online = venueCollectsOnline();
+  const readyCount = allPending.filter(p => {
+    if (p.paymentVerified) return true;
+    if (p.hasProof) return false;
+    const c = courtById(p.court);
+    return !(online && durationHours(p.start, p.end) * ((c && c.rate) || 0) > 0);
+  }).length;
   const oldestAge = allPending.length > 0
     ? Math.floor((Date.now() - new Date(allPending.reduce((oldest, p) =>
         p.createdAt < oldest ? p.createdAt : oldest, allPending[0].createdAt)).getTime()) / (1000 * 60 * 60))
@@ -13631,20 +13741,20 @@ function renderPendingPage() {
 
   document.getElementById('pendingStats').innerHTML = `
     <div class="pending-stat ${allPending.length > 0 ? 'warn' : ''}">
-      <div class="lbl">Total Pending</div>
+      <div class="lbl">Waiting</div>
       <div class="val">${allPending.length}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Ready to Approve</div>
-      <div class="val">${filterCounts.verified}</div>
+      <div class="lbl">Ready to approve</div>
+      <div class="val">${readyCount}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Amount Waiting</div>
+      <div class="lbl">Booking value</div>
       <div class="val"><span class="currency-sym">${esc(cur)}</span>${totalAmount.toLocaleString()}</div>
     </div>
     <div class="pending-stat">
-      <div class="lbl">Oldest Request</div>
-      <div class="val">${oldestAge < 1 ? '<1' : oldestAge}<span class="currency">${oldestAge >= 24 ? 'days' : 'hrs'}</span></div>
+      <div class="lbl">Oldest request</div>
+      <div class="val">${oldestAge < 1 ? 'Under 1' : oldestAge >= 24 ? Math.floor(oldestAge / 24) : oldestAge}<span class="currency">${oldestAge >= 24 ? (Math.floor(oldestAge / 24) === 1 ? ' day' : ' days') : (oldestAge === 1 || oldestAge < 1 ? ' hr' : ' hrs')}</span></div>
     </div>
   `;
 
@@ -13686,6 +13796,25 @@ function renderPendingEmptyState() {
   `;
 }
 
+// True when the venue has an e-wallet or bank set up, so customers are asked
+// to pay online before the booking is confirmed.
+function venueCollectsOnline() {
+  const c = state.config || {};
+  const ok = m => m && (m.qr || m.accountNumber);
+  return (c.eWallets || []).some(ok) || (c.banks || []).some(ok);
+}
+// Approve a request that has nothing to pay online (free court, or the venue
+// takes payment at the counter). Skips the "mark paid" step.
+function approveRequestNoPayment(idsStr) {
+  String(idsStr || '').split(',').forEach(pid => {
+    const p = state.pendingBookings.find(x => x.id === pid);
+    if (p && !p.paymentVerified) { p.paymentVerified = true; p.payAtVenue = true; }
+  });
+  approvePendingGroup(idsStr);
+}
+// "10:00" → "10 AM"; owner screens read 12-hour time like customers do.
+function ownerRange(a, b) { return pbRange(a, b); }
+
 function renderPendingPageCard(group, cur) {
   const lead = group.lead;
   const entries = group.entries;
@@ -13707,18 +13836,24 @@ function renderPendingPageCard(group, cur) {
   const ageMs = Date.now() - new Date(lead.createdAt).getTime();
   const ageHrs = Math.floor(ageMs / (1000 * 60 * 60));
   const ageDays = Math.floor(ageHrs / 24);
-  const ageStr = ageDays > 0 ? `${ageDays}d ago` : ageHrs > 0 ? `${ageHrs}h ago` : 'Just now';
+  const ageMin = Math.floor(ageMs / 60000);
+  const ageStr = ageDays > 0 ? `${ageDays}d ago` : ageHrs > 0 ? `${ageHrs}h ago` : ageMin >= 2 ? `${ageMin} min ago` : 'Just now';
+  // Something to collect online only when the court costs money and the venue
+  // has a wallet or bank set up. Otherwise the owner just approves.
+  const payOnline = total > 0 && venueCollectsOnline();
+  const needsPayCheck = !verified && (hasProof || payOnline);
   const isUrgent = ageHrs >= 24;
 
   // Status badge
   let statusBadge;
-  if (verified) statusBadge = `<div class="pending-status verified"><span class="pip"></span>Payment Verified</div>`;
-  else if (hasProof) statusBadge = `<div class="pending-status"><span class="pip"></span>Proof Submitted</div>`;
-  else statusBadge = `<div class="pending-status"><span class="pip"></span>Awaiting Payment</div>`;
+  if (verified) statusBadge = `<div class="pending-status verified"><span class="pip"></span>Payment verified</div>`;
+  else if (hasProof) statusBadge = `<div class="pending-status"><span class="pip"></span>Proof sent</div>`;
+  else if (payOnline) statusBadge = `<div class="pending-status"><span class="pip"></span>Awaiting payment</div>`;
+  else statusBadge = `<div class="pending-status verified"><span class="pip"></span>${total > 0 ? 'Pays at venue' : 'Free'}</div>`;
 
   // Time chips
   const timeChips = entries.map(e =>
-    `<span class="slot-chip" style="font-size:10px;padding:3px 8px 3px 10px"><span class="time">${esc(e.start)}–${esc(e.end)}</span><span class="duration" style="font-size:8px;padding:1px 5px">${durationHours(e.start, e.end)}H</span></span>`
+    `<span class="slot-chip" style="font-size:10px;padding:3px 8px 3px 10px"><span class="time">${esc(ownerRange(e.start, e.end))}</span><span class="duration" style="font-size:8px;padding:1px 5px">${durationHours(e.start, e.end)}H</span></span>`
   ).join('');
 
   // Proof section
@@ -13732,7 +13867,7 @@ function renderPendingPageCard(group, cur) {
            <button onclick="event.stopPropagation();deleteProof('${esc(proofHolder.id)}')">Delete</button>
          </div>
        </div>`
-    : `<div class="pending-no-proof">No payment proof uploaded yet</div>`;
+    : (payOnline && !verified ? `<div class="pending-no-proof">No payment proof uploaded yet</div>` : '');
 
   return `
     <div class="pending-page-card ${isSelected ? 'selected' : ''}" data-group="${esc(groupKey)}">
@@ -13741,7 +13876,7 @@ function renderPendingPageCard(group, cur) {
         <div class="pending-card-row">
           <div class="pending-customer-block">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
-              <div class="pending-meta">${isMulti ? `Multi-Slot · ${entries.length} ranges` : 'Booking Request'}</div>
+              <div class="pending-meta">${isMulti ? `${entries.length} time ranges` : 'Booking request'}</div>
               ${lead.fromRemote ? '<div class="pending-status" style="color:var(--ember);border-color:rgba(249,115,22,0.3);background:rgba(249,115,22,0.06)"><span class="pip" style="background:var(--ember)"></span>Online</div>' : ''}
               ${statusBadge}
             </div>
@@ -13753,7 +13888,7 @@ function renderPendingPageCard(group, cur) {
           </div>
           <div class="pending-amount-block">
             <div class="amount ${rate === 0 ? 'zero' : ''}">${rate > 0 ? esc(cur) + total.toLocaleString() : 'Free'}</div>
-            <div class="hrs">${totalHrs % 1 === 0 ? totalHrs : totalHrs.toFixed(1)}H Total</div>
+            <div class="hrs">${esc(pbHours(totalHrs))}</div>
           </div>
         </div>
 
@@ -13765,21 +13900,21 @@ function renderPendingPageCard(group, cur) {
 
         ${isMulti ? `<div class="pending-slot-grid">${timeChips}</div>` : `
           <div class="pending-times-row">
-            <span style="font-family:var(--font-display);font-size:18px;letter-spacing:0.02em">${esc(lead.start)} – ${esc(lead.end)}</span>
+            <span class="pending-range">${esc(ownerRange(lead.start, lead.end))}</span>
           </div>
         `}
 
         ${proofSection}
 
         <div class="pending-card-actions">
-          ${!verified
+          ${needsPayCheck
             ? `<button class="verify" onclick="verifyPaymentGroup('${esc(allIds)}')">
                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                 ${hasProof ? 'Mark Verified' : 'Verify (No Proof)'}${isMulti ? ` · ${entries.length}` : ''}
+                 ${hasProof ? 'Payment received' : 'Mark as paid'}${isMulti ? ` · ${entries.length}` : ''}
                </button>`
-            : `<button class="approve" onclick="approvePendingGroup('${esc(allIds)}')">
+            : `<button class="approve" onclick="${verified ? 'approvePendingGroup' : 'approveRequestNoPayment'}('${esc(allIds)}')">
                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                 Approve ${isMulti ? `All (${entries.length})` : 'Booking'}
+                 Approve${isMulti ? ` all (${entries.length})` : ''}
                </button>`
           }
           <a class="reject" href="${esc(buildSmsLink(lead))}" target="_blank" rel="noopener">
@@ -13788,7 +13923,7 @@ function renderPendingPageCard(group, cur) {
           </a>
           <button class="reject" onclick="rejectPendingGroup('${esc(allIds)}')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            Reject${isMulti ? ' All' : ''}
+            Decline${isMulti ? ' all' : ''}
           </button>
         </div>
       </div>
@@ -13958,6 +14093,8 @@ function approvePendingGroupSilent(idsStr) {
       customerEmail: p.customerEmail,
       hasProof: !!p.hasProof,
       paymentVerified: true,
+      // Paid online and checked by the owner → counts as collected.
+      paymentStatus: (!p.payAtVenue && ((courtById(p.court) || {}).rate > 0)) ? 'paid' : undefined,
       fromPublic: true,
       sourcePendingId: p.id,
       groupId: p.groupId
@@ -14307,8 +14444,34 @@ function renderPublicBookingPage() {
   else if (publicBookingState.step === 'confirm') renderPublicStepConfirm();
 }
 
+// ---- Customer page helpers ----
+// 24h "HH:MM" → "6 AM" / "6:30 PM" (customers read 12-hour time).
+function pbTime(t) {
+  const [h, m] = String(t || '0:0').split(':').map(Number);
+  const ap = h >= 12 && h < 24 ? 'PM' : 'AM';
+  const hr = (h % 12) || 12;
+  return m ? `${hr}:${String(m).padStart(2, '0')} ${ap}` : `${hr} ${ap}`;
+}
+function pbRange(a, b) { return `${pbTime(a)} – ${pbTime(b)}`; }
+function pbHours(n) { const v = n % 1 === 0 ? n : n.toFixed(1); return `${v} ${Number(v) === 1 ? 'hour' : 'hours'}`; }
+function pbLongDate(iso) { const d = fromISO(iso); return `${DAYS_FULL[d.getDay()]}, ${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`; }
+function pbMoney(n) { return `${(state.config && state.config.currency) || '₱'}${Number(n || 0).toLocaleString()}`; }
+// Minutes since midnight now, on the device's clock.
+function pbNowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+// Next 14 days as quick chips.
+function pbDateChips() {
+  const out = [];
+  const base = fromISO(todayISO());
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(base); d.setDate(base.getDate() + i);
+    out.push({ iso: toISO(d), top: i === 0 ? 'Today' : i === 1 ? 'Tmrw' : DAYS_SHORT_PB[d.getDay()], num: d.getDate(), mon: MONTHS_SHORT[d.getMonth()] });
+  }
+  return out;
+}
+const DAYS_SHORT_PB = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
 function renderPublicStepSelect() {
-  if (!publicBookingState.court) publicBookingState.court = state.courts[0].id;
+  if (!publicBookingState.court || !courtById(publicBookingState.court)) publicBookingState.court = state.courts[0].id;
   const body = document.getElementById('publicBody');
   const courts = state.courts;
 
@@ -14316,70 +14479,91 @@ function renderPublicStepSelect() {
   const maxDateD = new Date();
   maxDateD.setDate(maxDateD.getDate() + 60);
   const maxDate = toISO(maxDateD);
+  if (publicBookingState.date < minDate) publicBookingState.date = minDate;
 
-  // Build the selected slots summary (sorted + merged for display)
+  const chips = pbDateChips();
+  const sel = publicBookingState.date;
+  const inStrip = chips.some(ch => ch.iso === sel);
+  const selD = fromISO(sel);
+  const cur = (state.config && state.config.currency) || '₱';
+
+  body.innerHTML = `
+    <div class="public-step pb-enter">
+      <div class="public-step-title"><span class="step-num">1</span> Choose a court</div>
+      <div class="court-pick pb-courts" id="publicCourtPick">
+        ${courts.map(co => `<button type="button" data-court="${esc(co.id)}" class="${co.id === publicBookingState.court ? 'active' : ''}" onclick="selectPublicCourt('${esc(co.id)}')" aria-pressed="${co.id === publicBookingState.court}">
+          <span class="pb-court-name">${esc(co.name)}</span>
+          <span class="pb-court-rate">${co.rate ? esc(cur) + Number(co.rate).toLocaleString() + ' / hour' : 'Free'}</span>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="public-step pb-enter">
+      <div class="public-step-title"><span class="step-num">2</span> Choose a date</div>
+      <div class="pb-dates" id="pbDates" role="listbox" aria-label="Date">
+        ${chips.map(ch => `<button type="button" role="option" class="pb-date ${ch.iso === sel ? 'active' : ''}" aria-selected="${ch.iso === sel}" onclick="changePublicDate('${ch.iso}')">
+          <span class="d-top">${ch.top}</span><span class="d-num">${ch.num}</span><span class="d-mon">${ch.mon}</span>
+        </button>`).join('')}
+        ${!inStrip ? `<button type="button" role="option" class="pb-date active" aria-selected="true">
+          <span class="d-top">${DAYS_SHORT_PB[selD.getDay()]}</span><span class="d-num">${selD.getDate()}</span><span class="d-mon">${MONTHS_SHORT[selD.getMonth()]}</span>
+        </button>` : ''}
+      </div>
+      <label class="pb-more-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Another date</span>
+        <input type="date" id="publicDateInput" value="${esc(sel)}" min="${esc(minDate)}" max="${esc(maxDate)}" onchange="if(this.value)changePublicDate(this.value)" aria-label="Pick another date" />
+      </label>
+    </div>
+    <div class="public-step pb-enter">
+      <div class="public-step-title">
+        <span class="step-num">3</span> Pick your time
+        <span class="pb-count" id="pbCount"></span>
+      </div>
+      <div class="pb-hint">Tap one or more hours. Hours next to each other become one booking.</div>
+      <div class="slot-grid pb-slots" id="publicSlotGrid">${renderPublicSlots()}</div>
+    </div>
+    <div id="publicSummary"></div>
+  `;
+  _pbRenderSummary();
+  // Keep the chosen day in view inside the strip (without moving the page).
+  const strip = document.getElementById('pbDates');
+  const act = strip && strip.querySelector('.pb-date.active');
+  if (strip && act) strip.scrollLeft = Math.max(0, act.offsetLeft - (strip.clientWidth - act.offsetWidth) / 2);
+}
+
+// Selection summary: inline card on wide screens, a slim bar pinned to the bottom on phones.
+function _pbRenderSummary() {
+  const box = document.getElementById('publicSummary');
+  if (!box) return;
   const slots = publicBookingState.slots;
+  const cnt = document.getElementById('pbCount');
+  if (cnt) cnt.textContent = slots.length ? `${slots.length} selected` : '';
+  document.body.classList.toggle('pb-has-selection', slots.length > 0);
+  if (!slots.length) { box.innerHTML = ''; return; }
   const merged = mergeConsecutiveSlots(slots);
   const totalHrs = totalSlotHours(slots);
   const court = courtById(publicBookingState.court);
   const rate = (court && court.rate) || 0;
-  const total = totalHrs * rate;
-  const c = state.config;
-
-  body.innerHTML = `
-    <div class="public-step">
-      <div class="public-step-title"><span class="step-num">1</span> Choose Court</div>
-      <div class="court-pick" id="publicCourtPick">
-        ${courts.map(co => `<button data-court="${esc(co.id)}" class="${co.id === publicBookingState.court ? 'active' : ''}" onclick="selectPublicCourt('${esc(co.id)}')">${esc(co.name)}</button>`).join('')}
+  box.innerHTML = `
+    <div class="slot-summary pb-summary" role="region" aria-label="Your selection">
+      <div class="pb-sum-main">
+        <div class="pb-sum-top">
+          <span class="pb-sum-hours">${pbHours(totalHrs)}</span>
+          ${rate > 0 ? `<span class="pb-sum-total">${esc(pbMoney(totalHrs * rate))}</span>` : `<span class="pb-sum-free">Free</span>`}
+        </div>
+        <div class="pb-sum-times">${merged.map(m => esc(pbRange(m.start, m.end))).join(' · ')}</div>
       </div>
-    </div>
-    <div class="public-step">
-      <div class="public-step-title"><span class="step-num">2</span> Choose Date</div>
-      <input type="date" class="form-input" id="publicDateInput" value="${esc(publicBookingState.date)}" min="${esc(minDate)}" max="${esc(maxDate)}" onchange="changePublicDate(this.value)" />
-    </div>
-    <div class="public-step">
-      <div class="public-step-title">
-        <span class="step-num">3</span> Pick Time Slots
-        ${slots.length > 0 ? `<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--ember);letter-spacing:0.14em">${slots.length} SELECTED</span>` : ''}
-      </div>
-      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px">Tap multiple slots · Consecutive slots auto-merge</div>
-      <div class="slot-grid" id="publicSlotGrid">${renderPublicSlots()}</div>
-      ${slots.length > 0 ? `
-        <button class="multi-clear" onclick="clearSelectedSlots()" style="margin-top:12px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px;display:inline-block;vertical-align:-1px;margin-right:4px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-          Clear All
-        </button>
-      ` : ''}
-    </div>
-
-    ${slots.length > 0 ? `
-      <div class="slot-summary">
-        <div class="slot-summary-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Your Selection
-        </div>
-        <div class="slot-chip-list">
-          ${merged.map(m => `
-            <div class="slot-chip">
-              <span class="time">${esc(m.start)} – ${esc(m.end)}</span>
-              <span class="duration">${durationHours(m.start, m.end)}H</span>
-            </div>
-          `).join('')}
-        </div>
-        <div class="slot-summary-totals">
-          <div><span class="lbl">Total Hours</span><span class="val">${totalHrs % 1 === 0 ? totalHrs : totalHrs.toFixed(1)}H</span></div>
-          ${rate > 0 ? `<div><span class="lbl">Amount Due</span><span class="val accent">${esc(c.currency)}${total.toLocaleString()}</span></div>` : ''}
-        </div>
-        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="advancePublicStep('details')">
+      <div class="pb-sum-actions">
+        <button type="button" class="pb-clear" onclick="clearSelectedSlots()" aria-label="Clear selection">Clear</button>
+        <button type="button" class="btn-primary pb-continue" onclick="advancePublicStep('details')">
           Continue
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
-    ` : ''}
-  `;
+    </div>`;
 }
 
 function changePublicDate(newDate) {
+  if (!newDate) return;
   publicBookingState.date = newDate;
   publicBookingState.slots = []; // clear slots when date changes — they may not exist on the new date
   renderPublicStepSelect();
@@ -14387,45 +14571,57 @@ function changePublicDate(newDate) {
 
 function clearSelectedSlots() {
   publicBookingState.slots = [];
-  renderPublicStepSelect();
+  _pbRefreshSlots();
+}
+
+// Re-draw only the hours and the summary, so the page doesn't jump while tapping.
+function _pbRefreshSlots() {
+  const grid = document.getElementById('publicSlotGrid');
+  if (!grid) { renderPublicStepSelect(); return; }
+  grid.innerHTML = renderPublicSlots();
+  _pbRenderSummary();
 }
 
 function renderPublicSlots() {
   const conf = state.config;
   const slots = [];
-  const courtBookings = state.bookings.filter(b => b.court === publicBookingState.court && b.date === publicBookingState.date);
+  const courtBookings = state.bookings.filter(b => b.court === publicBookingState.court && b.date === publicBookingState.date && b.status !== 'cancelled');
   const courtPending = state.pendingBookings.filter(b => b.court === publicBookingState.court && b.date === publicBookingState.date && b.status === 'pending');
   const remoteBooked = REMOTE_BOOKED_SLOTS.filter(b => b.court === publicBookingState.court && b.date === publicBookingState.date);
   const courtBlockouts = (state.blockouts || []).filter(b => b.court === publicBookingState.court && b.date === publicBookingState.date);
   const selectedSet = new Set(publicBookingState.slots.map(s => s.start));
+  const isToday = publicBookingState.date === todayISO();
+  const nowMin = pbNowMinutes();
+  const court = courtById(publicBookingState.court);
+  const rate = (court && court.rate) || 0;
+  let past = 0, open = 0;
+  const hit = (list, aS, aE) => list.some(b => aS < timeToMinutes(b.end) && timeToMinutes(b.start) < aE);
 
   for (let h = conf.timelineStart; h < conf.timelineEnd; h++) {
     const start = `${String(h).padStart(2,'0')}:00`;
     const end = `${String(h+1).padStart(2,'0')}:00`;
     const aS = h * 60, aE = (h + 1) * 60;
-    const isBlocked = courtBlockouts.some(b => {
-      const bS = timeToMinutes(b.start), bE = timeToMinutes(b.end);
-      return aS < bE && bS < aE;
-    });
-    const isBooked = !isBlocked && (courtBookings.some(b => {
-      const bS = timeToMinutes(b.start), bE = timeToMinutes(b.end);
-      return aS < bE && bS < aE;
-    }) || courtPending.some(b => {
-      const bS = timeToMinutes(b.start), bE = timeToMinutes(b.end);
-      return aS < bE && bS < aE;
-    }) || remoteBooked.some(b => {
-      const bS = timeToMinutes(b.start), bE = timeToMinutes(b.end);
-      return aS < bE && bS < aE;
-    }));
+    // Hours that have already started today can't be booked.
+    if (isToday && aS <= nowMin) { past++; continue; }
+    const isBlocked = hit(courtBlockouts, aS, aE);
+    const isBooked = !isBlocked && (hit(courtBookings, aS, aE) || hit(courtPending, aS, aE) || hit(remoteBooked, aS, aE));
     const isSelected = selectedSet.has(start);
     const unavailable = isBlocked || isBooked;
-    const label = isBlocked ? 'Unavailable' : isBooked ? 'Booked' : isSelected ? '✓ Selected' : 'Available';
-    slots.push(`<button class="slot ${isSelected ? 'selected' : ''} ${isBlocked ? 'blocked' : ''}" ${unavailable ? 'disabled' : ''} onclick="toggleSlot('${esc(start)}', '${esc(end)}')">
-      <span class="slot-label">${label}</span>
-      ${esc(start)} – ${esc(end)}
+    if (!unavailable) open++;
+    const sub = isBlocked ? 'Closed' : isBooked ? 'Booked' : rate > 0 ? esc(pbMoney(rate)) : 'Free';
+    slots.push(`<button type="button" class="slot pb-slot ${isSelected ? 'selected' : ''} ${isBlocked ? 'blocked' : ''} ${isBooked ? 'booked' : ''}" ${unavailable ? 'disabled' : ''} aria-pressed="${isSelected}" aria-label="${esc(pbRange(start, end))}${unavailable ? ', ' + (isBlocked ? 'closed' : 'booked') : ''}" onclick="toggleSlot('${esc(start)}', '${esc(end)}')">
+      <span class="pb-slot-time">${esc(pbTime(start))}</span>
+      <span class="pb-slot-sub">${isSelected ? 'Selected' : sub}</span>
     </button>`);
   }
-  return slots.join('');
+  if (!slots.length && !isToday) return `<div class="pb-empty">No open hours on this date. Try another day.</div>`;
+  if (!slots.length) {
+    return `<div class="pb-empty">No more times today.<br><button type="button" class="pb-link" onclick="changePublicDate('${toISO(new Date(fromISO(todayISO()).getTime() + 864e5))}')">See tomorrow</button></div>`;
+  }
+  let note = '';
+  if (past > 0 && isToday) note = `<div class="pb-note">Earlier hours today have passed.</div>`;
+  if (!open) note += `<div class="pb-note">Fully booked on this date. Try another day.</div>`;
+  return note + slots.join('');
 }
 
 function toggleSlot(start, end) {
@@ -14435,7 +14631,7 @@ function toggleSlot(start, end) {
   } else {
     publicBookingState.slots.push({ start, end });
   }
-  renderPublicStepSelect();
+  _pbRefreshSlots();
 }
 
 function selectPublicCourt(courtId) {
@@ -14443,9 +14639,29 @@ function selectPublicCourt(courtId) {
   publicBookingState.slots = [];
   renderPublicStepSelect();
 }
+// Go back to the details step with what the customer already typed.
+function refillPublicDetails(name, phone, email, notes) {
+  advancePublicStep('details');
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  set('pbName', name); set('pbPhone', phone); set('pbEmail', email); set('pbNotes', notes);
+}
+
 function advancePublicStep(step) {
+  const prev = publicBookingState.step;
   publicBookingState.step = step;
+  if (step !== 'select') document.body.classList.remove('pb-has-selection');
   renderPublicBookingPage();
+  // New step: bring its top into view (smoothly, unless the visitor prefers less motion).
+  if (prev !== step) {
+    const page = document.getElementById('publicBody');
+    if (page) {
+      const top = page.getBoundingClientRect().top + window.pageYOffset - 16;
+      if (window.pageYOffset > top) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+      }
+    }
+  }
 }
 
 function renderPublicStepDetails() {
@@ -14456,82 +14672,68 @@ function renderPublicStepDetails() {
   const totalHrs = totalSlotHours(publicBookingState.slots);
   const total = totalHrs * rate;
   const isPaid = rate > 0;
+  const hasMethods = isPaid && ((c.eWallets || []).some(m => m.qr || m.accountNumber) || (c.banks || []).some(m => m.qr || m.accountNumber));
+  // Receipt uploads are only kept on the venue's own device (kiosk mode). On the
+  // online booking page there is nowhere to store them yet, so don't offer it.
+  const canUploadProof = isPaid && hasMethods && !REMOTE_VENUE_ID;
 
-  // Build summary rows for each merged slot range
+  if (!merged.length) { advancePublicStep('select'); return; }
+
   const slotRows = merged.map(s => `
-    <div><span class="key">Slot</span><span class="val">${esc(s.start)} – ${esc(s.end)} (${durationHours(s.start, s.end)}H)</span></div>
+    <div><span class="key">Time</span><span class="val">${esc(pbRange(s.start, s.end))}</span></div>
   `).join('');
 
   document.getElementById('publicBody').innerHTML = `
-    <div class="public-step">
-      <div class="public-step-title"><span class="step-num">✓</span> Your Booking</div>
-      <div class="public-summary">
+    <div class="public-step pb-enter">
+      <div class="public-step-title"><span class="step-num">✓</span> Your booking
+        <button type="button" class="pb-edit" onclick="advancePublicStep('select')">Change</button>
+      </div>
+      <div class="public-summary pb-recap">
         <div><span class="key">Court</span><span class="val">${esc((court && court.name) || publicBookingState.court)}</span></div>
-        <div><span class="key">Date</span><span class="val">${esc(formatLongDate(publicBookingState.date))}</span></div>
+        <div><span class="key">Date</span><span class="val">${esc(pbLongDate(publicBookingState.date))}</span></div>
         ${slotRows}
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)">
-          <span class="key">Total Time</span><span class="val">${totalHrs % 1 === 0 ? totalHrs : totalHrs.toFixed(1)} hours</span>
+        <div class="pb-recap-total">
+          <span class="key">${esc(pbHours(totalHrs))}${rate > 0 ? ` × ${esc(pbMoney(rate))}` : ''}</span>
+          <span class="val">${rate > 0 ? esc(pbMoney(total)) : 'Free'}</span>
         </div>
-        ${rate > 0 ? `
-          <div><span class="key">Rate</span><span class="val">${esc(c.currency)}${rate.toLocaleString()}/hr</span></div>
-          <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-soft)">
-            <span class="key" style="font-size:13px;color:var(--text)">Amount Due</span>
-            <span class="val" style="font-family:var(--font-display);font-size:22px;background:var(--gradient-ember);-webkit-background-clip:text;background-clip:text;color:transparent">${esc(c.currency)}${total.toLocaleString()}</span>
-          </div>
-        ` : ''}
       </div>
     </div>
-    <div class="public-step">
-      <div class="public-step-title"><span class="step-num">4</span> Your Details</div>
+    <div class="public-step pb-enter">
+      <div class="public-step-title"><span class="step-num">4</span> Your details</div>
       <div class="form-grid">
         <div class="form-field full">
-          <span class="form-label">Full Name</span>
-          <input type="text" class="form-input" id="pbName" maxlength="60" autocomplete="name" autocapitalize="words" />
+          <span class="form-label">Full name</span>
+          <input type="text" class="form-input" id="pbName" maxlength="60" autocomplete="name" autocapitalize="words" enterkeyhint="next" />
         </div>
         <div class="form-field">
-          <span class="form-label">Phone</span>
-          <input type="tel" class="form-input" id="pbPhone" maxlength="20" placeholder="09XX XXX XXXX" autocomplete="tel" inputmode="tel" />
+          <span class="form-label">Mobile number</span>
+          <input type="tel" class="form-input" id="pbPhone" maxlength="20" placeholder="09XX XXX XXXX" autocomplete="tel" inputmode="tel" enterkeyhint="next" />
         </div>
         <div class="form-field">
-          <span class="form-label">Email <span style="color:var(--ember-2,#fb923c);font-weight:600">— get a confirmation</span></span>
-          <input type="email" class="form-input" id="pbEmail" maxlength="80" placeholder="you@email.com (optional)" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" />
-          <span style="display:block;margin-top:5px;font-size:11.5px;color:var(--text-3,#8a8074);line-height:1.4">Add your email and we'll send your booking confirmation once the venue approves it.</span>
+          <span class="form-label">Email <span class="pb-opt">optional</span></span>
+          <input type="email" class="form-input" id="pbEmail" maxlength="80" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" enterkeyhint="next" />
+          <span class="pb-help">We'll email you when the venue confirms.</span>
         </div>
         <div class="form-field full">
-          <span class="form-label">Notes (Optional)</span>
-          <input type="text" class="form-input" id="pbNotes" maxlength="200" placeholder="Any special requests?" autocapitalize="sentences" />
-        </div>
-      </div>
-
-      <div class="public-payment-qrs">
-        <div class="payment-qrs-title">Scan to Pay</div>
-        <div class="payment-qrs-sub">Tap a QR to enlarge · Then scan with your banking app</div>
-        <div class="payment-qrs-grid">
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/gcash.jpg','GCash')">
-            <img src="payment%20qr%20codes/gcash.jpg" alt="GCash payment QR" loading="lazy" />
-            <div class="payment-qr-name">GCash</div>
-          </button>
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/BPI.jpg','BPI')">
-            <img src="payment%20qr%20codes/BPI.jpg" alt="BPI payment QR" loading="lazy" />
-            <div class="payment-qr-name">BPI</div>
-          </button>
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('payment%20qr%20codes/gotyme.jpg','GoTyme')">
-            <img src="payment%20qr%20codes/gotyme.jpg" alt="GoTyme payment QR" loading="lazy" />
-            <div class="payment-qr-name">GoTyme</div>
-          </button>
+          <span class="form-label">Notes <span class="pb-opt">optional</span></span>
+          <input type="text" class="form-input" id="pbNotes" maxlength="200" placeholder="Anything the venue should know?" autocapitalize="sentences" enterkeyhint="done" />
         </div>
       </div>
     </div>
 
     ${isPaid ? `
-    <div class="public-step">
-      <div class="public-step-title"><span class="step-num">5</span> Payment <span style="color:var(--text-3);font-weight:400;font-size:10px;margin-left:6px;text-transform:none;letter-spacing:0.04em">— Send ${esc(c.currency)}${total.toLocaleString()} via any channel below</span></div>
+    <div class="public-step pb-enter">
+      <div class="public-step-title"><span class="step-num">5</span> Payment</div>
+      <div class="pb-pay-lead">${hasMethods
+        ? `Send <strong>${esc(pbMoney(total))}</strong> using any option below.`
+        : `Pay <strong>${esc(pbMoney(total))}</strong> at the venue.`}</div>
 
-      ${renderPublicPaymentMethods()}
+      <div id="pbPayMethods">${renderPublicPaymentMethods()}</div>
 
+      ${canUploadProof ? `
       <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border-soft)">
-        <div style="font-family:var(--font-body);font-weight:600;font-size:12px;color:var(--text-2);margin-bottom:8px;letter-spacing:0.04em">Upload Receipt (Optional)</div>
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-3);letter-spacing:0.06em;line-height:1.5;margin-bottom:12px">You can upload now or send it to the owner later.</div>
+        <div class="pb-sub-title">Upload receipt <span class="pb-opt">optional</span></div>
+        <div class="pb-help" style="margin-bottom:12px">You can upload it now or send it to the venue later.</div>
         <div id="proofContainer">
           <div class="proof-uploader" id="proofUploader" tabindex="0">
             <div class="proof-uploader-icon">
@@ -14545,19 +14747,33 @@ function renderPublicStepDetails() {
             <div class="proof-progress-fill" id="proofProgressFill"></div>
           </div>
         </div>
-      </div>
+      </div>` : hasMethods ? `
+      <div class="pb-help" style="margin-top:14px">Keep your payment screenshot. The venue may ask for it when they confirm.</div>` : ''}
     </div>
     ` : ''}
 
-    <div style="display:flex;gap:10px;margin-top:8px">
-      <button class="btn-secondary" onclick="advancePublicStep('select')" style="padding:14px 18px">← Back</button>
-      <button class="btn-primary" onclick="submitPublicBooking()" style="flex:1;justify-content:center;padding:14px 18px">Submit Booking</button>
+    <div class="pb-actions">
+      <button type="button" class="btn-secondary" onclick="advancePublicStep('select')">Back</button>
+      <button type="button" class="btn-primary" id="pbSubmitBtn" onclick="submitPublicBooking()">Send booking request</button>
     </div>
+    <div class="pb-fineprint">The venue confirms every booking. You'll see your reference right after you send.</div>
   `;
 
-  setTimeout(() => document.getElementById('pbName').focus(), 100);
+  // Desktop only: a phone keyboard popping up on arrival feels abrupt.
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    setTimeout(() => { const n = document.getElementById('pbName'); if (n) n.focus({ preventScroll: true }); }, 120);
+  }
+  // Enter moves to the next field instead of doing nothing.
+  ['pbName', 'pbPhone', 'pbEmail'].forEach((id, i, arr) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); const nx = document.getElementById(arr[i + 1] || 'pbNotes'); if (nx) nx.focus(); }
+    });
+  });
+  const notesEl = document.getElementById('pbNotes');
+  if (notesEl) notesEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); notesEl.blur(); } });
 
-  if (isPaid) {
+  if (canUploadProof) {
     attachProofUploader();
     if (publicBookingState.proofBlob) {
       renderProofPreview(publicBookingState.proofBlob);
@@ -14573,7 +14789,10 @@ function renderPublicPaymentMethods() {
   const eWallets = (c.eWallets || []).filter(m => m.qr || m.accountNumber);
   const banks    = (c.banks    || []).filter(m => m.qr || m.accountNumber);
   const hasAny = eWallets.length + banks.length > 0;
-  if (!hasAny) return '';
+  if (!hasAny) {
+    const custom = c.payInstructions && !/channel below/i.test(c.payInstructions) ? c.payInstructions : '';
+    return `<div class="pay-instructions" style="margin-top:0;margin-bottom:14px">${esc(custom || 'You pay when you arrive. The venue confirms your booking first.')}</div>`;
+  }
 
   // Default to whichever group has items if current tab is empty
   if (publicPayTab === 'eWallets' && eWallets.length === 0 && banks.length > 0) publicPayTab = 'banks';
@@ -14599,7 +14818,7 @@ function renderPublicPaymentMethods() {
   const methodsHTML = activeList.length > 0
     ? `<div class="pay-methods-grid">${activeList.map(m => `
         <div class="pay-method">
-          ${m.qr ? `<img src="${esc(m.qr)}" alt="${esc(m.name)} QR" />` : `<div style="background:#f5f5f5;color:#999;font-family:var(--font-mono);font-size:10px;padding:32px 8px;text-align:center;letter-spacing:0.14em;border-radius:var(--radius-xs)">NO QR<br/>Manual transfer</div>`}
+          ${safeImgSrc(m.qr) ? `<img src="${esc(safeImgSrc(m.qr))}" alt="${esc(m.name)} QR" style="cursor:zoom-in" onclick="openQRLightbox(this.src, ${esc(JSON.stringify(String(m.name || 'Payment')))})" />` : `<div style="background:#f5f5f5;color:#999;font-family:var(--font-mono);font-size:10px;padding:32px 8px;text-align:center;letter-spacing:0.14em;border-radius:var(--radius-xs)">NO QR<br/>Manual transfer</div>`}
           <div class="pm-label">${esc(m.name)}</div>
           ${m.accountName ? `<div class="pm-acct">${esc(m.accountName)}</div>` : ''}
           ${m.accountNumber ? `<div class="pm-acct" style="font-weight:700;color:#000">${esc(m.accountNumber)}</div>` : ''}
@@ -14616,27 +14835,9 @@ function renderPublicPaymentMethods() {
 
 function setPublicPayTab(tab) {
   publicPayTab = tab;
-  // Only re-render the payment methods section in place — preserve form input state
-  const stepBlocks = document.querySelectorAll('.public-step');
-  // Find the step containing the pay-tabs and replace its content
-  for (const step of stepBlocks) {
-    if (step.querySelector('.pay-tabs')) {
-      // Locate the title (we want to keep it) and the rest of the block to re-render
-      const titleEl = step.querySelector('.public-step-title');
-      const proofContainerEl = step.querySelector('#proofContainer');
-      const progressEl = step.querySelector('#proofProgress');
-      const titleHTML = titleEl ? titleEl.outerHTML : '';
-      // Re-render
-      step.innerHTML = titleHTML + renderPublicPaymentMethods() +
-        (proofContainerEl ? proofContainerEl.outerHTML : '') +
-        (progressEl ? progressEl.outerHTML : '');
-      // Re-attach uploader handlers since we replaced the DOM
-      attachProofUploader();
-      // Restore preview if there was one
-      if (publicBookingState.proofBlob) renderProofPreview(publicBookingState.proofBlob);
-      break;
-    }
-  }
+  // Swap only the payment options, so typed details and an uploaded receipt stay put.
+  const box = document.getElementById('pbPayMethods');
+  if (box) box.innerHTML = renderPublicPaymentMethods();
 }
 
 
@@ -14762,7 +14963,9 @@ function submitPublicBooking() {
   const email = document.getElementById('pbEmail').value.trim();
   const notes = document.getElementById('pbNotes').value.trim();
   if (!name || name.length < 2) { toast('Please enter your name', 'error'); return; }
-  if (!phone || phone.length < 7) { toast('Please enter a valid phone number', 'error'); return; }
+  if (!phone || !/^[0-9+() -]{7,20}$/.test(phone)) { toast('Please enter a valid phone number (digits, spaces, + or -)', 'error'); return; }
+  if (email && (email.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) { toast('Please check your email address', 'error'); return; }
+  if (notes.length > 200) { toast('Notes can be up to 200 characters', 'error'); return; }
   if (publicBookingState.slots.length === 0) {
     toast('Please pick at least one time slot', 'error');
     return;
@@ -14820,6 +15023,15 @@ function submitPublicBooking() {
     if (!REMOTE_VENUE_ID) state.pendingBookings.push(pending);
   });
 
+  const finish = () => {
+    if (publicBookingState.proofUrl) {
+      URL.revokeObjectURL(publicBookingState.proofUrl);
+      publicBookingState.proofUrl = null;
+    }
+    publicBookingState.lastGroup = { groupId, entries: created, totalHours: totalSlotHours(publicBookingState.slots) };
+    advancePublicStep('confirm');
+  };
+
   if (!REMOTE_VENUE_ID) {
     save();
     // Persist image (only on the first entry of the group — the proof covers all)
@@ -14834,72 +15046,77 @@ function submitPublicBooking() {
     } else {
       broadcastUpdate();
     }
-  } else {
-    // Remote mode: POST pending bookings directly to Supabase
-    const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-    const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
-    const rows = created.map(p => ({
-      id: p.id, venue_id: REMOTE_VENUE_ID,
-      court: p.court, date: p.date, start_time: p.start, end_time: p.end,
-      customer_name: p.customerName, customer_phone: p.customerPhone,
-      customer_email: p.customerEmail || null, notes: p.notes || null,
-      group_id: p.groupId, group_size: p.groupSize || 1, group_index: p.groupIndex || 0
-    }));
-    fetch(SB_URL + '/rest/v1/public_pending_bookings', {
-      method: 'POST',
-      headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify(rows)
-    }).then(r => {
-      if (!r.ok) { toast('Connection issue — please follow up with the venue to confirm.', 'error'); return; }
-      // Feature #4: send "request received" email to customer (best-effort, silent)
-      const first = created[0];
-      if (first && first.customerEmail) {
-        const court = courtById(first.court);
-        const merged = mergeConsecutiveSlots(created.map(e => ({ start: e.start, end: e.end })));
-        fetch(SB_URL + '/functions/v1/confirm-request-email', {
-          method: 'POST',
-          headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            to: first.customerEmail,
-            customerName: first.customerName,
-            venueName: (state.config && (state.config.venueName || state.config.brandName)) || 'The Venue',
-            court: (court && court.name) || first.court,
-            date: formatShortDate(first.date),
-            start: merged[0] ? merged[0].start : first.start,
-            end: merged[merged.length - 1] ? merged[merged.length - 1].end : first.end,
-            ref: (first.groupId || first.id).slice(-8).toUpperCase()
-          })
-        }).catch(() => {});
+    finish();
+    return;
+  }
+
+  // Online booking page: send to the venue and only show "sent" once the venue's
+  // server has accepted it. Until then the button shows that it's working.
+  const btn = document.getElementById('pbSubmitBtn');
+  const setBusy = (on) => {
+    if (!btn) return;
+    btn.disabled = on;
+    btn.classList.toggle('is-busy', on);
+    btn.textContent = on ? 'Sending…' : 'Send booking request';
+  };
+  if (btn && btn.disabled) return; // already sending
+  setBusy(true);
+
+  const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
+  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+  const rows = created.map(p => ({
+    id: p.id, venue_id: REMOTE_VENUE_ID,
+    court: p.court, date: p.date, start_time: p.start, end_time: p.end,
+    customer_name: p.customerName, customer_phone: p.customerPhone,
+    customer_email: p.customerEmail || null, notes: p.notes || null,
+    group_id: p.groupId, group_size: p.groupSize || 1, group_index: p.groupIndex || 0
+  }));
+  fetch(SB_URL + '/rest/v1/public_pending_bookings', {
+    method: 'POST',
+    headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify(rows)
+  }).then(async r => {
+    if (!r.ok) {
+      setBusy(false);
+      // The server checks every request. Explain the common refusals in plain words.
+      let msg = '';
+      try { const j = await r.json(); msg = String((j && (j.message || j.hint)) || ''); } catch (e) {}
+      if (msg.indexOf('slot_taken') >= 0) {
+        toast('Sorry, that time was just booked. Please pick another time.', 'error');
+        publicBookingState.slots = [];
+        publicBookingState.lastGroup = null;
+        // Remember the taken hours so they show as booked right away.
+        ranges.forEach(rg => REMOTE_BOOKED_SLOTS.push({ court: publicBookingState.court, date: publicBookingState.date, start: rg.start, end: rg.end }));
+        advancePublicStep('select');
+      } else if (msg.indexOf('rate_limited') >= 0) {
+        toast('Too many requests in a short time. Please try again in a little while, or message the venue.', 'error');
+      } else if (/^invalid_|unknown_court|unknown_venue/.test(msg)) {
+        toast('Some details could not be accepted. Please check your name, number and email.', 'error');
+      } else {
+        toast("We couldn't send your request. Please try again.", 'error');
       }
-      // Push notification to venue owner (fire-and-forget, best-effort)
-      const courtName = (function(cid){
-        if (!state || !Array.isArray(state.courts)) return cid;
-        const c = state.courts.find(function(x){ return x.id === cid; });
-        return c ? c.name : cid;
-      })(publicBookingState.court);
-      fetch(SB_URL + '/functions/v1/send-booking-push', {
+      return;
+    }
+    // "Request received" email + owner push. The server reads the details from
+    // the saved request, so only the ids are sent (best-effort, silent).
+    const first = created.find(e => e.customerEmail) || created[0];
+    if (first && first.customerEmail) {
+      fetch(SB_URL + '/functions/v1/confirm-request-email', {
         method: 'POST',
         headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          venue_id: REMOTE_VENUE_ID,
-          booking_id: created[0].id,
-          title: '🏸 New booking request',
-          body: name + ' · ' + courtName + ' · ' + formatShortDate(publicBookingState.date)
-        })
-      }).catch(function(){});
-    }).catch(() => {
-      toast('Connection issue — please follow up with the venue to confirm.', 'error');
-    });
-  }
-
-  if (publicBookingState.proofUrl) {
-    URL.revokeObjectURL(publicBookingState.proofUrl);
-    publicBookingState.proofUrl = null;
-  }
-
-  publicBookingState.step = 'confirm';
-  publicBookingState.lastGroup = { groupId, entries: created, totalHours: totalSlotHours(publicBookingState.slots) };
-  renderPublicBookingPage();
+        body: JSON.stringify({ venue_id: REMOTE_VENUE_ID, booking_id: first.id })
+      }).catch(() => {});
+    }
+    fetch(SB_URL + '/functions/v1/send-booking-push', {
+      method: 'POST',
+      headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ venue_id: REMOTE_VENUE_ID, booking_id: created[0].id })
+    }).catch(function(){});
+    finish();
+  }).catch(() => {
+    setBusy(false);
+    toast("You seem to be offline. Your details are still here, so try again when you're connected.", 'error');
+  });
 }
 
 function renderPublicStepConfirm() {
@@ -14916,46 +15133,55 @@ function renderPublicStepConfirm() {
   const totalHrs = group.totalHours;
   const total = totalHrs * rate;
   const isPaid = rate > 0;
+  const hasMethods = isPaid && ((c.eWallets || []).some(m => m.qr || m.accountNumber) || (c.banks || []).some(m => m.qr || m.accountNumber));
 
-  // List all booked ranges
   const rangeRows = group.entries.map(e => `
-    <div><span class="key">Time</span><span class="val">${esc(e.start)} – ${esc(e.end)} (${durationHours(e.start, e.end)}H)</span></div>
+    <div><span class="key">Time</span><span class="val">${esc(pbRange(e.start, e.end))}</span></div>
   `).join('');
 
-  // Friendly group reference shown to customer
+  // Friendly group reference shown to customer (same one the venue and the email use)
   const refDisplay = group.groupId.slice(-8).toUpperCase();
+  const emailed = group.entries.some(e => e.customerEmail);
+  const payNote = !isPaid ? '' : (c.payInstructions && !/channel below|methods shown earlier/i.test(c.payInstructions))
+    ? c.payInstructions
+    : hasMethods ? 'If you haven\'t paid yet, send the amount using the options on the previous page, then keep your screenshot.'
+                 : 'You pay at the venue when you arrive.';
+
+  // The stock policy text talks about payment even when the customer pays at the venue,
+  // so only a venue's own wording is shown as is.
+  const stockPolicy = !c.bookingPolicy || /^Bookings are confirmed once payment is received\./.test(c.bookingPolicy);
+  const policyMsg = !stockPolicy ? c.bookingPolicy
+    : hasMethods ? 'The venue confirms your booking once your payment comes in.'
+    : 'The venue will confirm your booking shortly.';
 
   document.getElementById('publicBody').innerHTML = `
-    <div class="public-step public-confirm">
-      <div class="public-confirm-icon">
+    <div class="public-step public-confirm pb-enter">
+      <div class="public-confirm-icon pb-pop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
       </div>
-      <div class="public-confirm-title">REQUEST SENT</div>
-      <div class="public-confirm-msg">${esc(c.bookingPolicy || 'We will reach out to confirm shortly.')}</div>
-      <div class="public-summary" style="text-align:left;max-width:380px;margin:20px auto">
+      <div class="public-confirm-title">Request sent</div>
+      <div class="public-confirm-msg">${esc(policyMsg)}${emailed ? ' We\'ll email you once it\'s confirmed.' : ''}</div>
+      <div class="pb-ref"><span>Reference</span><strong>${esc(refDisplay)}</strong></div>
+      <div class="public-summary pb-recap" style="text-align:left;max-width:420px;margin:18px auto 0">
         <div><span class="key">Court</span><span class="val">${esc((court && court.name) || first.court)}</span></div>
-        <div><span class="key">Date</span><span class="val">${esc(formatShortDate(first.date))}</span></div>
+        <div><span class="key">Date</span><span class="val">${esc(pbLongDate(first.date))}</span></div>
         ${rangeRows}
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)">
-          <span class="key">Total Hours</span><span class="val">${totalHrs % 1 === 0 ? totalHrs : totalHrs.toFixed(1)}H</span>
+        <div class="pb-recap-total">
+          <span class="key">${esc(pbHours(totalHrs))}</span>
+          <span class="val">${rate > 0 ? esc(pbMoney(total)) : 'Free'}</span>
         </div>
-        ${rate > 0 ? `<div><span class="key">Amount</span><span class="val" style="font-weight:700">${esc(c.currency)}${total.toLocaleString()}</span></div>` : ''}
-        <div><span class="key">Reference</span><span class="val">${esc(refDisplay)}</span></div>
       </div>
 
-      ${isPaid ? `
-        <div class="pay-instructions" style="max-width:540px;margin:20px auto;text-align:left">
-          ${esc(c.payInstructions || 'Please complete your payment using the methods shown earlier. Send the screenshot or reference number to confirm your booking.')}
-        </div>
-      ` : ''}
+      ${payNote ? `<div class="pay-instructions" style="max-width:420px;margin:16px auto 0;text-align:left">${esc(payNote)}</div>` : ''}
 
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-        <button class="btn-ghost" onclick="downloadIcs('${esc(first.id)}')" style="display:inline-flex;align-items:center;gap:8px">
+      <div class="pb-confirm-actions">
+        <button type="button" class="btn-ghost" onclick="downloadIcs('${esc(first.id)}')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Add to Calendar
+          Add to calendar
         </button>
-        <button class="btn-ghost" onclick="resetPublicBooking()">Book Another</button>
+        <button type="button" class="btn-ghost" onclick="resetPublicBooking()">Book another time</button>
       </div>
+      ${venueContactRowHTML()}
     </div>
   `;
 }
@@ -14980,7 +15206,9 @@ function resetPublicBooking() {
 
 // ---------- iCalendar (.ics) export ----------
 function downloadIcs(pendingId) {
-  const p = state.pendingBookings.find(x => x.id === pendingId) || publicBookingState.lastPending;
+  const lg = publicBookingState.lastGroup;
+  const p = state.pendingBookings.find(x => x.id === pendingId) ||
+    (lg && lg.entries && lg.entries.find(x => x.id === pendingId)) || publicBookingState.lastPending;
   if (!p) return;
   const court = courtById(p.court);
   const c = state.config;
@@ -14994,7 +15222,10 @@ function downloadIcs(pendingId) {
     .replace(/\r?\n/g, '\\n')
     // strip control chars that break parsers
     .replace(/[\x00-\x1F\x7F]/g, '');
-  const desc = `Booking at ${icsEsc(venue)}.\\nReference: ${icsEsc(p.id.slice(-8).toUpperCase())}\\nCustomer: ${icsEsc(p.customerName)}\\nPhone: ${icsEsc(p.customerPhone)}`;
+  const ref = String(p.groupId || p.id).slice(-8).toUpperCase();
+  const desc = `Booking request at ${icsEsc(venue)}.\\nReference: ${icsEsc(ref)}\\nCustomer: ${icsEsc(p.customerName)}\\nPhone: ${icsEsc(p.customerPhone)}`;
+  // Every time range of the same request goes in the one file.
+  const all = (lg && lg.entries && lg.entries.some(x => x.id === p.id)) ? lg.entries : [p];
 
   // Format dates as YYYYMMDDTHHmmSS (local time, floating - simplest for compatibility)
   const fmtDt = (date, time) => {
@@ -15009,15 +15240,17 @@ function downloadIcs(pendingId) {
     'PRODID:-//Courtside//Booking//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${p.id}@courtside`,
-    `DTSTAMP:${dtstamp}`,
-    `DTSTART:${fmtDt(p.date, p.start)}`,
-    `DTEND:${fmtDt(p.date, p.end)}`,
-    `SUMMARY:${title}`,
-    `DESCRIPTION:${desc}`,
-    `LOCATION:${venue}${(court && court.loc) ? ' - ' + court.loc : ''}`,
-    'END:VEVENT',
+    ...all.flatMap(e => [
+      'BEGIN:VEVENT',
+      `UID:${e.id}@courtside`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART:${fmtDt(e.date, e.start)}`,
+      `DTEND:${fmtDt(e.date, e.end)}`,
+      `SUMMARY:${icsEsc(title)}`,
+      `DESCRIPTION:${desc}`,
+      `LOCATION:${icsEsc(venue + ((court && court.loc) ? ' - ' + court.loc : '') + (c.address ? ', ' + c.address : ''))}`,
+      'END:VEVENT'
+    ]),
     'END:VCALENDAR'
   ].join('\r\n');
 
@@ -15210,6 +15443,23 @@ function verifyPaymentGroup(idsStr) {
 // send-booking-email edge function so the Brevo key stays server-side. No-op if
 // the customer left no email, or the owner isn't signed into cloud sync (the
 // function requires an authenticated JWT). Fire-and-forget — never blocks approval.
+// The email functions only write to this venue's own customers. A booking made on
+// this device may reach the cloud a few seconds after approval, so a "not your
+// customer" answer is retried once after the next sync. Never blocks the UI.
+function _postVenueEmail(fn, payload, anon, token, onOk) {
+  const send = (attempt) => fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/' + fn, {
+    method: 'POST',
+    headers: { apikey: anon, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (r) {
+    if (r.ok) { if (onOk) onOk(); return; }
+    if (r.status === 403 && attempt === 0) {
+      setTimeout(function () { send(1); }, 6000);
+    }
+  }).catch(function () { /* never block approval over an email */ });
+  send(0);
+}
+
 function sendBookingConfirmationEmail(booking) {
   try {
     if (!booking) return;
@@ -15235,13 +15485,9 @@ function sendBookingConfirmationEmail(booking) {
       start: fmt12(booking.start), end: fmt12(booking.end),
       ref: booking.id
     };
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/send-booking-email', {
-      method: 'POST',
-      headers: { apikey: ANON, Authorization: 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (r) {
-      if (r.ok && typeof toast === 'function') toast('Confirmation emailed to ' + email, 'success');
-    }).catch(function () { /* never block approval over an email */ });
+    _postVenueEmail('send-booking-email', payload, ANON, sess.access_token, function () {
+      if (typeof toast === 'function') toast('Confirmation emailed to ' + email, 'success');
+    });
   } catch (_) {}
 }
 
@@ -15270,11 +15516,7 @@ function sendBookingRejectionEmail(booking) {
       start: fmt12(booking.start), end: fmt12(booking.end),
       ref: (booking.groupId || booking.id || '').slice(-8).toUpperCase()
     };
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/send-rejection-email', {
-      method: 'POST',
-      headers: { apikey: ANON, Authorization: 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(function () { /* never block rejection over an email */ });
+    _postVenueEmail('send-rejection-email', payload, ANON, sess.access_token, null);
   } catch (_) {}
 }
 
@@ -15326,6 +15568,8 @@ function approvePendingGroup(idsStr, force) {
       customerEmail: p.customerEmail,
       hasProof: false, // will be set true on the one we transfer the proof to
       paymentVerified: true,
+      // Paid online and checked by the owner → counts as collected.
+      paymentStatus: (!p.payAtVenue && ((courtById(p.court) || {}).rate > 0)) ? 'paid' : undefined,
       fromPublic: true,
       sourcePendingId: p.id,
       groupId: p.groupId
@@ -16056,17 +16300,17 @@ function renderStatsStrip() {
   const d = fromISO(today);
   const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const dayLabel = dayNames[d.getDay()].toUpperCase() + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()].toUpperCase();
+  const dayLabel = dayNames[d.getDay()] + ', ' + monthNames[d.getMonth()] + ' ' + d.getDate();
 
   // Revenue today
-  const todayBookings = (state.bookings || []).filter(b => b.date === today);
+  const todayBookings = (state.bookings || []).filter(b => b.date === today && b.status !== 'cancelled');
   let revToday = 0;
   todayBookings.forEach(b => {
     const court = COURTS.find(c => c.id === b.court);
     const rate = court && court.rate ? Number(court.rate) : 0;
     if (rate > 0) revToday += rate * durationHours(b.start, b.end);
   });
-  const revenueDisplay = revToday > 0 ? '₱' + Math.round(revToday).toLocaleString() : '₱—';
+  const revenueDisplay = pbMoney(Math.round(revToday));
 
   // Bookings today
   const bookingsToday = todayBookings.length;
@@ -16076,7 +16320,9 @@ function renderStatsStrip() {
   const totalCourts = COURTS.length;
 
   // Pending count
-  const pendingCount = (state.bookings || []).filter(b => (b.status === 'pending' || b.status === 'unverified') && b.date >= today).length;
+  // Requests waiting for the owner live in pendingBookings (customer requests),
+  // not in the confirmed bookings list.
+  const waitingCount = (typeof pendingCount === 'function') ? pendingCount() : 0;
 
   inner.innerHTML = `
     <div class="stat-chip" style="--i:0">
@@ -16084,7 +16330,7 @@ function renderStatsStrip() {
       <div class="stat-chip-value">${dayLabel}</div>
     </div>
     <div class="stat-chip" style="--i:1">
-      <div class="stat-chip-label">Revenue</div>
+      <div class="stat-chip-label">Expected today</div>
       <div class="stat-chip-value" id="scRevenue">${revenueDisplay}</div>
     </div>
     <div class="stat-chip" style="--i:2">
@@ -16097,17 +16343,17 @@ function renderStatsStrip() {
       <div class="stat-chip-value" id="scCourts">0<span style="font-size:13px;color:var(--text-3)"> / ${totalCourts}</span></div>
       <div class="stat-chip-delta">active today</div>
     </div>
-    <div class="stat-chip pending-chip ${pendingCount > 0 ? 'has-pending' : ''}" style="--i:4">
-      <div class="stat-chip-label">Pending</div>
+    <div class="stat-chip pending-chip ${waitingCount > 0 ? 'has-pending' : ''}" style="--i:4">
+      <div class="stat-chip-label">Requests</div>
       <div class="stat-chip-value" id="scPending">0</div>
-      <div class="stat-chip-delta">${pendingCount > 0 ? 'needs review' : 'all clear'}</div>
+      <div class="stat-chip-delta">${waitingCount > 0 ? 'waiting for you' : 'all clear'}</div>
     </div>
   `;
 
   // Count-up animations for numeric chips
   setTimeout(() => countUp(document.getElementById('scBookings'), bookingsToday, 500), 80);
   setTimeout(() => countUp(document.getElementById('scCourts'), activeCourtsToday, 500), 200);
-  setTimeout(() => countUp(document.getElementById('scPending'), pendingCount, 500), 320);
+  setTimeout(() => countUp(document.getElementById('scPending'), waitingCount, 500), 320);
 }
 
 // ---------- Apply stagger indexes to a list container ----------
@@ -17580,6 +17826,33 @@ function toggleSharePreview() {
   width: 11px; height: 11px;
   color: var(--ember);
 }
+.public-contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 12px;
+}
+.public-contact-row .pc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft, rgba(0,0,0,0.08));
+  background: linear-gradient(135deg, rgba(249,115,22,0.10), rgba(249,115,22,0.02));
+  color: var(--text-1, inherit);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.public-contact-row .pc-link:hover { border-color: var(--ember); transform: translateY(-1px); }
+.public-contact-row .pc-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.public-contact-row svg { width: 13px; height: 13px; flex: none; color: var(--ember); }
 
 /* Stepped progress indicator */
 .public-progress {
@@ -18813,7 +19086,7 @@ function _renderSlotTimeline(courtId, date, curStart, curEnd) {
     const s = toMin(b.start);
     const e = toMin(b.end);
     if (e <= DAY_START || s >= DAY_END) return;
-    booked += `<div style="position:absolute;top:0;bottom:0;left:${pct(Math.max(s,DAY_START))};width:${wPct(s,e)};background:rgba(220,38,38,0.65);border-radius:2px;" title="${b.title||'Booked'} ${b.start}–${b.end}"></div>`;
+    booked += `<div style="position:absolute;top:0;bottom:0;left:${pct(Math.max(s,DAY_START))};width:${wPct(s,e)};background:rgba(220,38,38,0.65);border-radius:2px;" title="${esc(b.title||'Booked')} ${esc(b.start)}–${esc(b.end)}"></div>`;
   });
 
   let sel = '';
@@ -19401,6 +19674,9 @@ function _injectLookupLink() {
   const header = document.querySelector('.public-page .public-header');
   if (!header) return;
   if (header.querySelector('.lookup-trigger')) return;
+  // Online page: bookings live on the venue's account, not in this browser, so a
+  // phone lookup here could only ever say "not found". The reference + contact row cover it.
+  if (REMOTE_VENUE_ID) return;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'lookup-trigger';
@@ -19550,7 +19826,7 @@ document.addEventListener('click', function(e) {
 
 function _injectPublicProgress() {
   const body = document.getElementById('publicBody');
-  if (!body || !window.publicBookingState) return;
+  if (!body || typeof publicBookingState === 'undefined') return;
 
   const step = publicBookingState.step || 'select';
   const stepNum = step === 'select' ? 1 : step === 'details' ? 2 : 3;
@@ -19565,6 +19841,7 @@ function _injectPublicProgress() {
   // Fill = past-step segments. With 3 steps, segment 1->2 = 50%, 1->3 = 100%
   const fill = stepNum === 1 ? 0 : stepNum === 2 ? 50 : 100;
   progress.style.setProperty('--pp-fill', fill + '%');
+  progress.style.setProperty('--pp-frac', String(fill / 100));
 
   const mk = (n, label) => {
     const cls = n < stepNum ? 'done' : n === stepNum ? 'active' : '';
@@ -19574,7 +19851,8 @@ function _injectPublicProgress() {
     </div>`;
   };
 
-  progress.innerHTML = mk(1, 'Pick Slot') + mk(2, 'Your Details') + mk(3, 'Confirmed');
+  progress.innerHTML = mk(1, 'Pick a time') + mk(2, 'Your details') + mk(3, 'Request sent');
+  progress.setAttribute('aria-label', `Step ${stepNum} of 3`);
 }
 
 function _enhancePublicCourtPicker() {
@@ -19591,6 +19869,43 @@ function _enhancePublicCourtPicker() {
     badge.textContent = court.rate ? `${cur}${court.rate}/hr` : 'Free';
     btn.appendChild(badge);
   });
+}
+
+// ---- Venue contact helpers (public page, receipt) ----
+// Only real web links are ever turned into <a href>; images only from data:image or https.
+function safeLinkUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  try {
+    const x = new URL(u);
+    return (x.protocol === 'https:' || x.protocol === 'http:') && x.hostname.indexOf('.') > 0 ? x.href : '';
+  } catch (e) { return ''; }
+}
+function safeImgSrc(u) {
+  u = String(u || '');
+  return /^(data:image\/(png|jpe?g|gif|webp);base64,|https:\/\/)/i.test(u) ? u : '';
+}
+function venueContact() {
+  const c = (typeof state !== 'undefined' && state.config) || {};
+  const address = String(c.address || '').trim().slice(0, 160);
+  const phone = String(c.contactPhone || '').trim().slice(0, 30);
+  const maps = safeLinkUrl(c.mapsUrl) ||
+    (address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address) : '');
+  return { address, phone, maps, facebook: safeLinkUrl(c.facebookUrl) };
+}
+function venueContactRowHTML() {
+  const v = venueContact();
+  const ico = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>',
+    msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>'
+  };
+  const parts = [];
+  if (v.address || v.maps) parts.push(`<a class="pc-link" href="${esc(v.maps)}" target="_blank" rel="noopener noreferrer">${ico.pin}<span>${esc(v.address || 'Get directions')}</span></a>`);
+  if (v.phone) parts.push(`<a class="pc-link" href="tel:${esc(v.phone.replace(/[^0-9+]/g, ''))}">${ico.phone}<span>${esc(v.phone)}</span></a>`);
+  if (v.facebook) parts.push(`<a class="pc-link" href="${esc(v.facebook)}" target="_blank" rel="noopener noreferrer">${ico.msg}<span>Message us</span></a>`);
+  return parts.length ? `<div class="public-contact-row">${parts.join('')}</div>` : '';
 }
 
 function _enhancePublicHeader() {
@@ -19616,14 +19931,16 @@ function _enhancePublicHeader() {
     </span>
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      ${(state.courts || []).length} Courts Available
+      ${(state.courts || []).length} ${(state.courts || []).length === 1 ? 'court' : 'courts'}
     </span>
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      Instant Booking
+      Book Online 24/7
     </span>
   `;
   header.appendChild(row);
+  const contact = venueContactRowHTML();
+  if (contact) header.insertAdjacentHTML('beforeend', contact);
 }
 
 function _injectPublicTrustFooter() {
@@ -19654,7 +19971,7 @@ function _injectPublicTrustFooter() {
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        Instant Confirmation
+        Confirmed by the Venue
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -19662,15 +19979,15 @@ function _injectPublicTrustFooter() {
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-        Support via Phone
+        ${venueContact().phone ? 'Call ' + esc(venueContact().phone) : 'Questions? Message the venue'}
       </div>
     </div>
     <div class="trust-poweredby">
       Powered by <strong>COURTSIDE</strong>
     </div>
-    <div style="margin-top:10px">
+    ${REMOTE_VENUE_ID ? '' : `<div style="margin-top:10px">
       <a href="#" onclick="event.preventDefault();_returnToAdmin();" style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--text-3);text-transform:uppercase;text-decoration:none;border-bottom:1px dotted var(--border-strong);padding-bottom:1px">← Admin Login</a>
-    </div>
+    </div>`}
   `;
 }
 
@@ -19683,47 +20000,8 @@ function _returnToAdmin() {
   window.location.replace(url);
 }
 
-function _injectPaymentQRs() {
-  // Only on the "details" step (where the customer is about to pay)
-  if (!window.publicBookingState || publicBookingState.step !== 'details') return;
-
-  const body = document.getElementById('publicBody');
-  if (!body) return;
-
-  // Find the Your Details public-step (contains #pbNotes)
-  const anchor = body.querySelector('#pbNotes');
-  if (!anchor) return;
-  let step = anchor.closest('.public-step');
-  if (!step) return;
-
-  // Idempotent — don't double-inject
-  if (step.querySelector('.public-payment-qrs')) return;
-
-  // Encode the folder name (it contains spaces)
-  const folder = 'payment%20qr%20codes';
-  const methods = [
-    { file: 'gcash.jpg',  name: 'GCash'  },
-    { file: 'BPI.jpg',    name: 'BPI'    },
-    { file: 'gotyme.jpg', name: 'GoTyme' }
-  ];
-
-  const html = `
-    <div class="public-payment-qrs">
-      <div class="payment-qrs-title">Scan to Pay</div>
-      <div class="payment-qrs-sub">Tap a QR to enlarge · Then scan with your banking app</div>
-      <div class="payment-qrs-grid">
-        ${methods.map(m => `
-          <button type="button" class="payment-qr-card" onclick="openQRLightbox('${folder}/${m.file}', '${m.name}')">
-            <img src="${folder}/${m.file}" alt="${m.name} payment QR" loading="lazy" />
-            <div class="payment-qr-name">${m.name}</div>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  step.insertAdjacentHTML('beforeend', html);
-}
+// Payment QRs come only from the venue's own settings (Settings > Payment).
+// The old hard-coded QR images were removed so customers never pay the wrong account.
 
 function openQRLightbox(src, name) {
   document.getElementById('qrLightboxImg').src = src;
@@ -19741,37 +20019,57 @@ function closeQRLightbox() {
 // PUBLIC BOOKING RECEIPT — printable / save-as-PDF download
 // ============================================================
 function _downloadBookingReceipt() {
-  const group = window.publicBookingState && publicBookingState.lastGroup;
+  // publicBookingState is a top-level `let`, so it is not on window.
+  const group = (typeof publicBookingState !== 'undefined' && publicBookingState) ? publicBookingState.lastGroup : null;
   if (!group || !group.entries || !group.entries.length) {
     toast('No booking details available', 'error');
     return;
   }
 
   const c = state.config || {};
-  const venue = (c.venueName || c.brandName || 'COURTSIDE').toUpperCase();
+  const venue = esc((c.venueName || c.brandName || 'COURTSIDE').toUpperCase());
   const first = group.entries[0];
   const court = (typeof courtById === 'function' ? courtById(first.court) : null) || { name: first.court };
   const rate = court.rate || 0;
   const totalHrs = group.totalHours;
   const total = totalHrs * rate;
-  const ref = group.groupId.slice(-8).toUpperCase();
-  const cur = c.currency || '₱';
-  const policy = c.bookingPolicy ||
-    'Cancellations must be made at least 24 hours before the booking start time. Use "Look Up My Booking" on the booking page to cancel.';
+  const ref = esc(String(group.groupId).slice(-8).toUpperCase());
+  const cur = esc(c.currency || '₱');
+  const policy = esc(c.bookingPolicy ||
+    'Cancellations must be made at least 24 hours before the booking start time. Use "Look Up My Booking" on the booking page to cancel.');
 
-  // Absolute URL base so QR images resolve in the new tab
-  const qrBase = new URL('payment%20qr%20codes/', location.href).href;
+  // Payment: only the venue's own methods (Settings > Payment)
+  const payMethods = [].concat(c.eWallets || [], c.banks || []).filter(m => safeImgSrc(m.qr) || m.accountNumber);
+  const payHtml = payMethods.length
+    ? `<p style="font-size:11px;color:#666;margin-bottom:10px">${esc(c.payInstructions || 'Pay using any of the venue channels below.')}</p>
+      <div class="qrs">${payMethods.map(m => `
+        <div class="qr">${safeImgSrc(m.qr) ? `<img src="${esc(safeImgSrc(m.qr))}" alt="${esc(m.name)}" />` : ''}
+          <div class="nm">${esc(m.name)}</div>
+          ${m.accountName ? `<div class="nm" style="text-transform:none">${esc(m.accountName)}</div>` : ''}
+          ${m.accountNumber ? `<div class="nm" style="color:#1a1a1a;font-weight:600">${esc(m.accountNumber)}</div>` : ''}
+        </div>`).join('')}</div>`
+    : `<p style="font-size:12px;color:#666">${esc(c.payInstructions && !/channel below/i.test(c.payInstructions) ? c.payInstructions : 'Pay at the venue when you arrive.')}</p>`;
 
-  const customerName  = first.customerName  || 'Customer';
-  const customerPhone = first.customerPhone || '';
-  const customerEmail = first.customerEmail || '';
+  // Venue contact block
+  const vc = venueContact();
+  const contactRows = [
+    vc.address ? `<div class="row"><span class="k">Address</span><span class="v">${esc(vc.address)}</span></div>` : '',
+    vc.phone ? `<div class="row"><span class="k">Phone</span><span class="v">${esc(vc.phone)}</span></div>` : '',
+    vc.maps ? `<div class="row"><span class="k">Directions</span><span class="v"><a href="${esc(vc.maps)}" target="_blank" rel="noopener noreferrer" style="color:#f97316">Open in Maps</a></span></div>` : '',
+    vc.facebook ? `<div class="row"><span class="k">Message</span><span class="v"><a href="${esc(vc.facebook)}" target="_blank" rel="noopener noreferrer" style="color:#f97316">Facebook / Messenger</a></span></div>` : ''
+  ].join('');
+
+  const customerName  = esc(first.customerName  || 'Customer');
+  const customerPhone = esc(first.customerPhone || '');
+  const customerEmail = esc(first.customerEmail || '');
 
   let dateLabel;
   try { dateLabel = new Date(first.date + 'T00:00').toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
   catch { dateLabel = first.date; }
+  dateLabel = esc(dateLabel);
 
   const slotsHtml = group.entries.map(e =>
-    `<tr><td>${e.start} – ${e.end}</td><td style="text-align:right">${durationHours(e.start, e.end)} hr</td></tr>`
+    `<tr><td>${esc(e.start)} – ${esc(e.end)}</td><td style="text-align:right">${durationHours(e.start, e.end)} hr</td></tr>`
   ).join('');
 
   const printedAt = new Date().toLocaleString('en-PH');
@@ -19829,7 +20127,7 @@ function _downloadBookingReceipt() {
   <div class="receipt">
     <div class="head">
       <h1>${venue}</h1>
-      <div class="sub">Booking Confirmation</div>
+      <div class="sub">Booking Request · Awaiting Venue Confirmation</div>
     </div>
 
     <div class="ref">
@@ -19846,7 +20144,7 @@ function _downloadBookingReceipt() {
 
     <div class="section">
       <div class="section-lbl">Booking Details</div>
-      <div class="row"><span class="k">Court</span><span class="v">${court.name}</span></div>
+      <div class="row"><span class="k">Court</span><span class="v">${esc(court.name)}</span></div>
       <div class="row"><span class="k">Date</span><span class="v">${dateLabel}</span></div>
       <table><tbody>${slotsHtml}</tbody></table>
       <div class="total">
@@ -19858,14 +20156,15 @@ function _downloadBookingReceipt() {
     ${rate ? `
     <div class="section">
       <div class="section-lbl">Payment</div>
-      <p style="font-size:11px;color:#666;margin-bottom:10px">Scan any QR with your banking app:</p>
-      <div class="qrs">
-        <div class="qr"><img src="${qrBase}gcash.jpg" alt="GCash" /><div class="nm">GCash</div></div>
-        <div class="qr"><img src="${qrBase}BPI.jpg" alt="BPI" /><div class="nm">BPI</div></div>
-        <div class="qr"><img src="${qrBase}gotyme.jpg" alt="GoTyme" /><div class="nm">GoTyme</div></div>
-      </div>
+      ${payHtml}
     </div>
     ` : ''}
+
+    ${contactRows ? `
+    <div class="section">
+      <div class="section-lbl">Venue</div>
+      ${contactRows}
+    </div>` : ''}
 
     <div class="section">
       <div class="section-lbl">Cancellation Policy</div>
@@ -19889,7 +20188,7 @@ function _downloadBookingReceipt() {
 }
 
 function _injectReceiptButton() {
-  if (!window.publicBookingState || publicBookingState.step !== 'confirm') return;
+  if (typeof publicBookingState === 'undefined' || !publicBookingState || publicBookingState.step !== 'confirm') return;
   const body = document.getElementById('publicBody');
   if (!body) return;
   const calBtn = body.querySelector('button[onclick^="downloadIcs"]');
@@ -19910,175 +20209,14 @@ function _injectReceiptButton() {
 }
 
 // ============================================================
-// PUBLIC LANDING PAGE — marketing view for visitors
+// PUBLIC BOOKING PAGE — header, progress and footer extras
 // ============================================================
 
-// Make 'landing' the default first-load step (only if user hasn't navigated yet)
-if (window.publicBookingState && publicBookingState.step === 'select' && !publicBookingState._initialized) {
-  publicBookingState.step = 'landing';
-  publicBookingState._initialized = true;
-}
-
-function _landingGoBook(courtId) {
-  if (courtId) {
-    publicBookingState.court = courtId;
-    publicBookingState.slots = [];
-  }
-  advancePublicStep('select');
-}
-
-function _backToLanding() {
-  publicBookingState.step = 'landing';
-  publicBookingState.slots = [];
-  renderPublicBookingPage();
-}
-
-function _renderLandingPage() {
-  const body = document.getElementById('publicBody');
-  if (!body) return;
-
-  const c = state.config || {};
-  const venueName = (c.venueName || c.brandName || 'Our Venue').toUpperCase();
-  const tagline = c.brandSub || 'Reserve your court · Pay securely · Get instant confirmation';
-  const courts = state.courts || [];
-  const cur = c.currency || '₱';
-  const start = c.timelineStart != null ? c.timelineStart : 6;
-  const end   = c.timelineEnd != null ? c.timelineEnd : 23;
-  const fmt12 = h => {
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    const hr = h % 12 || 12;
-    return `${hr}:00 ${ampm}`;
-  };
-
-  body.innerHTML = `
-    <div class="landing-page">
-
-      <div class="landing-hero-card">
-        <h1 class="landing-hero-title">${esc(venueName)}</h1>
-        <p class="landing-hero-tagline">${esc(tagline)}</p>
-        <button class="landing-cta-big" onclick="_landingGoBook()">
-          Book a Court
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-
-      <div>
-        <div class="landing-section-title">Why Book Here</div>
-        <h2 class="landing-section-h2">Everything You Need</h2>
-        <div class="landing-features">
-          <div class="landing-feature">
-            <div class="landing-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <div class="landing-feature-title">Instant Confirmation</div>
-            <div class="landing-feature-desc">No phone calls · No waiting</div>
-          </div>
-          <div class="landing-feature">
-            <div class="landing-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-            <div class="landing-feature-title">Secure Payment</div>
-            <div class="landing-feature-desc">GCash · BPI · GoTyme</div>
-          </div>
-          <div class="landing-feature">
-            <div class="landing-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <div class="landing-feature-title">Easy Lookup</div>
-            <div class="landing-feature-desc">Find or cancel anytime</div>
-          </div>
-          <div class="landing-feature">
-            <div class="landing-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-            <div class="landing-feature-title">Real-Time Availability</div>
-            <div class="landing-feature-desc">Live court schedule</div>
-          </div>
-        </div>
-      </div>
-
-      ${courts.length > 0 ? `
-      <div>
-        <div class="landing-section-title">Available Courts</div>
-        <h2 class="landing-section-h2">Pick Your Court</h2>
-        <div class="landing-courts-grid">
-          ${courts.map(co => `
-            <div class="landing-court-card" onclick="_landingGoBook('${esc(co.id)}')">
-              <div class="landing-court-card-name">${esc(co.name)}</div>
-              <div class="landing-court-card-loc">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                ${esc(co.loc || 'Indoor')}
-              </div>
-              <div class="landing-court-card-rate">
-                ${co.rate ? esc(cur) + co.rate.toLocaleString() : 'Free'}
-                ${co.rate ? '<span class="landing-court-card-rate-suffix">per hour</span>' : ''}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      ` : ''}
-
-      <div>
-        <div class="landing-section-title">Venue Info</div>
-        <h2 class="landing-section-h2">Quick Facts</h2>
-        <div class="landing-info-row">
-          <div class="landing-info-card">
-            <div class="landing-info-label">Operating Hours</div>
-            <div class="landing-info-value">${fmt12(start)} – ${fmt12(end)}</div>
-          </div>
-          <div class="landing-info-card">
-            <div class="landing-info-label">Total Courts</div>
-            <div class="landing-info-value">${courts.length}</div>
-          </div>
-          <div class="landing-info-card">
-            <div class="landing-info-label">Payment</div>
-            <div class="landing-info-value small">GCash · BPI · GoTyme</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="landing-footer-cta">
-        <button class="landing-cta-big" onclick="_landingGoBook()">
-          Start Booking Now
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-
-    </div>
-  `;
-}
-
-// Inject "Back to Home" link at top of inner steps (select / details)
-function _injectBackToLanding() {
-  if (!window.publicBookingState) return;
-  const step = publicBookingState.step;
-  if (step !== 'select' && step !== 'details') return;
-  const body = document.getElementById('publicBody');
-  if (!body) return;
-  if (body.querySelector('.landing-back')) return;
-  const back = document.createElement('button');
-  back.type = 'button';
-  back.className = 'landing-back';
-  back.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-    Back to Home
-  `;
-  back.onclick = _backToLanding;
-  // Insert after the progress bar if present, else at the very top
-  const progress = body.querySelector('.public-progress');
-  if (progress) progress.insertAdjacentElement('afterend', back);
-  else body.insertBefore(back, body.firstChild);
-}
-
-// Patch renderPublicBookingPage to layer polish on top + handle landing step
+// Patch renderPublicBookingPage to layer polish on top
 (function() {
   const _orig = typeof renderPublicBookingPage === 'function' ? renderPublicBookingPage : null;
   if (!_orig) return;
   window.renderPublicBookingPage = renderPublicBookingPage = function() {
-    // Landing step is custom — render it directly and skip the inner-flow path
-    if (window.publicBookingState && publicBookingState.step === 'landing') {
-      try { if (typeof refreshLookups === 'function') refreshLookups(); } catch (_) {}
-      _renderLandingPage();
-      try {
-        _enhancePublicHeader();
-        _injectLookupLink();
-        _injectPublicTrustFooter();
-      } catch (e) { /* swallow */ }
-      return;
-    }
     _orig.apply(this, arguments);
     try {
       _enhancePublicHeader();
@@ -20086,8 +20224,6 @@ function _injectBackToLanding() {
       _injectPublicProgress();
       _enhancePublicCourtPicker();
       _injectPublicTrustFooter();
-      _injectPaymentQRs();
-      _injectBackToLanding();
       _injectReceiptButton();
     } catch (e) { /* swallow — never block main render */ }
   };
@@ -21387,10 +21523,17 @@ window.csSync = (function () {
         // Keep venue_public_config in sync so remote /book?v= customers see current courts + occupied slots
         if (typeof state !== 'undefined' && state.courts) {
           var c = state.config || {};
-          var todayIso = new Date().toISOString().slice(0, 10);
-          var cutoffIso = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          // Venue's local dates (not UTC), from yesterday to 62 days out.
+          var dIso = function (off) { var d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+          var todayIso = dIso(-1);
+          var cutoffIso = dIso(62);
+          // Confirmed bookings and requests still waiting for the venue both
+          // hold their time, so two customers can't ask for the same hour.
+          var inWindow = function (b) { return b.date >= todayIso && b.date <= cutoffIso; };
           var bookedSlots = (state.bookings || [])
-            .filter(function(b) { return b.status !== 'cancelled' && b.date >= todayIso && b.date <= cutoffIso; })
+            .filter(function(b) { return b.status !== 'cancelled' && inWindow(b); })
+            .concat((state.pendingBookings || []).filter(function (p) { return p.status === 'pending' && inWindow(p); }))
+            .concat((state.blockouts || []).filter(inWindow))
             .map(function(b) { return { court: b.court, date: b.date, start: b.start, end: b.end }; });
           api('/rest/v1/venue_public_config', {
             method: 'POST',
@@ -21404,7 +21547,10 @@ window.csSync = (function () {
                 timelineStart: c.timelineStart || 6, timelineEnd: c.timelineEnd || 20,
                 currency: c.currency || '₱', bookingPolicy: c.bookingPolicy || '',
                 payInstructions: c.payInstructions || '',
-                eWallets: c.eWallets || [], banks: c.banks || []
+                eWallets: c.eWallets || [], banks: c.banks || [],
+                address: c.address || '', contactPhone: c.contactPhone || '',
+                facebookUrl: c.facebookUrl || '', mapsUrl: c.mapsUrl || '',
+                publicTheme: c.publicTheme === 'dark' ? 'dark' : 'light'
               }
             })
           }).catch(function () {});
@@ -22024,7 +22170,7 @@ var csPush = (function() {
   // Auto-start poller on load if permission already granted and signed in
   window.addEventListener('load', function() {
     setTimeout(function() {
-      if (Notification.permission === 'granted') startPoller();
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') startPoller();
     }, 3000);
   });
 
@@ -23084,5 +23230,453 @@ function _renderOutstandingPanel() {
 })();
 </script>
 
+<style id="pb-v2">
+/* =====================================================================
+   Customer booking page v2: calmer type, date strip, clean hour cards,
+   slim selection bar on phones, and a light look (Settings > Brand).
+   Scoped to body.cs-public so the owner app is untouched.
+   ===================================================================== */
+body.cs-public.pb-light {
+  --bg: #f6f5f2;
+  --bg-deep: #efede8;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f5f2;
+  --surface-3: #eeece7;
+  --surface-hover: #f1efea;
+  --border: #e6e3dd;
+  --border-strong: #d4d0c8;
+  --border-soft: #efede8;
+  --text: #16140f;
+  --text-2: #45403a;
+  --text-3: #77716a;
+  --text-muted: #a39d95;
+  --text-faint: #cfcac2;
+  --shadow-sm: 0 1px 2px rgba(22, 20, 15, 0.05);
+  --shadow: 0 1px 2px rgba(22, 20, 15, 0.04), 0 8px 24px rgba(22, 20, 15, 0.06);
+  --shadow-lg: 0 24px 56px rgba(22, 20, 15, 0.10);
+  color-scheme: light;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -12%, color-mix(in oklab, var(--ember) 14%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, color-mix(in oklab, var(--ember-2, var(--ember)) 8%, transparent), transparent 60%) !important;
+  background-attachment: scroll !important;
+  animation: none;
+}
+body.cs-public.pb-light .public-page { background: none; }
+
+/* ---- Header ---- */
+body.cs-public .public-header { padding-top: 40px; padding-bottom: 22px; }
+body.cs-public .public-brand { border-radius: 16px; width: 52px; height: 52px; font-size: 24px; margin-bottom: 16px; }
+body.cs-public .public-title {
+  font-family: var(--font-body) !important;
+  font-weight: 700;
+  font-size: clamp(28px, 6.4vw, 44px) !important;
+  letter-spacing: -0.025em;
+  line-height: 1.08 !important;
+  text-transform: none;
+  margin-bottom: 8px;
+}
+body.cs-public .public-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-3);
+  margin-bottom: 18px;
+}
+body.cs-public .public-meta-row,
+body.cs-public .public-meta-row span {
+  font-family: var(--font-body) !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text-2) !important;
+}
+body.cs-public .public-meta-row { gap: 6px 16px !important; }
+body.cs-public .lookup-trigger {
+  font-family: var(--font-body); font-size: 12.5px; letter-spacing: 0; text-transform: none;
+  background: var(--surface); box-shadow: var(--shadow-sm);
+}
+body.cs-public.pb-light .public-contact-row .pc-link { background: var(--surface); box-shadow: var(--shadow-sm); }
+
+/* ---- Body + cards ---- */
+body.cs-public .public-body { max-width: 680px; }
+body.cs-public .public-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+body.cs-public .public-step-title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+/* The progress bar above already numbers the steps, so cards don't repeat it. */
+body.cs-public .public-step-title .step-num { display: none; }
+body.cs-public .pb-count { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ember); }
+body.cs-public .pb-edit {
+  margin-left: auto; background: none; border: 0; cursor: pointer;
+  font: 600 13px var(--font-body); color: var(--ember); padding: 4px 2px;
+}
+body.cs-public .pb-hint, body.cs-public .pb-help { font-size: 13px; color: var(--text-3); line-height: 1.45; }
+body.cs-public .pb-hint { margin: -6px 0 12px; }
+body.cs-public .pb-help { display: block; margin-top: 6px; }
+body.cs-public .pb-opt { font-weight: 500; color: var(--text-3); text-transform: none; letter-spacing: 0; margin-left: 4px; }
+body.cs-public .pb-sub-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+
+/* Courts */
+body.cs-public .pb-courts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+body.cs-public .pb-courts button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 14px 16px; border-radius: 14px; text-align: left;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  font-family: var(--font-body); transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+body.cs-public .pb-courts button:hover { border-color: var(--border-strong); }
+body.cs-public .pb-courts button.active {
+  border-color: var(--ember); background: var(--surface);
+  box-shadow: 0 0 0 3px var(--ember-tint), var(--shadow-sm);
+}
+body.cs-public .pb-courts .court-rate-badge { display: none; }
+body.cs-public .pb-court-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+body.cs-public .pb-court-rate { font-size: 12.5px; color: var(--text-3); }
+body.cs-public .pb-courts button.active .pb-court-rate { color: var(--ember); }
+
+/* Date strip */
+body.cs-public .pb-dates {
+  position: relative; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity;
+  margin: 0 -22px; padding: 2px 22px 6px; scroll-padding-inline: 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+body.cs-public .pb-dates::-webkit-scrollbar { display: none; }
+body.cs-public .pb-date {
+  flex: 0 0 60px; scroll-snap-align: start; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 10px 0 9px; border-radius: 14px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  font-family: var(--font-body); transition: all .2s var(--ease);
+}
+body.cs-public .pb-date:hover { border-color: var(--border-strong); }
+body.cs-public .pb-date .d-top { font-size: 11px; font-weight: 600; color: var(--text-3); }
+body.cs-public .pb-date .d-num { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+body.cs-public .pb-date .d-mon { font-size: 11px; color: var(--text-3); }
+body.cs-public .pb-date.active {
+  background: var(--gradient-ember); border-color: transparent; color: #fff;
+  box-shadow: 0 6px 18px var(--ember-glow);
+}
+body.cs-public .pb-date.active .d-top, body.cs-public .pb-date.active .d-mon { color: rgba(255,255,255,.85); }
+body.cs-public .pb-more-date {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+  font: 600 13px var(--font-body); color: var(--ember); cursor: pointer;
+}
+body.cs-public .pb-more-date svg { width: 15px; height: 15px; }
+body.cs-public .pb-more-date input {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+
+/* Hours */
+body.cs-public .pb-slots { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 0; }
+body.cs-public .pb-slot {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 11px 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  font-family: var(--font-body); letter-spacing: 0;
+  transition: border-color .18s var(--ease), background .18s var(--ease), transform .12s var(--ease), box-shadow .18s var(--ease);
+}
+body.cs-public .pb-slot:hover:not(:disabled) { border-color: var(--ember); color: var(--text); }
+body.cs-public .pb-slot:active:not(:disabled) { transform: scale(0.97); }
+body.cs-public .pb-slot-time { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+body.cs-public .pb-slot-sub { font-size: 12px; color: var(--text-3); }
+body.cs-public .pb-slot .slot-label { display: none; }
+body.cs-public .pb-slot.selected {
+  background: var(--gradient-ember); border-color: transparent; color: #fff;
+  box-shadow: 0 6px 16px var(--ember-glow);
+}
+body.cs-public .pb-slot.selected .pb-slot-sub { color: rgba(255,255,255,.9); }
+body.cs-public .pb-slot:disabled {
+  background: transparent; border-style: dashed; cursor: not-allowed; opacity: 1;
+  text-decoration: none;
+}
+body.cs-public .pb-slot:disabled .pb-slot-time { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+body.cs-public .pb-slot:disabled .pb-slot-sub { color: var(--text-muted); }
+body.cs-public .pb-note { grid-column: 1 / -1; font-size: 12.5px; color: var(--text-3); margin-bottom: 2px; }
+body.cs-public .pb-empty { grid-column: 1 / -1; text-align: center; padding: 22px 10px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+body.cs-public .pb-link { background: none; border: 0; color: var(--ember); font: 600 14px var(--font-body); cursor: pointer; margin-top: 4px; }
+:is(body.cs-public .pb-slot, body.cs-public .pb-date, body.cs-public .pb-courts button, body.cs-public .pb-link, body.cs-public .pb-edit):focus-visible {
+  outline: 2px solid var(--ember); outline-offset: 2px;
+}
+
+/* Selection summary */
+body.cs-public .pb-summary {
+  display: flex; align-items: center; gap: 14px; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 16px 18px; margin: 0 0 14px; box-shadow: var(--shadow-lg);
+  animation: pbRise .35s var(--ease-out) both;
+}
+body.cs-public .pb-sum-main { min-width: 0; }
+body.cs-public .pb-sum-top { display: flex; align-items: baseline; gap: 10px; }
+body.cs-public .pb-sum-hours { font-size: 13px; font-weight: 600; color: var(--text-2); }
+body.cs-public .pb-sum-total, body.cs-public .pb-sum-free { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+body.cs-public .pb-sum-times { font-size: 12.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+body.cs-public .pb-sum-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+body.cs-public .pb-clear { background: none; border: 0; color: var(--text-3); font: 600 13px var(--font-body); padding: 10px 8px; cursor: pointer; }
+body.cs-public .pb-clear:hover { color: var(--text); }
+body.cs-public .pb-continue { padding: 13px 20px !important; border-radius: 14px !important; justify-content: center; }
+
+/* Buttons on the customer page */
+body.cs-public .btn-primary {
+  font-family: var(--font-body); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 15px;
+  border-radius: 14px; background: var(--gradient-ember); border: 0; color: #fff;
+  box-shadow: 0 8px 20px var(--ember-glow); transition: transform .15s var(--ease), box-shadow .2s var(--ease), opacity .2s;
+}
+body.cs-public .btn-primary:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+body.cs-public .btn-primary:disabled { opacity: .7; cursor: progress; }
+body.cs-public .btn-primary.is-busy { position: relative; }
+body.cs-public .btn-secondary, body.cs-public .btn-ghost {
+  font-family: var(--font-body); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 14px;
+  border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+body.cs-public .pb-actions { display: flex; gap: 10px; margin-top: 4px; }
+body.cs-public .pb-actions .btn-secondary { padding: 14px 20px; }
+body.cs-public .pb-actions .btn-primary { flex: 1; justify-content: center; padding: 15px 18px; }
+body.cs-public .pb-fineprint { text-align: center; font-size: 12.5px; color: var(--text-3); margin: 12px 0 6px; }
+
+/* Forms */
+body.cs-public .public-step .form-label {
+  font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2);
+}
+body.cs-public .public-step .form-input {
+  font-family: var(--font-body); font-size: 16px; /* 16px stops iOS zoom on focus */
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; color: var(--text);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+}
+body.cs-public .public-step .form-input::placeholder { color: var(--text-muted); opacity: 1; }
+body.cs-public .public-step .form-input:focus { outline: none; border-color: var(--ember); background: var(--surface); box-shadow: 0 0 0 4px var(--ember-tint); }
+
+/* Recap + payment */
+body.cs-public .pb-recap {
+  font-family: var(--font-body); font-size: 14px; background: var(--surface-2);
+  border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px 16px;
+}
+body.cs-public .pb-recap > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+body.cs-public .pb-recap .key { color: var(--text-3); margin: 0; }
+body.cs-public .pb-recap .val { color: var(--text); font-weight: 600; text-align: right; }
+body.cs-public .pb-recap .pb-recap-total { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); align-items: baseline; }
+body.cs-public .pb-recap .pb-recap-total .val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+body.cs-public .pb-pay-lead { font-size: 14px; color: var(--text-2); margin: -4px 0 14px; }
+body.cs-public .pb-pay-lead strong { color: var(--text); }
+body.cs-public .pay-instructions { font-family: var(--font-body); font-size: 13.5px; line-height: 1.5; border-radius: 12px; }
+
+/* Confirmation */
+body.cs-public .public-confirm { text-align: center; padding: 34px 22px 26px; }
+body.cs-public .public-confirm-icon { box-shadow: 0 10px 30px var(--ember-glow); }
+body.cs-public .public-confirm-title {
+  font-family: var(--font-body); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--text);
+}
+body.cs-public .public-confirm-msg { font-size: 14.5px; color: var(--text-2); max-width: 420px; margin: 6px auto 0; line-height: 1.5; }
+body.cs-public .pb-ref {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+  padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text-3);
+}
+body.cs-public .pb-ref strong {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+}
+body.cs-public .pb-confirm-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+body.cs-public .pb-confirm-actions .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; }
+body.cs-public .public-confirm .public-contact-row { margin-top: 18px; }
+
+/* Progress */
+body.cs-public .public-progress .pp-label { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 12px; }
+body.cs-public .public-progress .pp-circle { font-family: var(--font-body); font-weight: 700; }
+body.cs-public .public-progress::after { width: calc((100% - 60px) * var(--pp-frac, 0)); }
+@media (max-width: 480px) { body.cs-public .public-progress::after { width: calc((100% - 44px) * var(--pp-frac, 0)); } }
+
+/* Footer */
+body.cs-public .public-trust-footer .trust-badge,
+body.cs-public .public-trust-footer .trust-poweredby {
+  font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 12px;
+}
+body.cs-public.pb-light .public-trust-footer { border-top-color: var(--border); background: transparent; }
+
+/* Motion */
+@keyframes pbRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pbPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+body.cs-public .pb-enter { animation: pbRise .4s var(--ease-out) both; }
+body.cs-public .pb-enter:nth-child(2) { animation-delay: .04s; }
+body.cs-public .pb-enter:nth-child(3) { animation-delay: .08s; }
+body.cs-public .pb-pop { animation: pbPop .5s var(--ease-out) both .1s; }
+@media (prefers-reduced-motion: reduce) {
+  body.cs-public .pb-enter, body.cs-public .pb-pop, body.cs-public .pb-summary { animation: none; }
+}
+
+/* Phones: slim bar pinned to the bottom while hours are picked */
+@media (max-width: 720px) {
+  body.cs-public .public-header { padding: 30px 18px 16px; }
+  body.cs-public .public-body { padding: 0 14px 40px; }
+  body.cs-public .public-page .public-body { padding-bottom: 40px; }
+  body.cs-public.pb-has-selection .public-page .public-body { padding-bottom: 120px; }
+  body.cs-public .public-step { padding: 18px; border-radius: 18px; }
+  body.cs-public .pb-dates { margin: 0 -18px; padding: 2px 18px 6px; scroll-padding-inline: 18px; }
+  body.cs-public .pb-slots { grid-template-columns: repeat(3, 1fr); }
+  body.cs-public .pb-courts { grid-template-columns: 1fr 1fr; }
+  body.cs-public .slot-summary.pb-summary {
+    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    margin: 0; padding: 12px 12px 12px 16px; max-height: none; overflow: visible; z-index: 40;
+    border-radius: 18px;
+    background: color-mix(in oklab, var(--surface) 94%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
+  }
+  body.cs-public .pb-sum-total, body.cs-public .pb-sum-free { font-size: 19px; }
+  body.cs-public .pb-clear { display: none; }
+  body.cs-public .pb-continue { padding: 13px 16px !important; }
+  body.cs-public .pb-actions .btn-secondary { padding: 14px 16px; }
+}
+@media (max-width: 360px) {
+  body.cs-public .pb-slots { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+<style id="r3-owner">
+/* ============================================================
+   ROUND 3: owner app polish (top bar, light looks, overview, requests)
+   ============================================================ */
+
+/* Top bar fits every screen width: nav takes the free space and scrolls
+   sideways if it must, the right cluster never gets pushed off screen. */
+.topbar-inner { max-width: 1440px; gap: 16px !important; }
+.brand { flex-shrink: 0; }
+.nav {
+  flex: 1 1 auto; min-width: 0;
+  margin-left: 12px !important; gap: 2px !important;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0; white-space: nowrap;
+  text-transform: none !important; letter-spacing: -0.005em !important;
+  font-size: 13.5px !important; font-weight: 600 !important;
+  padding: 8px 12px !important; border-radius: 9px;
+  color: var(--text-3);
+}
+.nav-btn:hover { color: var(--text); background: var(--surface-2); }
+.nav-btn.active { color: var(--text); background: color-mix(in oklab, var(--ember) 11%, transparent); }
+.nav-btn.active::after { display: none !important; }
+.topbar-right { flex-shrink: 0; gap: 8px !important; }
+/* The Pending tab already shows the count, so the bell is for phones only. */
+@media (min-width: 1024px) { .topbar-right .pending-btn { display: none !important; } }
+@media (max-width: 1599px) { .season { display: none !important; } }
+/* Laptops and tablets: drop nav icons and the extra shortcut buttons
+   (share, preview, guide live on Overview and in Settings) so every tab shows. */
+@media (max-width: 1365px) and (min-width: 721px) {
+  .nav-btn svg { display: none !important; }
+  .nav-btn { padding: 8px 10px !important; font-size: 13px !important; }
+  .topbar-right button[onclick="shareBookingLink()"],
+  .topbar-right button[onclick="openPublicView()"],
+  .topbar-right .guide-help-btn { display: none !important; }
+  .brand-mark { width: 48px !important; height: 48px !important; }
+}
+@media (max-width: 1180px) { .brand-sub { display: none; } }
+
+/* Light looks: no dark wash at the bottom of the page, light tab bar on phones. */
+:root[data-theme="daylight"] body,
+:root[data-theme="paper"] body,
+:root[data-theme="sky"] body {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -18%, color-mix(in oklab, var(--ember) 7%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in oklab, var(--ember) 2%, var(--bg)) 0%, var(--bg) 40%) !important;
+}
+.mob-tabs {
+  background: color-mix(in oklab, var(--bg) 94%, transparent) !important;
+}
+.mob-tab { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; font-size: 10.5px !important; font-weight: 600; }
+
+/* Overview: a plain "today" header in place of the old banner. */
+.ov-today {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px 28px; flex-wrap: wrap;
+  padding: 34px 0 26px;
+}
+.ov-today-kicker { font-size: 13px; font-weight: 500; color: var(--text-3); }
+.ov-today-title {
+  font-family: var(--font-body) !important; text-transform: none !important;
+  font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; letter-spacing: -0.025em;
+  line-height: 1.12; margin: 6px 0 8px; color: var(--text);
+}
+.ov-today-line { font-size: 16px; line-height: 1.5; color: var(--text-2); margin: 0; max-width: 620px; }
+.ov-today-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ov-today-actions .btn-primary svg { width: 15px; height: 15px; }
+#view-overview .section-tag { color: var(--ember); opacity: 1; }
+#view-overview .section-title { text-transform: none; letter-spacing: -0.015em; }
+#view-overview .stat-label { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 500; color: var(--text-3); }
+@media (max-width: 720px) {
+  .ov-today { padding: 20px 0 18px; }
+  .ov-today-actions { width: 100%; }
+  .ov-today-actions .btn-primary { flex: 1 1 100%; justify-content: center; }
+  .ov-today-actions .btn-ghost { flex: 1 1 0; justify-content: center; }
+  .ov-today-line { font-size: 15px; }
+}
+
+/* Requests: readable times and plain labels. */
+.pending-range { font-family: var(--font-body); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.pending-page-card .pending-meta,
+.pending-page-card .pending-status,
+.pending-page-card .hrs,
+.pending-stat .lbl { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; }
+.pending-stat .lbl { font-size: 12.5px; font-weight: 500; }
+#pendingFilter { overflow-x: auto; scrollbar-width: none; }
+#pendingFilter .seg-btn { text-transform: none !important; letter-spacing: 0 !important; white-space: nowrap; font-size: 12.5px !important; }
+.stat-chip-label { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; }
+.ov-today-actions .btn-primary, .ov-today-actions .btn-ghost {
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 600 !important; padding: 12px 18px !important; white-space: nowrap;
+}
+#view-overview #statsGrid { margin-top: 0; }
+@media (max-width: 720px) {
+  #view-overview #statsGrid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  #view-overview .stat { padding: 16px !important; }
+  #view-overview .stat-value { font-size: 26px !important; }
+  #view-overview .stat-icon { display: none; }
+  .ov-today-actions .btn-ghost { padding: 11px 10px !important; font-size: 13.5px !important; }
+}
+/* Phones: one tidy top row. Share, preview and the guide stay in Settings
+   and on the Overview buttons. */
+@media (max-width: 520px) {
+  .topbar-inner { flex-wrap: nowrap !important; }
+  .topbar-right { gap: 6px !important; margin-left: auto !important; }
+  .topbar-right button[onclick="shareBookingLink()"],
+  .topbar-right button[onclick="openPublicView()"],
+  .topbar-right .guide-help-btn { display: none !important; }
+  .topbar-right .icon-btn, .topbar-right .pending-btn, .topbar-right .cmdk-btn { width: 36px !important; height: 36px !important; }
+}
+/* Booking cards: 12-hour times read lighter than the condensed 24-hour clock. */
+.card-time .start { font-family: var(--font-body) !important; font-weight: 700 !important; letter-spacing: -0.02em !important; font-size: 20px !important; }
+.card-time .end { font-family: var(--font-body) !important; letter-spacing: 0 !important; font-size: 12px !important; }
+/* The stats row sticks right under the top bar, whatever height the bar has. */
+.stats-strip { top: var(--topbar-h, 86px) !important; }
+</style>
+<script>
+// Keep --topbar-h equal to the real top bar height (it changes with screen width).
+(function () {
+  function sync() {
+    var tb = document.querySelector('.topbar');
+    if (tb && tb.offsetHeight) document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', sync);
+  if (window.ResizeObserver) {
+    var tb = document.querySelector('.topbar');
+    if (tb) new ResizeObserver(sync).observe(tb);
+  }
+  sync();
+})();
+</script>
 </body>
 </html>
