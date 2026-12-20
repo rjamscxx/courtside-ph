@@ -7275,7 +7275,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <h2 class="section-title">Next bookings</h2>
         </div>
         <button class="section-link" onclick="setView('schedule')">
-          View All
+          View all
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
@@ -7283,10 +7283,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </div>
 
     <div class="footer">
-      COURTSIDE <span class="dot">·</span> Built for the Court
+      Courtside <span class="dot">·</span> Built for the court
       <span class="dot">·</span> <span id="footerVersion"></span>
       <span class="dot">·</span>
-      <a href="#" onclick="event.preventDefault();openPublicView();" style="color:var(--ember);text-decoration:none;font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase">Preview Public Page →</a>
+      <a href="#" class="cs-quiet-link cs-accent" onclick="event.preventDefault();openPublicView();">Preview booking page</a>
     </div>
   </section>
 
@@ -7338,7 +7338,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="date-nav-label">
-            <div class="small">This Month</div>
+            <div class="small" id="monthNavHint">This month</div>
             <div class="big" id="monthLabel">—</div>
           </div>
           <button class="date-nav-btn" onclick="navMonth(1)" aria-label="Next month">
@@ -10292,7 +10292,7 @@ const COPY = {
       courtStatus: 'Court Status',
       onTheSchedule: 'ON THE SCHEDULE',
       upNext: 'Up Next',
-      viewAll: 'View All'
+      viewAll: 'View all'
     },
     history: {
       title: 'BOOKING HISTORY',
@@ -11509,6 +11509,10 @@ function setView(name) {
     v.classList.toggle('print-target', v.id === `view-${name}`);
   });
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.body.dataset.view = name;
+  // A short, calm entrance for the new view (skipped for reduced motion)
+  const v = document.getElementById(`view-${name}`);
+  if (v) { v.classList.remove('cs-enter'); void v.offsetWidth; v.classList.add('cs-enter'); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderAll();
 }
@@ -11969,6 +11973,12 @@ function addDaysDate(dateObj, n) {
 // ---------- Calendar ----------
 function renderCalendar() {
   document.getElementById('monthLabel').textContent = formatMonthYear(state.monthAnchor);
+  (function () {
+    const hint = document.getElementById('monthNavHint'); if (!hint) return;
+    const a = new Date(state.monthAnchor), n = new Date();
+    const diff = (a.getFullYear() - n.getFullYear()) * 12 + (a.getMonth() - n.getMonth());
+    hint.textContent = diff === 0 ? 'This month' : diff === -1 ? 'Last month' : diff === 1 ? 'Next month' : (diff < 0 ? (-diff) + ' months ago' : 'In ' + diff + ' months');
+  })();
 
   const cells = monthDays(state.monthAnchor);
 
@@ -12017,7 +12027,7 @@ function renderCalendar() {
       <div class="${classes.join(' ')}" onclick="selectDay('${esc(cell.iso)}')">
         <div class="cal-day-row">
           <div class="cal-day-num">${cell.day}</div>
-          ${events.length > 0 ? `<div class="cal-day-count">${hours % 1 === 0 ? hours : hours.toFixed(1)}H</div>` : ''}
+          ${events.length > 0 ? `<div class="cal-day-count">${hours % 1 === 0 ? hours : hours.toFixed(1)}h</div>` : ''}
         </div>
         <div class="cal-events">
           ${showEvents.map(e => `<div class="cal-event ${e.type === 'game' ? 'game' : ''}">${esc(pbTime(e.start))} ${esc(shortTitle(e))}</div>`).join('')}
@@ -12080,7 +12090,7 @@ function renderDayPanel() {
     <div class="day-panel-header">
       <div class="day-panel-label">${isToday ? 'Today' : 'Selected'}</div>
       <div class="day-panel-date">${esc(formatLongDate(state.selectedISO))}</div>
-      <div class="day-panel-meta">${events.length} ${events.length === 1 ? 'Session' : 'Sessions'} · ${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)}H Booked</div>
+      <div class="day-panel-meta">${events.length} ${events.length === 1 ? 'booking' : 'bookings'} · ${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)} hrs booked</div>
     </div>
     ${body}
   `;
@@ -12866,6 +12876,12 @@ function pvNavDay(dir) {
   renderPublicViewPage();
 }
 
+// The default brand name is stored in caps for old installs; show it as a
+// word. A venue's own name is shown exactly as they typed it.
+function displayBrand(name) {
+  const n = String(name || '').trim();
+  return (!n || n === 'COURTSIDE') ? 'Courtside' : n;
+}
 function applyBranding() {
   const c = state.config;
   // Topbar brand
@@ -12873,15 +12889,15 @@ function applyBranding() {
   // Only overwrite if it's the plain-letter fallback, not the SVG court logo
   if (mark && !mark.dataset.courtLogo) mark.textContent = c.brandLetter || 'C';
   const nameEl = document.querySelector('.brand-name');
-  if (nameEl) nameEl.textContent = c.brandName || 'COURTSIDE';
+  if (nameEl) nameEl.textContent = displayBrand(c.brandName);
   const subEl = document.querySelector('.brand-sub');
   if (subEl) subEl.textContent = c.brandSub || 'Court Scheduler';
   // Lock screen
   document.getElementById('lockBrand').textContent = c.brandLetter || 'C';
-  document.getElementById('lockTitle').textContent = c.brandName || 'COURTSIDE';
+  document.getElementById('lockTitle').textContent = c.venueName || displayBrand(c.brandName);
   // Public page
   document.getElementById('publicBrand').textContent = c.brandLetter || 'C';
-  const _pubTitle = c.venueName ? c.venueName.toUpperCase() : (c.brandName || 'COURTSIDE');
+  const _pubTitle = c.venueName ? c.venueName : displayBrand(c.brandName);
   document.getElementById('publicTitle').textContent = _pubTitle;
   // Don't echo the venue name twice — if the sub is already inside the
   // title, fall back to the tagline
@@ -12889,7 +12905,7 @@ function applyBranding() {
   if (_pubTitle.toUpperCase().includes(String(_pubSub).toUpperCase())) _pubSub = 'Reserve your slot in seconds';
   document.getElementById('publicSub').textContent = _pubSub;
   // Tab title
-  document.title = `${c.brandName || 'COURTSIDE'} · ${c.brandSub || 'Court Scheduler'}`;
+  document.title = `${c.venueName || displayBrand(c.brandName)} · ${c.brandSub || 'Court Scheduler'}`;
 }
 
 function goPublicView() {
@@ -19752,7 +19768,7 @@ function _injectLookupLink() {
   btn.className = 'lookup-trigger';
   btn.innerHTML = `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    Look Up My Booking
+    Find my booking
   `;
   btn.onclick = openLookup;
   header.appendChild(btn);
@@ -19997,7 +20013,7 @@ function _enhancePublicHeader() {
   row.innerHTML = `
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Open ${fmt12(start)} — ${fmt12(end)}
+      Open ${fmt12(start)} – ${fmt12(end)}
     </span>
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -20005,7 +20021,7 @@ function _enhancePublicHeader() {
     </span>
     <span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      Book Online 24/7
+      Book online any time
     </span>
   `;
   header.appendChild(row);
@@ -20028,7 +20044,7 @@ function _injectPublicTrustFooter() {
   const fmt12 = h => {
     const ampm = h >= 12 ? 'PM' : 'AM';
     const hr = h % 12 || 12;
-    return `${hr}${ampm}`;
+    return `${hr} ${ampm}`;
   };
   const start = c.timelineStart != null ? c.timelineStart : 6;
   const end   = c.timelineEnd != null ? c.timelineEnd : 23;
@@ -20037,15 +20053,15 @@ function _injectPublicTrustFooter() {
     <div class="trust-badges">
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        Secure Booking
+        Secure booking
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        Confirmed by the Venue
+        Confirmed by the venue
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        ${fmt12(start)} – ${fmt12(end)} Daily
+        Open ${fmt12(start)} – ${fmt12(end)} daily
       </div>
       <div class="trust-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
@@ -20053,10 +20069,10 @@ function _injectPublicTrustFooter() {
       </div>
     </div>
     <div class="trust-poweredby">
-      Powered by <strong>COURTSIDE</strong>
+      Powered by <strong>Courtside</strong>
     </div>
     ${REMOTE_VENUE_ID ? '' : `<div style="margin-top:10px">
-      <a href="#" onclick="event.preventDefault();_returnToAdmin();" style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--text-3);text-transform:uppercase;text-decoration:none;border-bottom:1px dotted var(--border-strong);padding-bottom:1px">← Admin Login</a>
+      <a href="#" class="cs-quiet-link" onclick="event.preventDefault();_returnToAdmin();">Owner sign in</a>
     </div>`}
   `;
 }
@@ -20798,7 +20814,7 @@ function _injectReceiptButton() {
   // ==========================================================
   // 2 · PEAK HOURS HEATMAP  (Revenue view)
   // ==========================================================
-  const DAY_LABELS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   function renderPeakHeatmap() {
     const grid = document.querySelector('#view-revenue .revenue-grid');
@@ -20888,7 +20904,7 @@ function _injectReceiptButton() {
       }
     }
     const hh = (h) => h === 12 ? '12 PM' : h > 12 ? (h - 12) + ' PM' : h + ' AM';
-    let msg = `🔥 Hottest slot: <b>${DAY_LABELS[best.d]} ${hh(best.h)}</b> — ${best.count} bookings this period.`;
+    let msg = `Busiest slot: <b>${DAY_LABELS[best.d]} ${hh(best.h)}</b> — ${best.count} booking${best.count === 1 ? '' : 's'} this period.`;
     if (coldest && coldest.count === 0) {
       msg += ` Prime time going empty: <b>${DAY_LABELS[coldest.d]} ${hh(coldest.h)}</b>. Try an off-peak promo or post the open slot on your Facebook page.`;
     } else if (coldest) {
@@ -23285,7 +23301,7 @@ function _renderOutstandingPanel() {
     panel.className = 'revenue-panel';
     panel.id = 'balanceOutstandingPanel';
     panel.style.gridColumn = '1/-1';
-    panel.innerHTML = `<div class="revenue-panel-title">Outstanding Balances <span class="meta">Unpaid &amp; Partial</span></div><div id="balanceOutstandingContent"></div>`;
+    panel.innerHTML = `<div class="revenue-panel-title">Unpaid balances <span class="meta">Unpaid and part-paid</span></div><div id="balanceOutstandingContent"></div>`;
     grid.appendChild(panel);
   }
 
@@ -24150,6 +24166,228 @@ body:not(.cs-public) .btn-ghost:hover { border-color: var(--border-strong) !impo
 .empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .trial-chip { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 12.5px !important; font-weight: 600 !important; }
 .trend-label, .rev-month-label, .heatmap-label, .bar-row .name { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; }
+</style>
+<style id="r8-ui">
+/* ============================================================
+   ROUND 8: product-grade finish
+   One spacing scale (4/8/12/16/24/32/48), one type scale, frosted
+   chrome, quiet motion, clear focus. Owner app and booking page
+   share the same brand lockup and the same accent gradient.
+   ============================================================ */
+:root {
+  --cs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cs-radius-card: 16px;
+  --cs-radius-ctl: 12px;
+  --cs-hair: color-mix(in oklab, var(--text) 9%, transparent);
+}
+
+/* ---------- type rendering ---------- */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "ss01", "cv11"; }
+:where(main .view) :is(h1, h2, .page-title, .section-title) { text-wrap: balance; }
+
+/* ---------- focus: visible for keyboards, invisible for taps ---------- */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--ember) 70%, transparent) !important;
+  outline-offset: 2px !important;
+  border-radius: 10px;
+}
+
+/* ---------- motion: calm entrance instead of 3D scroll tilt ---------- */
+.depth-item, .depth-item.revealed, .hero {
+  opacity: 1 !important; transform: none !important; animation: none !important;
+  transition: none !important; will-change: auto !important;
+}
+@keyframes csEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.view.cs-enter { animation: csEnter 0.32s var(--cs-ease) both; }
+button, .btn-primary, .btn-ghost, .btn-save, .btn-secondary, .nav-btn, .seg-btn, .pb-time, .pb-date {
+  transition: transform 0.16s var(--cs-ease), background-color 0.2s var(--cs-ease), border-color 0.2s var(--cs-ease), color 0.2s var(--cs-ease), box-shadow 0.2s var(--cs-ease) !important;
+}
+:is(.btn-primary, .btn-ghost, .btn-save, .btn-secondary, .fab-new, .fab-walkin, .auth-submit):active { transform: scale(0.97) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .view.cs-enter { animation: none; }
+  :is(.btn-primary, .btn-ghost, .btn-save, .btn-secondary, .fab-new, .fab-walkin, .auth-submit):active { transform: none !important; }
+}
+
+/* ---------- top bar: frosted glass, one hairline ---------- */
+.topbar {
+  background: color-mix(in oklab, var(--bg) 78%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--cs-hair) !important;
+  animation: none !important;
+}
+.topbar-inner { padding-top: 10px !important; padding-bottom: 10px !important; min-height: 60px; }
+
+/* Brand lockup: gradient tile + wordmark */
+.brand { gap: 10px !important; }
+.brand .brand-mark {
+  width: 34px !important; height: 34px !important; border-radius: 10px !important;
+  background: var(--cs-grad) !important; color: #fff !important;
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--ember) 28%, transparent), inset 0 1px 0 rgba(255,255,255,0.25);
+  display: grid !important; place-items: center; padding: 7px; overflow: hidden;
+}
+.brand .brand-court-svg { transform: none !important; color: #fff !important; width: 100% !important; }
+.brand-name {
+  font-family: var(--font-body) !important; font-weight: 700 !important; font-size: 17px !important;
+  letter-spacing: -0.02em !important; text-transform: none !important; line-height: 1.1 !important;
+}
+.brand-sub {
+  font-family: var(--font-body) !important; font-size: 11.5px !important; letter-spacing: 0 !important;
+  text-transform: none !important; color: var(--text-3) !important;
+}
+.nav-btn { height: 36px; display: inline-flex !important; align-items: center; }
+.nav-btn svg { opacity: 0.7; }
+.nav-btn.active svg { opacity: 1; color: var(--ember); }
+.topbar-right .icon-btn, .topbar-right .pending-btn, .topbar-right .cmdk-btn, .guide-help-btn {
+  width: 36px !important; height: 36px !important; border-radius: 11px !important;
+  border: 1px solid var(--cs-hair) !important; background: transparent !important;
+}
+.topbar-right .icon-btn:hover, .topbar-right .cmdk-btn:hover { background: var(--surface-2) !important; }
+
+/* ---------- today row under the bar: quieter, airier ---------- */
+.stats-strip {
+  background: color-mix(in oklab, var(--bg) 86%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--cs-hair) !important;
+}
+.stat-chip { padding: 10px 24px !important; border-right-color: var(--cs-hair) !important; }
+.stat-chip-label { font-size: 11.5px !important; color: var(--text-3) !important; font-weight: 500 !important; }
+.stat-chip-value { font-size: 16px !important; font-weight: 650 !important; }
+.stat-chip-delta { font-size: 11px !important; }
+/* The Overview already says all of this, so the row steps aside there */
+body[data-view="overview"] .stats-strip, body:not([data-view]) .stats-strip { display: none !important; }
+
+/* ---------- page rhythm ---------- */
+main { padding-top: 8px; }
+.page-header { padding-top: 32px !important; margin-bottom: 24px !important; }
+.section-tag { font-size: 12px !important; letter-spacing: 0.01em !important; }
+.page-title { font-size: clamp(28px, 3.2vw, 34px) !important; letter-spacing: -0.03em !important; }
+.section-title { font-size: 22px !important; letter-spacing: -0.02em !important; }
+.section-header { border-bottom: none !important; padding-bottom: 0 !important; margin-bottom: 16px !important; }
+
+/* ---------- Today panel ---------- */
+.ov-today {
+  margin-top: 28px !important; padding: 32px 32px 28px !important; border-radius: 22px !important;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--ember) 12%, transparent) 0%, transparent 55%),
+    var(--surface) !important;
+  border: 1px solid var(--cs-hair) !important;
+  box-shadow: 0 1px 2px rgba(20,16,10,0.04), 0 12px 32px rgba(20,16,10,0.06) !important;
+}
+.ov-today-kicker { font-size: 13px !important; letter-spacing: 0 !important; color: var(--text-3) !important; }
+.ov-today-title { font-size: clamp(32px, 4vw, 44px) !important; letter-spacing: -0.035em !important; margin: 4px 0 10px !important; }
+.ov-today-line { font-size: 17px !important; color: var(--text-2) !important; }
+.ov-today-actions .btn-ghost { background: transparent !important; border-color: var(--cs-hair) !important; }
+.ov-today-actions .btn-ghost:hover { background: var(--surface-2) !important; }
+
+/* ---------- stat cards: number first, icon whispers ---------- */
+.stat {
+  border-radius: var(--cs-radius-card) !important; padding: 20px 22px !important;
+  border: 1px solid var(--cs-hair) !important; background: var(--surface) !important;
+  box-shadow: 0 1px 2px rgba(20,16,10,0.04) !important;
+}
+.stat-value { font-size: 34px !important; letter-spacing: -0.035em !important; line-height: 1.05 !important; }
+.stat-icon {
+  width: 32px !important; height: 32px !important; border-radius: 10px;
+  display: grid; place-items: center; padding: 7px;
+  background: color-mix(in oklab, var(--ember) 9%, transparent); color: var(--ember) !important;
+}
+.stat-icon svg { width: 100% !important; height: 100% !important; stroke-width: 2 !important; }
+.stats-grid { gap: 12px !important; margin-top: 16px !important; }
+
+/* ---------- booking cards: type as a dot, not a stripe ---------- */
+.schedule-card { border: 1px solid var(--cs-hair) !important; border-radius: var(--cs-radius-card) !important; box-shadow: 0 1px 2px rgba(20,16,10,0.04) !important; padding: 18px 20px !important; }
+.schedule-card::before { display: none !important; }
+.schedule-card:hover { box-shadow: 0 8px 24px rgba(20,16,10,0.08) !important; transform: translateY(-1px) !important; }
+.card-meta .type { display: inline-flex; align-items: center; gap: 6px; }
+.card-meta .type::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); opacity: 0.55; }
+.card-meta .type.game::before { background: var(--ember); opacity: 1; }
+.card-meta .sep { opacity: 0.5; }
+.card-time .start { font-size: 19px !important; }
+.card-title { font-size: 16.5px !important; margin-top: 2px; }
+
+/* ---------- controls share one shape ---------- */
+.seg { border-radius: var(--cs-radius-ctl) !important; border-color: var(--cs-hair) !important; background: var(--surface-2) !important; padding: 3px !important; }
+.seg-btn { border-radius: 9px !important; height: 32px; padding: 0 14px !important; }
+.seg-btn.active { background: var(--surface) !important; box-shadow: 0 1px 3px rgba(20,16,10,0.12) !important; color: var(--text) !important; }
+select.select, .form-input, .form-select, .pending-search { border-radius: var(--cs-radius-ctl) !important; border-color: var(--cs-hair) !important; }
+select.select { height: 38px; }
+.btn-ghost { border-color: var(--cs-hair) !important; }
+
+/* ---------- floating actions ---------- */
+.fab-new { width: 56px !important; height: 56px !important; border-radius: 18px !important; box-shadow: 0 10px 28px color-mix(in oklab, var(--ember) 34%, transparent), inset 0 1px 0 rgba(255,255,255,0.25) !important; animation: none !important; }
+.fab-walkin {
+  background: color-mix(in oklab, var(--surface) 82%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  color: var(--text) !important; border: 1px solid var(--cs-hair) !important;
+  box-shadow: 0 8px 24px rgba(20,16,10,0.10) !important; border-radius: 999px !important;
+}
+.fab-walkin svg { stroke: #0d9488 !important; }
+
+/* ---------- phone tab bar: frosted, with a clear active state ---------- */
+.mob-tabs {
+  background: color-mix(in oklab, var(--bg) 80%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important; backdrop-filter: saturate(180%) blur(20px) !important;
+  border-top: 1px solid var(--cs-hair) !important;
+}
+.mob-tab { position: relative; color: var(--text-3) !important; }
+.mob-tab.active { color: var(--text) !important; }
+.mob-tab.active svg { color: var(--ember); }
+.mob-tab.active::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 22px; height: 3px; margin-left: -11px;
+  border-radius: 0 0 3px 3px; background: var(--cs-grad);
+}
+
+/* ---------- modals ---------- */
+.modal-overlay { background: color-mix(in oklab, #14100a 34%, transparent) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---------- customer booking page: same lockup, same finish ---------- */
+body.cs-public .public-brand {
+  width: 52px !important; height: 52px !important; border-radius: 16px !important;
+  background: var(--cs-grad) !important; color: #fff !important;
+  font-family: var(--font-body) !important; font-weight: 700 !important; font-size: 22px !important;
+  box-shadow: 0 10px 28px color-mix(in oklab, var(--ember) 30%, transparent), inset 0 1px 0 rgba(255,255,255,0.25) !important;
+}
+body.cs-public .public-title {
+  font-family: var(--font-body) !important; font-weight: 700 !important; text-transform: none !important;
+  letter-spacing: -0.035em !important; font-size: clamp(30px, 6vw, 44px) !important; margin-top: 14px !important;
+}
+body.cs-public .public-sub { font-size: 15px !important; margin: 4px 0 16px !important; }
+body.cs-public .lookup-trigger { border: 1px solid var(--cs-hair) !important; height: 34px; padding: 0 14px !important; border-radius: 999px !important; box-shadow: none !important; }
+body.cs-public .public-step {
+  border-color: var(--cs-hair) !important; border-radius: 20px !important;
+  box-shadow: 0 1px 2px rgba(20,16,10,0.04), 0 10px 30px rgba(20,16,10,0.05) !important;
+}
+@media (max-width: 720px) {
+  .ov-today { padding: 22px 20px 20px !important; border-radius: 20px !important; margin-top: 16px !important; }
+  .ov-today-title { font-size: 30px !important; }
+  .stat { padding: 16px !important; }
+  .stat-value { font-size: 28px !important; }
+  .page-header { padding-top: 20px !important; }
+}
+
+/* ---------- round 8b: footers, phone floating buttons ---------- */
+.cs-quiet-link { font: 500 12.5px/1.4 var(--font-body); color: var(--text-3); text-decoration: none; border-bottom: 1px solid var(--cs-hair); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+.cs-quiet-link:hover { color: var(--text); border-color: var(--text-3); }
+.cs-quiet-link.cs-accent { color: var(--ember); border-color: transparent; }
+main .footer { font-family: var(--font-body) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-3) !important; }
+.trust-poweredby { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 12.5px !important; color: var(--text-3) !important; }
+.trust-poweredby strong { font-family: var(--font-body) !important; font-weight: 700 !important; letter-spacing: -0.01em !important; text-transform: none !important; font-size: 13px !important; background: var(--cs-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.trust-badge { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; }
+@media (max-width: 720px) {
+  .fab-walkin { right: calc(18px + 56px + 10px + env(safe-area-inset-right)) !important; bottom: calc(70px + env(safe-area-inset-bottom) + 16px + 8px) !important; height: 40px !important; }
+  .fab-new { right: calc(18px + env(safe-area-inset-right)) !important; }
+  main { padding-bottom: calc(70px + env(safe-area-inset-bottom) + 84px) !important; }
+  main .footer { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 4px 8px; line-height: 1.6; }
+}
+
+/* ---------- round 8c: calendar, earnings tidy ---------- */
+.cal-day-count, .day-panel-meta, .hm-day, .revenue-panel-title .meta, .date-nav-label .small { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; }
+.revenue-panel-title { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.005em !important; }
+.date-nav-label .small { font-size: 12px !important; color: var(--text-3) !important; }
+.revenue-card::before { display: none !important; }
+.revenue-card { background: var(--surface) !important; }
 </style>
 </body>
 </html>
