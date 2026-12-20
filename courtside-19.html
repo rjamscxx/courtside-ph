@@ -7132,6 +7132,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <div class="season-label">Season</div>
         <div class="season-value" id="seasonValue">2025 / 26</div>
       </div>
+      <button class="cs-top-action cs-top-walkin admin-only no-print" onclick="openWalkIn()" title="Walk-in booking (W)" aria-label="Walk-in booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Walk-in
+      </button>
+      <button class="cs-top-action cs-top-new admin-only no-print" onclick="openModal()" title="New booking (N)" aria-label="New booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New booking
+      </button>
       <button class="pending-btn admin-only" id="pendingBtn" onclick="setView('pending')" aria-label="Pending bookings" title="Pending bookings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         <span class="pending-badge" id="pendingBadge" style="display:none">0</span>
@@ -18703,8 +18709,31 @@ function toggleSharePreview() {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
       History
     </button>
+    <button class="mob-tab" data-view="more" id="mobMoreTab" onclick="toggleMoreSheet()" aria-label="More" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      More
+    </button>
   </div>
 </nav>
+<div class="cs-more-sheet admin-only no-print" id="moreSheet" role="menu" aria-label="More" onclick="if(event.target===this)toggleMoreSheet(false)">
+  <div class="cs-more-panel">
+    <button class="cs-more-item no-staff" role="menuitem" data-view="revenue" onclick="toggleMoreSheet(false);setView('revenue')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg><span>Earnings</span>
+    </button>
+    <button class="cs-more-item" role="menuitem" data-view="pending" onclick="toggleMoreSheet(false);setView('pending')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Requests</span><em class="cs-more-count" id="moreSheetPending"></em>
+    </button>
+    <button class="cs-more-item" role="menuitem" data-view="customers" onclick="toggleMoreSheet(false);setView('customers')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Customers</span>
+    </button>
+    <button class="cs-more-item" role="menuitem" onclick="toggleMoreSheet(false);openPublicView()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Booking page</span>
+    </button>
+    <button class="cs-more-item no-staff" role="menuitem" onclick="toggleMoreSheet(false);openSettings()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span>
+    </button>
+  </div>
+</div>
 
 <!-- Block-out (maintenance) Modal -->
 <div class="modal-overlay" id="blockoutOverlay">
@@ -18859,10 +18888,23 @@ state.waitlist = state.waitlist || [];
   window.setView = function(name) {
     _orig(name);
     document.querySelectorAll('.mob-tab').forEach(t =>
-      t.classList.toggle('active', t.dataset.view === name)
+      t.classList.toggle('active', t.dataset.view === name || (t.dataset.view === 'more' && /^(revenue|pending|customers)$/.test(name)))
     );
+    if (typeof toggleMoreSheet === 'function') toggleMoreSheet(false);
   };
 })();
+// Round 9: "More" sheet on the phone and tablet tab bar (Earnings, Requests, Customers, Booking page, Settings)
+function toggleMoreSheet(force) {
+  const sheet = document.getElementById('moreSheet'); if (!sheet) return;
+  const open = typeof force === 'boolean' ? force : !sheet.classList.contains('open');
+  sheet.classList.toggle('open', open);
+  const tab = document.getElementById('mobMoreTab'); if (tab) tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    const n = (state.pendingBookings || []).filter(p => p && p.status === 'pending').length;
+    const c = document.getElementById('moreSheetPending'); if (c) { c.textContent = n ? String(n) : ''; c.style.display = n ? '' : 'none'; }
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMoreSheet(false); });
 
 // ============================================================
 // QUICK REBOOK
@@ -24388,6 +24430,139 @@ main .footer { font-family: var(--font-body) !important; font-size: 12.5px !impo
 .date-nav-label .small { font-size: 12px !important; color: var(--text-3) !important; }
 .revenue-card::before { display: none !important; }
 .revenue-card { background: var(--surface) !important; }
+
+/* =====================================================================
+   Round 9: every screen size. Nothing overlaps, nothing is cut off.
+   ===================================================================== */
+/* Earnings: panels may shrink on phones instead of pushing the page wider */
+.revenue-grid, .revenue-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important; }
+.revenue-grid > *, .revenue-cards > *, .revenue-panel, .revenue-card { min-width: 0 !important; }
+.trend-chart, #revenueByCourt, .heatmap-scroll { max-width: 100%; }
+.heatmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 560px) { .revenue-grid { grid-template-columns: minmax(0,1fr) !important; } .revenue-cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+@media (max-width: 360px) { .revenue-cards { grid-template-columns: minmax(0,1fr) !important; } }
+main, .view, .page-controls, .section-header { min-width: 0; }
+.page-controls { flex-wrap: wrap; row-gap: 10px; }
+
+/* Calendar side panel: start and end times never touch */
+.panel-event-time { line-height: 1.2 !important; }
+.panel-event-time .end { margin-top: 3px !important; display: block; }
+.panel-event-top { min-width: 0; }
+.panel-event-meta { min-width: 0; overflow-wrap: anywhere; }
+
+/* Long names and amounts wrap instead of spilling out */
+.card-title, .booking-title, .panel-event-title, .pending-name, .customer-name, .cust-name, .card-teams { overflow-wrap: anywhere; min-width: 0; }
+
+/* Floating buttons and the tab bar step aside while a form or sheet is open */
+body:has(.modal-overlay.open, .auth-overlay.open, .onboard-overlay.open, .court-qr-modal.open, .waitlist-modal.open, .qr-lightbox.open, .cn-overlay.open, .lock-screen.open, .paywall-overlay.open) :is(.fab-new, .fab-walkin, .mob-tabs, .cs-more-sheet) { display: none !important; }
+body:has(.cs-more-sheet.open) :is(.fab-new, .fab-walkin) { display: none !important; }
+
+/* "More" sheet */
+.cs-more-sheet { position: fixed; inset: 0; z-index: 140; display: none; background: rgba(20,16,10,0.18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.cs-more-sheet.open { display: block; animation: csEnter .22s var(--ease, ease) both; }
+.cs-more-panel { position: absolute; right: max(12px, env(safe-area-inset-right)); left: auto; bottom: calc(76px + env(safe-area-inset-bottom)); width: min(280px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--cs-hair, var(--border)); border-radius: 18px; padding: 6px; box-shadow: 0 18px 48px rgba(20,16,10,0.18); }
+.cs-more-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; background: none; border-radius: 12px; color: var(--text); font: 600 15px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.cs-more-item:hover, .cs-more-item:focus-visible { background: var(--surface-2); }
+.cs-more-item svg { width: 20px; height: 20px; color: var(--ember); flex-shrink: 0; }
+.cs-more-item span { flex: 1; }
+.cs-more-count { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--cs-grad, var(--ember)); border-radius: 999px; padding: 2px 8px; }
+.cs-staff .cs-more-item.no-staff { display: none !important; }
+.mob-tabs-inner { max-width: 560px !important; }
+.mob-tab { min-width: 0; min-height: 52px; }
+
+/* Tablets (721 to 1023 px): the bottom tab bar replaces the top menu, which ran out of room */
+@media (min-width: 721px) and (max-width: 1023px) {
+  .mob-tabs { display: block !important; }
+  .nav { display: none !important; }
+  main { padding-bottom: calc(70px + env(safe-area-inset-bottom) + 84px) !important; }
+  .offline-pill { bottom: calc(70px + env(safe-area-inset-bottom) + 12px) !important; }
+  .fab-new { bottom: calc(70px + env(safe-area-inset-bottom) + 16px) !important; right: 24px !important; }
+  .fab-walkin { bottom: calc(70px + env(safe-area-inset-bottom) + 24px) !important; right: calc(24px + 56px + 10px) !important; }
+}
+@media (min-width: 1024px) { .cs-more-sheet { display: none !important; } }
+
+/* Comfortable tap targets on touch-size screens (phones, tablets, and any touch screen) */
+@media (max-width: 1023px), (pointer: coarse) {
+  .topbar :is(.icon-btn, .cmdk-btn, .pending-btn) { min-width: 44px !important; min-height: 44px !important; }
+  .date-nav-btn, .modal-close, .seg-btn, .section-link { min-height: 44px !important; }
+  .date-nav-btn, .modal-close { min-width: 44px !important; }
+  .card-share, .share-btn, [class*="share-btn"] { min-width: 44px; min-height: 44px; }
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .court-qr-btn, .waitlist-btn, .block-btn { min-height: 40px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center; }
+  .seg-btn { min-height: 40px !important; }
+  .dur-chip { min-height: 40px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  #modalOverlay .seg-btn, #modalOverlay .type-toggle button, #typeToggle button { min-height: 44px !important; }
+  .cs-quiet-link { display: inline-block; padding: 12px 4px; margin: -12px -4px; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--cs-hair); text-underline-offset: 4px; }
+}
+/* Small phones (up to 374 px): keep the top bar inside the screen */
+@media (max-width: 374px) {
+  .topbar .cmdk-btn { display: none !important; }
+  .topbar-right { gap: 6px !important; }
+  .topbar .brand-name, .topbar .logo-text { font-size: 16px !important; }
+}
+
+/* Courts: owner buttons on each court stay full size on touch screens */
+@media (max-width: 1023px), (pointer: coarse) {
+  #view-courts .court-row-actions button { height: 40px !important; min-height: 40px !important; flex-shrink: 0 !important; }
+}
+@media (max-width: 720px) {
+  #view-courts .court-row { grid-template-columns: 150px minmax(0,1fr) !important; }
+  #view-courts .court-row-actions { flex-direction: row !important; flex-wrap: nowrap !important; gap: 6px !important; }
+  #view-courts .court-row-actions button { width: 40px !important; padding: 0 !important; justify-content: center !important; font-size: 0 !important; gap: 0 !important; position: relative; }
+  #view-courts .court-row-actions button svg { width: 17px !important; height: 17px !important; }
+  #view-courts .court-row-actions .waitlist-badge { font-size: 10px !important; position: absolute; top: -6px; right: -6px; }
+}
+.courts-hint { flex-wrap: wrap; row-gap: 6px; }
+.courts-hint .kbd { white-space: nowrap; }
+
+/* Phones: the stats row scrolls sideways with a soft edge, so a half-cut figure never looks broken */
+@media (max-width: 720px) {
+  .stats-strip-inner { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent); padding-right: 28px; }
+  .stats-strip-inner::-webkit-scrollbar { display: none; }
+  .stat-chip { padding: 10px 16px !important; flex-shrink: 0; }
+}
+
+/* Very narrow phones (under 340 px, such as folded phones): the brand tile alone, so the buttons fit */
+@media (max-width: 339px) {
+  .topbar .brand-text { display: none !important; }
+  .topbar-right { gap: 4px !important; }
+}
+
+/* Wide screens (1200 px and up): Walk-in and New booking live in the top bar, so nothing floats over the page */
+.cs-top-action { display: none; }
+@media (min-width: 1200px) {
+  .cs-top-action { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 11px; font: 600 13.5px/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s; }
+  .cs-top-action svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .cs-top-walkin { background: var(--surface); color: var(--text); border: 1px solid var(--cs-hair, var(--border)); }
+  .cs-top-walkin svg { stroke: #0d9488; }
+  .cs-top-walkin:hover { border-color: var(--border-strong); }
+  .cs-top-new { background: var(--cs-grad, var(--ember)); color: #fff; border: 0; box-shadow: 0 6px 18px color-mix(in oklab, var(--ember) 28%, transparent); }
+  .cs-top-new:hover { transform: translateY(-1px); }
+  .cs-top-action:active { transform: scale(0.97); }
+  .fab-new, .fab-walkin { display: none !important; }
+}
+/* From 1200 px: the two top-bar buttons show as icons (named on hover), so the menu keeps all its items */
+@media (min-width: 1200px) {
+  .topbar .season { display: none !important; }
+  .nav-btn { padding-left: 11px !important; padding-right: 11px !important; }
+  .cs-top-action { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .cs-top-action svg { width: 17px; height: 17px; }
+}
+@media (pointer: coarse) {
+  .pending-checkbox { position: relative; }
+  .pending-checkbox::after { content: ''; position: absolute; inset: -12px; }
+  .recur-toggle { position: relative; }
+  .recur-toggle::after { content: ''; position: absolute; inset: -12px; }
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  select.select, .form-select, .form-input { min-height: 44px !important; }
+  .pending-checkbox { position: relative; }
+  .pending-checkbox::after { content: ''; position: absolute; inset: -12px; }
+  .recur-toggle { position: relative; }
+  .recur-toggle::after { content: ''; position: absolute; inset: -12px; }
+}
 </style>
 </body>
 </html>
