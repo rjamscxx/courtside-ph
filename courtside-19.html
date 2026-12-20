@@ -7197,8 +7197,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <div class="modal-header">
       <h2 class="modal-title" style="display:flex;align-items:center;gap:10px">
         <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2.2" style="width:17px;height:17px;flex-shrink:0"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        WALK-IN
-        <span style="font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--text-3);letter-spacing:0.1em">QUICK BOOKING</span>
+        Walk-in booking
       </h2>
       <button class="modal-close" onclick="closeWalkIn()" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -7216,7 +7215,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <input type="date" class="form-input" id="wiDateInput" />
         </div>
         <div class="form-field">
-          <span class="form-label">Start Time</span>
+          <span class="form-label">Start time</span>
           <input type="time" class="form-input" id="wiStartInput" step="900" />
         </div>
         <div class="form-field">
@@ -7231,7 +7230,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           </select>
         </div>
         <div class="form-field full">
-          <span class="form-label">Customer Name <span style="font-weight:400;color:var(--text-3)">(optional)</span></span>
+          <span class="form-label">Customer name <span style="font-weight:400;color:var(--text-3)">(optional)</span></span>
           <input type="text" class="form-input" id="wiNameInput" placeholder="e.g. Juan dela Cruz" maxlength="80" autocomplete="name" />
         </div>
         <div class="form-field full">
@@ -7247,13 +7246,13 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     </div>
     <div class="modal-footer">
       <div class="modal-footer-left">
-        <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase">Cash · On Court</span>
+        <span style="font-size:12.5px;color:var(--text-3)">Paid at the counter</span>
       </div>
       <div class="modal-footer-right">
         <button class="btn-secondary" onclick="closeWalkIn()">Cancel</button>
         <button class="btn-save" onclick="saveWalkIn()" style="background:linear-gradient(135deg,#14b8a6 0%,#0d9488 100%);box-shadow:0 4px 16px rgba(20,184,166,0.3)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:13px;height:13px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Create Walk-In
+          Add walk-in
         </button>
       </div>
     </div>
@@ -7313,10 +7312,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <div class="seg" id="typeFilter">
             <button class="seg-btn active" data-type="all">All</button>
             <button class="seg-btn" data-type="game">Games</button>
-            <button class="seg-btn" data-type="practice">Practices</button>
+            <button class="seg-btn" data-type="practice">Rentals</button>
           </div>
           <select class="select" id="courtFilter">
-            <option value="all">All Courts</option>
+            <option value="all">All courts</option>
           </select>
           <button class="btn-ghost no-print" onclick="window.print()" style="padding:9px 14px;font-size:11px;letter-spacing:0.14em" aria-label="Print schedule">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:6px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -7356,7 +7355,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <div class="value" id="monthGames">0</div>
           </div>
           <div class="calendar-stat">
-            <div class="label">Practices</div>
+            <div class="label">Rentals</div>
             <div class="value" id="monthPractices">0</div>
           </div>
         </div>
@@ -7515,17 +7514,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <button class="seg-btn" data-range="7">7 Days</button>
           <button class="seg-btn active" data-range="30">30 Days</button>
           <button class="seg-btn" data-range="90">90 Days</button>
-          <button class="seg-btn" data-range="all">All Time</button>
+          <button class="seg-btn" data-range="all">All time</button>
         </div>
-        <input type="search" class="form-input" id="historySearch" placeholder="Search team, coach, or court" oninput="renderHistory()" autocapitalize="off" autocorrect="off" />
+        <input type="search" class="form-input" id="historySearch" placeholder="Search name, coach or court" oninput="renderHistory()" autocapitalize="off" autocorrect="off" />
         <div class="filter-group">
           <div class="seg" id="historyTypeFilter">
             <button class="seg-btn active" data-type="all">All</button>
             <button class="seg-btn" data-type="game">Games</button>
-            <button class="seg-btn" data-type="practice">Practices</button>
+            <button class="seg-btn" data-type="practice">Rentals</button>
           </div>
           <select class="select" id="historyCourtFilter">
-            <option value="all">All Courts</option>
+            <option value="all">All courts</option>
           </select>
           <button class="btn-ghost no-print" onclick="exportHistoryCSV()" style="padding:9px 14px;font-size:11px;letter-spacing:0.14em" aria-label="Export to CSV" title="Export visible bookings as CSV">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -7567,7 +7566,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-header">
-      <h2 class="modal-title" id="modalTitle">New Booking</h2>
+      <h2 class="modal-title" id="modalTitle">New booking</h2>
       <button class="modal-close" onclick="closeModal()" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -7578,22 +7577,22 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <div class="form-field full">
           <span class="form-label">Type</span>
           <div class="type-toggle" id="typeToggle">
-            <button type="button" class="active" data-val="practice">Practice</button>
+            <button type="button" class="active" data-val="practice">Rental</button>
             <button type="button" data-val="game">Game</button>
           </div>
         </div>
 
         <div class="form-field full" id="titleField">
-          <span class="form-label">Title</span>
-          <input type="text" class="form-input" id="titleInput" placeholder="e.g. Eagles — Shooting Drills" maxlength="80" />
+          <span class="form-label">Booked by</span>
+          <input type="text" class="form-input" id="titleInput" placeholder="Name of the person or group" maxlength="80" autocomplete="off" />
         </div>
 
         <div class="form-field" id="homeField" style="display:none">
-          <span class="form-label">Home Team</span>
+          <span class="form-label">Home team</span>
           <select class="form-select" id="homeSelect"></select>
         </div>
         <div class="form-field" id="awayField" style="display:none">
-          <span class="form-label">Away Team</span>
+          <span class="form-label">Away team</span>
           <select class="form-select" id="awaySelect"></select>
         </div>
 
@@ -7616,7 +7615,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </div>
 
         <div class="form-field full" id="durRow">
-          <span class="form-label">Quick Duration</span>
+          <span class="form-label">Length</span>
           <div class="dur-chips" id="durChips">
             <button type="button" class="dur-chip" data-min="30">30 min</button>
             <button type="button" class="dur-chip" data-min="60">1 hr</button>
@@ -7632,21 +7631,21 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </div>
 
         <div class="form-field full">
-          <span class="form-label">Coach / Staff</span>
-          <input type="text" class="form-input" id="coachInput" placeholder="e.g. Coach Daniels" maxlength="60" />
+          <span class="form-label">Coach or staff <span style="font-weight:400;opacity:.6">(optional)</span></span>
+          <input type="text" class="form-input" id="coachInput" placeholder="Who is running the session" maxlength="60" />
         </div>
 
         <div class="form-field">
-          <span class="form-label">Contact Phone (Optional)</span>
+          <span class="form-label">Phone <span style="font-weight:400;opacity:.6">(optional)</span></span>
           <input type="tel" class="form-input" id="phoneInput" placeholder="09XX XXX XXXX" maxlength="20" autocomplete="tel" inputmode="tel" />
         </div>
         <div class="form-field">
-          <span class="form-label">Contact Email (Optional)</span>
+          <span class="form-label">Email <span style="font-weight:400;opacity:.6">(optional)</span></span>
           <input type="email" class="form-input" id="emailInput" placeholder="" maxlength="80" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" />
         </div>
 
         <div class="form-field full">
-          <span class="form-label">Notes / Special Requests <span style="font-weight:400;opacity:.5;text-transform:none;letter-spacing:0">(optional)</span></span>
+          <span class="form-label">Notes <span style="font-weight:400;opacity:.6">(optional)</span></span>
           <textarea class="form-input" id="notesInput" rows="2" placeholder="Birthday party, racket rental needed, specific court side…" maxlength="200" style="resize:vertical;min-height:56px;font-size:13px;line-height:1.5;padding:10px 12px;font-family:inherit"></textarea>
         </div>
 
@@ -7654,7 +7653,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <div class="recur-header">
             <div>
               <div style="font-family:var(--font-body);font-weight:700;font-size:13px;color:var(--text);">Repeat weekly</div>
-              <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-3);letter-spacing:0.08em;margin-top:2px;">Creates one booking per week on this same day</div>
+              <div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">Creates one booking per week on this same day</div>
             </div>
             <div class="recur-toggle" id="recurToggle" onclick="toggleRecur()"></div>
           </div>
@@ -7711,11 +7710,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <div class="modal-footer">
       <div class="modal-footer-left">
         <button class="btn-danger" id="deleteBtn" style="display:none" onclick="deleteBooking()">Delete</button>
-        <button class="btn-secondary" id="receiptBtn" style="display:none" data-action="print-receipt">Print Receipt</button>
+        <button class="btn-secondary" id="receiptBtn" style="display:none" data-action="print-receipt">Print receipt</button>
       </div>
       <div class="modal-footer-right">
         <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-        <button class="btn-save" id="saveBtn" onclick="saveBooking()">Save Booking</button>
+        <button class="btn-save" id="saveBtn" onclick="saveBooking()">Save booking</button>
       </div>
     </div>
   </div>
@@ -7726,7 +7725,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <div class="lock-card">
     <div class="lock-brand" id="lockBrand">C</div>
     <div class="lock-title" id="lockTitle">COURTSIDE</div>
-    <div class="lock-sub" id="lockSub">Enter Admin PIN</div>
+    <div class="lock-sub" id="lockSub">Enter your PIN</div>
     <div class="pin-input" id="pinDots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -11606,7 +11605,7 @@ function renderCard(b) {
     <div class="schedule-card ${isGame ? 'game' : 'practice'}" onclick="openModal('${esc(b.id)}')">
       <div class="card-top">
         <div class="card-meta">
-          <span class="type ${isGame ? 'game' : ''}">${isGame ? 'Game' : 'Practice'}</span>
+          <span class="type ${isGame ? 'game' : ''}">${isGame ? 'Game' : 'Rental'}</span>
           <span class="sep">·</span>
           <span class="court">${esc((court && court.name) || b.court)}</span>
         </div>
@@ -11660,7 +11659,7 @@ function renderSchedule() {
 
   // Populate court filter (one-time on every render, idempotent)
   const cf = document.getElementById('courtFilter');
-  const opts = ['<option value="all">All Courts</option>'].concat(
+  const opts = ['<option value="all">All courts</option>'].concat(
     COURTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`)
   );
   if (cf.options.length !== opts.length) cf.innerHTML = opts.join('');
@@ -11724,7 +11723,7 @@ function renderHistory() {
   // Populate court filter (idempotent)
   const cf = document.getElementById('historyCourtFilter');
   if (cf) {
-    const opts = ['<option value="all">All Courts</option>'].concat(
+    const opts = ['<option value="all">All courts</option>'].concat(
       COURTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`)
     );
     if (cf.options.length !== opts.length) cf.innerHTML = opts.join('');
@@ -11789,10 +11788,10 @@ function renderHistory() {
     const totalHours = past.reduce((sum, b) => sum + durationHours(b.start, b.end), 0);
     const totalHoursDisplay = totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1);
     const stats = [
-      { label: 'Total Bookings', value: past.length, icon: 'history' },
-      { label: 'Games Played', value: games, icon: 'trophy' },
-      { label: 'Practices Held', value: practices, icon: 'calendar' },
-      { label: 'Hours Logged', value: `${totalHoursDisplay}H`, icon: 'clock' }
+      { label: 'Bookings', value: past.length, icon: 'history' },
+      { label: 'Games', value: games, icon: 'trophy' },
+      { label: 'Rentals', value: practices, icon: 'calendar' },
+      { label: 'Hours played', value: `${totalHoursDisplay}`, icon: 'clock' }
     ];
     const icons = {
       history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>',
@@ -11843,10 +11842,10 @@ function renderHistory() {
     return `
       <div class="history-month">
         <div class="history-month-head">
-          <div class="history-month-label">${esc(monthName.toUpperCase())} ${g.year}</div>
+          <div class="history-month-label">${esc(monthName)} ${g.year}</div>
           <div class="history-month-meta">
-            <span class="accent">${g.items.length}</span> Bookings ·
-            <span class="accent">${hoursDisplay}H</span> Logged
+            <span class="accent">${g.items.length}</span> ${g.items.length === 1 ? 'booking' : 'bookings'} ·
+            <span class="accent">${hoursDisplay}</span> ${Number(hoursDisplay) === 1 ? 'hour' : 'hours'}
           </div>
         </div>
         <div class="history-month-grid">
@@ -11881,21 +11880,20 @@ function renderHistoryCard(b) {
     <div class="schedule-card ${isGame ? 'game' : 'practice'}" onclick="openModal('${esc(b.id)}')">
       <div class="card-top">
         <div class="card-meta">
-          <span class="type ${isGame ? 'game' : ''}">${isGame ? 'Game' : 'Practice'}</span>
+          <span class="type ${isGame ? 'game' : ''}">${isGame ? 'Game' : 'Rental'}</span>
           <span class="sep">·</span>
           <span class="court">${esc((court && court.name) || b.court)}</span>
           <span class="history-date-pill">${esc(dayLabel)}</span>
         </div>
         <div class="card-time">
-          <div class="start">${esc(b.start)}</div>
-          <div class="end">${esc(b.end)}</div>
+          <div class="start">${esc(pbTime(b.start))}</div>
+          <div class="end">to ${esc(pbTime(b.end))}</div>
         </div>
       </div>
       <div class="card-title">${titleHTML}</div>
       <div class="card-info">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(b.start)} – ${esc(b.end)}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc((court && court.loc) || '')}</span>
-        ${b.coach ? `<span class="sep">·</span><span>${esc(b.coach)}</span>` : ''}
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(pbHours(durationHours(b.start, b.end)))}</span>
+        ${b.coach && b.coach !== b.title ? `<span>${esc(b.coach)}</span>` : ''}
         ${renderPaymentChip(b)}
         <button class="rebook-btn" onclick="event.stopPropagation(); quickRebook('${esc(b.id)}')" title="Rebook same court & time">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:10px;height:10px"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.86"/></svg>
@@ -12009,7 +12007,7 @@ function renderDayPanel() {
           <div class="panel-event" onclick="openModal('${esc(b.id)}')">
             <div class="panel-event-top">
               <div class="panel-event-meta">
-                <span class="type ${b.type === 'game' ? 'game' : ''}">${b.type === 'game' ? 'Game' : 'Practice'}</span>
+                <span class="type ${b.type === 'game' ? 'game' : ''}">${b.type === 'game' ? 'Game' : 'Rental'}</span>
                 · ${esc(((courtById(b.court) || {}).name) || ('Court ' + b.court))}
               </div>
               <div class="panel-event-time">
@@ -12287,7 +12285,7 @@ function openModal(bookingId, prefill) {
 
   // Populate selects (idempotent)
   const courtSel = document.getElementById('courtSelect');
-  courtSel.innerHTML = COURTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.loc)}</option>`).join('');
+  courtSel.innerHTML = COURTS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.rate ? ' · ' + esc(pbMoney(c.rate)) + '/hr' : ''}${c.loc ? ' · ' + esc(c.loc) : ''}</option>`).join('');
 
   const homeSel = document.getElementById('homeSelect');
   const awaySel = document.getElementById('awaySelect');
@@ -12298,7 +12296,7 @@ function openModal(bookingId, prefill) {
   if (bookingId) {
     const b = state.bookings.find(x => x.id === bookingId);
     if (!b) { toast('Booking not found', 'error'); return; }
-    title.textContent = 'Edit Booking';
+    title.textContent = 'Edit booking';
     deleteBtn.style.display = 'inline-flex';
     // Receipt button — visible only on existing bookings, ties to the booking id
     const receiptBtn = document.getElementById('receiptBtn');
@@ -12327,7 +12325,7 @@ function openModal(bookingId, prefill) {
     }
   } else {
     const pf = prefill || {};
-    title.textContent = pf.fromDrag ? 'New Booking · Drag' : (pf.fromCustomer ? 'Quick Book' : 'New Booking');
+    title.textContent = pf.fromCustomer ? 'Book again' : 'New booking';
     deleteBtn.style.display = 'none';
     const receiptBtn = document.getElementById('receiptBtn');
     if (receiptBtn) receiptBtn.style.display = 'none';
@@ -12729,7 +12727,7 @@ function renderPvEventList() {
         <div class="pv-event-top">
           <div>
             <div class="pv-event-type ${isGame ? 'game' : ''}">
-              <span>${isGame ? 'Game' : 'Practice'}</span>
+              <span>${isGame ? 'Game' : 'Rental'}</span>
               <span class="sep">·</span>
               <span class="court">${esc((court && court.name) || b.court)}</span>
             </div>
@@ -12856,7 +12854,7 @@ function showLockScreen() {
   updatePinDots();
   document.getElementById('pinError').textContent = '';
   document.getElementById('lockScreen').classList.add('open');
-  document.getElementById('lockSub').textContent = 'Enter Admin PIN';
+  document.getElementById('lockSub').textContent = 'Enter your PIN';
   document.getElementById('resetPinLink').style.display = 'block';
 }
 function hideLockScreen() {
@@ -14358,7 +14356,7 @@ function renderRevenue() {
     <div class="revenue-card">
       <div class="label">Hours Booked</div>
       <div class="value">${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)}<span class="currency">H</span></div>
-      <div class="delta">${games} games · ${practices} practices</div>
+      <div class="delta">${games} games · ${practices} rentals</div>
     </div>
     <div class="revenue-card">
       <div class="label">Avg ${esc(cur)}/Hour</div>
@@ -14392,12 +14390,12 @@ function renderRevenue() {
   const total = periodBookings.length || 1;
   document.getElementById('revenueByType').innerHTML = `
     <div class="bar-row">
-      <div class="name">GAMES</div>
+      <div class="name">Games</div>
       <div class="bar-track"><div class="bar-fill" style="width:${(games / total) * 100}%"></div></div>
       <div class="amount">${games}</div>
     </div>
     <div class="bar-row">
-      <div class="name">PRACTICES</div>
+      <div class="name">Rentals</div>
       <div class="bar-track"><div class="bar-fill" style="width:${(practices / total) * 100}%;background:var(--surface-3)"></div></div>
       <div class="amount">${practices}</div>
     </div>
@@ -16704,7 +16702,7 @@ function openWalkIn(prefillCourt, prefillDate) {
 
   const courtSel = document.getElementById('wiCourtSelect');
   if (courtSel) {
-    courtSel.innerHTML = (COURTS || []).map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.loc)}</option>`).join('');
+    courtSel.innerHTML = (COURTS || []).map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.rate ? ' · ' + esc(pbMoney(c.rate)) + '/hr' : ''}${c.loc ? ' · ' + esc(c.loc) : ''}</option>`).join('');
     if (prefillCourt) courtSel.value = prefillCourt;
   }
 
@@ -23981,6 +23979,62 @@ body:not(.cs-public) .btn-ghost:hover { border-color: var(--border-strong) !impo
 }
 .fab-walkin { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 13.5px !important; font-weight: 600 !important; }
 .courts-desc { font-size: 15px !important; color: var(--text-2) !important; max-width: 560px; }
+</style>
+<style id="r6-ui">
+/* ============================================================
+   ROUND 6: booking forms, walk-in, History
+   ============================================================ */
+:where(#walkinOverlay, #walkinOverlay *:not(svg):not(path), #lockScreen, #lockScreen *:not(svg):not(path)) {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+.modal { border-radius: 20px !important; border-color: var(--border-soft) !important; box-shadow: 0 24px 70px rgba(20,16,10,0.18) !important; }
+.modal-header { padding-bottom: 16px !important; }
+.modal-title { font-size: 19px !important; }
+.modal-footer { gap: 10px; }
+.btn-save, .btn-secondary, .btn-danger {
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 600 !important;
+  border-radius: 11px !important; padding: 11px 18px !important;
+}
+.btn-save { background: var(--cs-grad) !important; box-shadow: var(--cs-shadow-btn) !important; border: none !important; color: #fff !important; }
+#walkinOverlay .btn-save { background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 50%, #0f766e 100%) !important; box-shadow: 0 6px 18px rgba(20,184,166,0.28) !important; }
+.btn-secondary { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text-2) !important; }
+.btn-danger { background: transparent !important; border: 1px solid color-mix(in oklab, #dc2626 35%, transparent) !important; color: #b42318 !important; }
+.type-toggle { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 12px; padding: 4px; gap: 4px !important; }
+.type-toggle button {
+  border: none !important; border-radius: 9px !important; background: transparent !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important;
+  color: var(--text-3) !important; padding: 9px 12px !important; min-height: 0 !important;
+}
+.type-toggle button.active { background: var(--surface) !important; color: var(--text) !important; box-shadow: 0 1px 3px rgba(20,16,10,0.12) !important; }
+.dur-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dur-chip {
+  min-height: 0 !important; min-width: 0 !important; height: 34px !important; aspect-ratio: auto !important;
+  padding: 0 14px !important; border-radius: 999px !important;
+  font-family: var(--font-body) !important; font-size: 13px !important; letter-spacing: 0 !important; font-weight: 600;
+  background: var(--surface) !important; border: 1px solid var(--border) !important;
+}
+.dur-chip.active { background: color-mix(in oklab, var(--ember) 12%, var(--surface)) !important; border-color: var(--ember) !important; color: var(--ember-3, var(--ember)) !important; }
+.recur-block { border-radius: 14px !important; border-color: var(--border-soft) !important; }
+/* History */
+.history-month-label { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.015em !important; font-size: 20px !important; font-weight: 700 !important; }
+.history-month-meta { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; color: var(--text-3) !important; }
+.history-date-pill { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 12px !important; border-radius: 999px !important; padding: 2px 8px !important; }
+.rebook-btn {
+  min-height: 0 !important; height: 28px; padding: 0 10px !important; border-radius: 999px !important;
+  font-family: var(--font-body) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 600 !important;
+}
+#view-history .stat-label { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 500; color: var(--text-3); }
+/* Lock screen */
+.lock-title { font-family: var(--font-body) !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+@media (max-width: 720px) {
+  /* Pairs (court + date, start + end) side by side to save scrolling */
+  #modalOverlay .form-grid, #walkinOverlay .form-grid { grid-template-columns: 1fr 1fr !important; gap: 12px 10px !important; }
+  #modalOverlay .form-field.full, #walkinOverlay .form-field.full, #modalOverlay .recur-block { grid-column: 1 / -1 !important; }
+  #modalOverlay .form-field:has(#courtSelect), #modalOverlay .form-field:has(#dateInput) { grid-column: 1 / -1 !important; }
+}
 </style>
 </body>
 </html>
