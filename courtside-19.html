@@ -7301,7 +7301,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="date-nav-label">
-            <div class="small">This Week</div>
+            <div class="small">This week</div>
             <div class="big" id="weekRange">—</div>
           </div>
           <button class="date-nav-btn" onclick="navWeek(1)" aria-label="Next week">
@@ -7431,7 +7431,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </div>
         <button class="btn-ghost no-print" onclick="window.print()" style="padding:10px 16px;font-size:11px" aria-label="Print earnings report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:6px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          Print Report
+          Print report
         </button>
       </div>
     </div>
@@ -7440,28 +7440,28 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
     <div class="revenue-grid">
       <div class="revenue-panel revenue-trend-panel" style="grid-column:1/-1">
-        <div class="revenue-panel-title">Daily Revenue <span class="meta">Last 7 Days</span></div>
+        <div class="revenue-panel-title">Daily revenue <span class="meta">Last 7 days</span></div>
         <div id="revenueTrendChart"></div>
       </div>
       <div class="revenue-panel">
-        <div class="revenue-panel-title">Revenue by Court <span class="meta" id="revenuePeriodLabel">This Week</span></div>
+        <div class="revenue-panel-title">Revenue by court <span class="meta" id="revenuePeriodLabel">This week</span></div>
         <div id="revenueByCourt"></div>
       </div>
       <div class="revenue-panel">
-        <div class="revenue-panel-title">Bookings by Type <span class="meta">Volume</span></div>
+        <div class="revenue-panel-title">Games and rentals <span class="meta">Bookings</span></div>
         <div id="revenueByType"></div>
       </div>
       <!-- ── Revenue Analytics: new panels ── -->
       <div class="revenue-panel" style="grid-column:1/-1">
-        <div class="revenue-panel-title">Monthly Revenue <span class="meta">Last 6 Months</span></div>
+        <div class="revenue-panel-title">Monthly revenue <span class="meta">Last 6 months</span></div>
         <div id="raMonthlyChart"></div>
       </div>
       <div class="revenue-panel">
-        <div class="revenue-panel-title">Top Customers <span class="meta">By Revenue</span></div>
+        <div class="revenue-panel-title">Top customers <span class="meta">By spend</span></div>
         <div id="raTopCustomers"></div>
       </div>
       <div class="revenue-panel">
-        <div class="revenue-panel-title">Court Utilization <span class="meta" id="raUtilLabel">This Period</span></div>
+        <div class="revenue-panel-title">How full each court is <span class="meta" id="raUtilLabel">This period</span></div>
         <div id="raCourtUtil"></div>
       </div>
     </div>
@@ -7840,7 +7840,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="settings-tab active" data-tab="brand" role="tab" aria-selected="true"><span class="tab-icon"></span>Brand</button>
         <button class="settings-tab" data-tab="account" role="tab" aria-selected="false"><span class="tab-icon"></span>Account &amp; Billing</button>
         <button class="settings-tab" data-tab="appearance" role="tab" aria-selected="false"><span class="tab-icon"></span>Appearance</button>
-        <button class="settings-tab" data-tab="teams" role="tab" aria-selected="false"><span class="tab-icon"></span>Teams</button>
+        <button class="settings-tab" data-tab="teams" role="tab" aria-selected="false"><span class="tab-icon"></span>Teams for games</button>
         <button class="settings-tab" data-tab="courts" role="tab" aria-selected="false"><span class="tab-icon"></span>Courts &amp; Rates</button>
         <button class="settings-tab" data-tab="hours" role="tab" aria-selected="false"><span class="tab-icon"></span>Hours</button>
         <button class="settings-tab" data-tab="payment" role="tab" aria-selected="false"><span class="tab-icon"></span>Payment</button>
@@ -7952,9 +7952,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <div id="teamsEditor"></div>
         <button class="settings-add" onclick="addTeam()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add Team
+          Add team
         </button>
-        <div class="settings-help">Teams appear in game bookings (home/away) and as colored pips. Deleting a team won't remove existing bookings — they'll show as "Unknown" until reassigned.</div>
+        <div class="settings-help">Only needed if you host league or tournament games: a game booking picks a home and an away team. Regular court rentals don't use teams. Deleting a team keeps its bookings; they show as "TBD" until you pick another team.</div>
       </div>
 
       <div class="settings-section" data-tab="courts">
@@ -9065,7 +9065,54 @@ function subscriptionStatus() {
   return { active, plan: sub.plan, expiresAt, status: sub.status };
 }
 function hasFullAccess() {
+  // Signed in to the cloud: the server's answer (from the last 7 days) wins
+  // over anything stored on this device.
+  const srv = getAccount().server;
+  const cloudOn = typeof window.csSync !== 'undefined' && csSync.isOn && csSync.isOn();
+  if (cloudOn && srv && srv.checkedAt && Date.now() - srv.checkedAt < 7 * 86400000) {
+    if (srv.status === 'expired') return false;
+    if (srv.status === 'active' && (!srv.planEndsAt || srv.planEndsAt > Date.now())) return true;
+  }
   return subscriptionStatus().active || trialStatus().active;
+}
+// Apply the server's my_access() answer to this device's account record.
+// The trial clock, plan and payment review all come from the server.
+function applyServerAccess(j) {
+  if (!j || !j.status) return;
+  const acc = getAccount();
+  const t = v => (v ? new Date(v).getTime() : 0);
+  const prev = acc.subscription;
+  const wasActive = !!(prev && prev.status === 'active');
+  acc.server = {
+    status: String(j.status), checkedAt: Date.now(),
+    trialEndsAt: t(j.trial_ends_at), planEndsAt: t(j.plan_ends_at), claimUntil: t(j.claim_until)
+  };
+  if (j.trial_started_at) {
+    acc.trial = Object.assign({}, acc.trial || {}, {
+      startedAt: t(j.trial_started_at),
+      days: Number(j.trial_days) || TRIAL_DAYS,
+      source: (acc.trial && acc.trial.source) || 'signup'
+    });
+  }
+  if (j.status === 'active' && j.plan && typeof PLANS !== 'undefined' && PLANS[j.plan]) {
+    acc.subscription = { plan: j.plan, status: 'active', startedAt: t(j.plan_started_at) || Date.now(), expiresAt: t(j.plan_ends_at), source: 'cloud' };
+  } else if (j.status === 'review') {
+    acc.subscription = {
+      plan: j.claim_plan || (prev && prev.plan) || 'monthly', status: 'pending',
+      ref: prev && prev.ref, claimedAt: (prev && prev.claimedAt) || Date.now(),
+      provisionalUntil: t(j.claim_until)
+    };
+  } else if (prev && (prev.status === 'active' || prev.status === 'pending')) {
+    acc.subscription = null;   // no paid plan or open review on the server
+  }
+  setAccount(acc);
+  const nowActive = !!(acc.subscription && acc.subscription.status === 'active');
+  if (nowActive && !wasActive && typeof toast === 'function' && typeof PLANS !== 'undefined' && PLANS[j.plan]) {
+    toast('Your ' + (PLANS[j.plan].label || j.plan) + ' plan is active. Salamat!', 'success');
+  }
+  try { if (hasFullAccess()) { if (typeof hidePaywall === 'function') hidePaywall(); } } catch (_) {}
+  try { if (typeof gateCheck === 'function') gateCheck(); } catch (_) {}
+  try { if (typeof renderTrialChip === 'function') renderTrialChip(); } catch (_) {}
 }
 function startTrial(opts) {
   const acc = getAccount();
@@ -9430,6 +9477,7 @@ function submitQrPayment() {
   err.textContent = '';
   if (!__qrPayPlan || !PLANS[__qrPayPlan]) { err.textContent = 'Pick a plan first.'; return; }
   if (ref.length < 4) { err.textContent = 'Enter the reference number from your payment receipt.'; return; }
+  if (!/^[A-Za-z0-9 #._-]{4,64}$/.test(ref)) { err.textContent = 'Use only letters, numbers and spaces for the reference number.'; return; }
 
   const acc = getAccount();
   // Early renewal must never cost paid days: the provisional window extends
@@ -9445,6 +9493,9 @@ function submitQrPayment() {
   setAccount(acc);
   audit('account.subscription.claim', { plan: __qrPayPlan, ref });
   try { csPaymentBeacon(acc); } catch (_) {}
+  // Signed in to the cloud: report the claim to the server, which opens the
+  // 3-day review window. Offline devices keep the local window until they sync.
+  try { if (typeof window.csSync !== 'undefined' && csSync.isOn()) csSync.claimPayment(__qrPayPlan, ref); } catch (_) {}
 
   closeQrPay();
   closePricing();
@@ -9670,7 +9721,7 @@ function renderAccountPanel() {
   } else if (tr.active) {
     const lbl = tr.daysLeft === 1 ? `${tr.hoursLeft} hours left` : `${tr.daysLeft} days left`;
     statusHtml = `
-      <div class="mode-chip" data-mode="demo" style="margin-bottom:8px">TRIAL · ${esc(lbl.toUpperCase())}</div>
+      <div class="mode-chip" data-mode="demo" style="margin-bottom:8px">Free trial · ${esc(lbl)}</div>
       <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-3);letter-spacing:0.06em">
         Free trial ends ${esc(new Date(acc.trial.startedAt + (acc.trial.days || 7) * 86400000).toLocaleDateString())}
       </div>
@@ -9751,18 +9802,18 @@ function renderTrialChip() {
   if (!slot) return;
   const sub = subscriptionStatus();
   if (sub.active && sub.reviewing) {
-    slot.innerHTML = `<button class="trial-chip" data-action="open-account" title="We're verifying your payment — full access continues meanwhile"><span class="dot"></span>VERIFYING PAYMENT</button>`;
+    slot.innerHTML = `<button class="trial-chip" data-action="open-account" title="We're verifying your payment — full access continues meanwhile"><span class="dot"></span>Checking your payment</button>`;
     return;
   }
   if (sub.active) {
-    const planLabel = PLANS[sub.plan] ? PLANS[sub.plan].label.toUpperCase() : 'PRO';
+    const planLabel = PLANS[sub.plan] ? PLANS[sub.plan].label + ' plan' : 'Pro';
     slot.innerHTML = `<button class="trial-chip pro" data-action="open-account" title="Active subscription"><span class="dot"></span>${esc(planLabel)}</button>`;
     return;
   }
   const tr = trialStatus();
-  if (!tr.used || !tr.active) {
+  if (!tr.used || !tr.active || !hasFullAccess()) {
     if (isAuthed()) {
-      slot.innerHTML = `<button class="trial-chip" data-action="open-pricing" title="Subscribe to continue"><span class="dot"></span>SUBSCRIBE</button>`;
+      slot.innerHTML = `<button class="trial-chip" data-action="open-pricing" title="Subscribe to continue"><span class="dot"></span>Subscribe</button>`;
     } else {
       slot.innerHTML = '';
     }
@@ -9770,7 +9821,7 @@ function renderTrialChip() {
   }
   const urgent = tr.daysLeft <= 2;
   const label = tr.daysLeft === 1 ? `Trial · ${tr.hoursLeft}h left` : `Trial · ${tr.daysLeft} days left`;
-  slot.innerHTML = `<button class="trial-chip ${urgent ? 'urgent' : ''}" data-action="open-pricing" title="Click to subscribe"><span class="dot"></span>${esc(label.toUpperCase())}</button>`;
+  slot.innerHTML = `<button class="trial-chip ${urgent ? 'urgent' : ''}" data-action="open-pricing" title="Click to subscribe"><span class="dot"></span>${esc(label)}</button>`;
 }
 // Tick the chip every minute so day countdown stays fresh
 if (typeof window !== 'undefined' && !window.__trialTickerStarted) {
@@ -10834,7 +10885,7 @@ function printReceipt(idOrPending) {
     <div class="row"><span class="l">Date</span><span class="r">${esc(fmtDateLong(b.date))}</span></div>
     <div class="row"><span class="l">Time</span><span class="r">${esc(b.start)} – ${esc(b.end)} (${hours}h)</span></div>
     <div class="row"><span class="l">Court</span><span class="r">${esc((court && court.name) || b.court || '')}</span></div>
-    <div class="row"><span class="l">Type</span><span class="r">${esc((b.type || '').toUpperCase())}</span></div>
+    <div class="row"><span class="l">Type</span><span class="r">${b.type === 'game' ? 'Game' : 'Court rental'}</span></div>
     <div class="row"><span class="l">${b.type === 'game' ? 'Match' : 'Title'}</span><span class="r">${esc(title)}</span></div>
     ${b.coach ? `<div class="row"><span class="l">Coach</span><span class="r">${esc(b.coach)}</span></div>` : ''}
     ${b.notes ? `<div class="row"><span class="l">Notes</span><span class="r" style="font-style:italic;color:#c8bfb1">${esc(b.notes)}</span></div>` : ''}
@@ -11522,7 +11573,7 @@ function renderOverview() {
 
   const grid = document.getElementById('overviewGrid');
   if (upcoming.length === 0) {
-    grid.innerHTML = renderEmpty('No upcoming bookings', 'Schedule your first reservation to see it appear here.');
+    grid.innerHTML = renderEmpty('No bookings coming up', 'Add one yourself, or share your booking link so customers can book online.');
   } else {
     grid.innerHTML = upcoming.map(b => renderCard(b)).join('');
   }
@@ -11632,10 +11683,13 @@ function renderEmpty(title, desc, ctaLabel) {
       <div class="empty-icon"><svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="8"><rect x="6" y="6" width="188" height="108" rx="8" opacity="0.9"/><line x1="100" y1="6" x2="100" y2="114" stroke-width="5" opacity="0.6"/><circle cx="100" cy="60" r="20" stroke-width="5" opacity="0.6"/><rect x="6" y="32" width="44" height="56" stroke-width="5" opacity="0.6"/><rect x="150" y="32" width="44" height="56" stroke-width="5" opacity="0.6"/><circle cx="100" cy="60" r="5" fill="currentColor" opacity="0.8"/></svg></div>
       <div class="empty-title">${esc(title)}</div>
       <div class="empty-desc">${esc(desc)}</div>
-      <button class="btn-primary" onclick="openModal()">
-        New Booking
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
+      <div class="empty-actions">
+        <button class="btn-primary" onclick="openModal()">
+          ${esc(ctaLabel || 'New booking')}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn-ghost admin-only" onclick="shareBookingLink()">Share booking link</button>
+      </div>
     </div>
   `;
 }
@@ -11688,7 +11742,7 @@ function renderSchedule() {
   const populated = dates.filter(d => byDate[d] && byDate[d].length > 0);
 
   if (populated.length === 0) {
-    list.innerHTML = renderEmpty('Nothing booked this week', 'Adjust your filters or schedule a new reservation.');
+    list.innerHTML = renderEmpty('Nothing booked this week', 'Try another week or filter, add a booking, or share your booking link.');
     return;
   }
 
@@ -11818,8 +11872,8 @@ function renderHistory() {
     listEl.innerHTML = `
       <div class="empty">
         <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg></div>
-        <div class="empty-title">No past bookings</div>
-        <div class="empty-desc">Adjust your filters or check back after a few games have wrapped.</div>
+        <div class="empty-title">No past bookings yet</div>
+        <div class="empty-desc">Bookings land here once their time has passed. Try a longer date range or clear the search.</div>
       </div>
     `;
     return;
@@ -12138,8 +12192,11 @@ function renderCourts() {
   }).join('');
 
   // Team legend pips
+  // Team colors only matter when the day has games (home vs away).
   const teamLegend = document.getElementById('teamLegend');
-  teamLegend.innerHTML = TEAMS.map(t =>
+  const dayHasGames = dayBookings.some(b => b.type === 'game');
+  teamLegend.style.display = dayHasGames ? '' : 'none';
+  teamLegend.innerHTML = !dayHasGames ? '' : TEAMS.map(t =>
     `<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;"><span class="legend-pip" style="background:${esc(t.color)}"></span>${esc(t.name)}</span>`
   ).join('');
 
@@ -13628,7 +13685,7 @@ function setRevenuePeriod(period) {
   document.querySelectorAll('#revenuePeriod button').forEach(b =>
     b.classList.toggle('active', b.dataset.period === period));
   document.getElementById('revenuePeriodLabel').textContent =
-    period === 'week' ? 'This Week' : period === 'month' ? 'This Month' : 'All Time';
+    period === 'week' ? 'This week' : period === 'month' ? 'This month' : 'All time';
   renderRevenue();
 }
 
@@ -14220,7 +14277,7 @@ function renderCustomers() {
       <div class="empty">
         <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
         <div class="empty-title">No customers yet</div>
-        <div class="empty-desc">Customer profiles will appear here automatically as bookings are created with phone numbers.</div>
+        <div class="empty-desc">Every person who books shows up here with their visits, hours and spend. Add a phone number to a booking to call or text them from here.</div>
       </div>
     `;
     return;
@@ -14238,7 +14295,7 @@ function renderCustomers() {
           <div style="flex:1;min-width:0">
             <div class="customer-name">${esc(c.name || 'Unknown')}</div>
             <div class="customer-contact">
-              ${c.phone ? esc(c.phone) : '<em style="color:var(--text-faint)">no phone</em>'}${c.email ? '<br/>' + esc(c.email) : ''}
+              ${c.phone || c.email ? [c.phone, c.email].filter(Boolean).map(esc).join('<br/>') : '<span class="cust-no-contact">No phone or email yet</span>'}
             </div>
           </div>
         </div>
@@ -14259,10 +14316,10 @@ function renderCustomers() {
         <div class="customer-actions">
           ${phoneHref
             ? `<a href="${esc(phoneHref)}" class="primary" aria-label="Call ${esc(c.name || '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>`
-            : `<button class="disabled" disabled aria-label="No phone on file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</button>`}
+            : ''}
           ${viberHref
             ? `<a href="${esc(viberHref)}" class="primary" target="_blank" rel="noopener" aria-label="Message ${esc(c.name || '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Message</a>`
-            : `<button class="disabled" disabled aria-label="No phone on file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Message</button>`}
+            : ''}
           <button onclick="quickBookCustomer('${esc(c.key)}')" aria-label="Book for ${esc(c.name || '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Book</button>
           <button class="cust-notes-btn" onclick="openCustomerNotes('${esc(c.key)}')" aria-label="Notes for ${esc(c.name || '')}">${(()=>{const _n=getCustNote(c.key);return(_n.note||_n.tags.length)?'<span class="notes-dot"></span>':''})()}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Notes</button>
         </div>
@@ -14279,7 +14336,7 @@ function buildViberLink(phone, customer) {
   const cleaned = phone.replace(/[^\d+]/g, '');
   const e164 = cleaned.startsWith('+') ? cleaned : (cleaned.startsWith('0') ? '+63' + cleaned.slice(1) : '+' + cleaned);
   // Use sms: with body as a fallback that works on all phones
-  const msg = `Hi ${customer.name}, this is ${c.brandName || 'COURTSIDE'}${c.venueName ? ' (' + c.venueName + ')' : ''}. Just confirming your booking.`;
+  const msg = `Hi ${customer.name}, this is ${c.venueName || c.brandName || 'the court'}. Just confirming your booking.`;
   return `sms:${e164}?body=${encodeURIComponent(msg)}`;
 }
 
@@ -14313,7 +14370,7 @@ function renderRevenue() {
       const c = state.config || {};
       const venue = (c.venueName || c.brandName || 'COURTSIDE').toUpperCase();
       const period = (revenuePeriod || 'week').toString();
-      const periodLabel = ({ week: 'THIS WEEK', month: 'THIS MONTH', all: 'ALL TIME' })[period] || period.toUpperCase();
+      const periodLabel = ({ week: 'This week', month: 'This month', all: 'All time' })[period] || period;
       const printedAt = new Date().toLocaleString();
       ph.setAttribute('data-print-meta', `${venue}  ·  ${periodLabel}  ·  PRINTED ${printedAt}`);
     }
@@ -14354,19 +14411,19 @@ function renderRevenue() {
       </div>
     </div>
     <div class="revenue-card">
-      <div class="label">Hours Booked</div>
-      <div class="value">${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)}<span class="currency">H</span></div>
+      <div class="label">Hours booked</div>
+      <div class="value">${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)}<span class="currency"> hrs</span></div>
       <div class="delta">${games} games · ${practices} rentals</div>
     </div>
     <div class="revenue-card">
-      <div class="label">Avg ${esc(cur)}/Hour</div>
+      <div class="label">Average per hour</div>
       <div class="value"><span class="currency-sym">${esc(cur)}</span>${fmt(avgRate)}</div>
       <div class="delta">across all courts</div>
     </div>
     <div class="revenue-card">
-      <div class="label">Active Courts</div>
-      <div class="value">${new Set(periodBookings.map(b => b.court)).size}<span class="currency">of ${state.courts.length}</span></div>
-      <div class="delta">utilized this period</div>
+      <div class="label">Courts used</div>
+      <div class="value">${new Set(periodBookings.map(b => b.court)).size}<span class="currency"> of ${state.courts.length}</span></div>
+      <div class="delta">in this period</div>
     </div>
   `;
 
@@ -14380,7 +14437,7 @@ function renderRevenue() {
   const maxRev = Math.max(...courtRev.map(c => c.rev), 1);
   document.getElementById('revenueByCourt').innerHTML = courtRev.map(c => `
     <div class="bar-row">
-      <div class="name">${esc(c.name.toUpperCase())}</div>
+      <div class="name">${esc(c.name)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${(c.rev / maxRev) * 100}%"></div></div>
       <div class="amount">${esc(cur)}${fmt(c.rev)}</div>
     </div>
@@ -15099,6 +15156,8 @@ function submitPublicBooking() {
         // Remember the taken hours so they show as booked right away.
         ranges.forEach(rg => REMOTE_BOOKED_SLOTS.push({ court: publicBookingState.court, date: publicBookingState.date, start: rg.start, end: rg.end }));
         advancePublicStep('select');
+      } else if (msg.indexOf('venue_unavailable') >= 0) {
+        toast("This venue isn't taking online bookings right now. Please contact them directly.", 'error');
       } else if (msg.indexOf('rate_limited') >= 0) {
         toast('Too many requests in a short time. Please try again in a little while, or message the venue.', 'error');
       } else if (/^invalid_|unknown_court|unknown_venue/.test(msg)) {
@@ -18818,7 +18877,7 @@ function showCourtQR(courtId) {
   if (!court) return;
   _courtQRTarget = courtId;
 
-  document.getElementById('courtQRTitle').textContent = court.name.toUpperCase();
+  document.getElementById('courtQRTitle').textContent = court.name;
 
   const base = location.href.split('?')[0];
   const url = `${base}?book=1&court=${encodeURIComponent(courtId)}`;
@@ -18890,7 +18949,7 @@ function openWaitlist(courtId) {
   const court = (state.courts || []).find(c => c.id === courtId);
   const courtName = court ? court.name : courtId;
 
-  document.getElementById('waitlistTitle').textContent = courtName.toUpperCase() + ' · WAITLIST';
+  document.getElementById('waitlistTitle').textContent = courtName + ' · Waitlist';
   document.getElementById('waitlistSub').textContent =
     formatShortDate(state.dayAnchor) + ' · ' + (state.dayAnchor === todayISO() ? 'Today' : '');
 
@@ -19241,7 +19300,7 @@ function _renderRevenueTrend() {
       return s + (typeof durationHours === 'function' ? durationHours(b.start, b.end) : 0) * ((c && c.rate) || 0);
     }, 0);
     let label;
-    try { label = new Date(date + 'T00:00').toLocaleDateString('en-PH', { weekday: 'short' }).slice(0, 3).toUpperCase(); }
+    try { label = new Date(date + 'T00:00').toLocaleDateString('en-PH', { weekday: 'short' }).slice(0, 3); }
     catch { label = date.slice(5); }
     days.push({ date, rev, isToday: date === today, label });
   }
@@ -19491,7 +19550,7 @@ function _getCustomerTier(c) {
 }
 
 function _tierLabel(t) {
-  return t === 'vip' ? '★ VIP' : t === 'silver' ? 'REGULAR' : 'NEW';
+  return t === 'vip' ? '★ VIP' : t === 'silver' ? 'Regular' : 'New';
 }
 
 (function patchRenderCustomers() {
@@ -20752,7 +20811,7 @@ function _injectReceiptButton() {
       panel.id = 'peakHoursPanel';
       panel.style.gridColumn = '1/-1';
       panel.innerHTML = `
-        <div class="revenue-panel-title">Peak Hours <span class="meta">Booking density by day &amp; hour</span></div>
+        <div class="revenue-panel-title">Busiest hours <span class="meta">By day and hour</span></div>
         <div class="heatmap-scroll"><div class="heatmap" id="peakHeatmap"></div></div>
         <div class="hm-legend">
           <span>Quiet</span>
@@ -21509,7 +21568,7 @@ window.csSync = (function () {
     return pull(true).then(function (pulled) {
       if (!pulled) return pushNow();   // cloud empty → seed it with this device's data
       return pulled;
-    }).then(function (r) { return syncPlanFromCloud().then(function () { return r; }); });
+    }).then(function (r) { return syncAccessFromCloud().then(function () { return r; }); });
   }
 
   // --- push (debounced) ---
@@ -21520,6 +21579,7 @@ window.csSync = (function () {
   }
   function pushNow() {
     if (!session || busy || typeof state === 'undefined') return Promise.resolve();
+    if (accessBlocked) { setBadge('Plan ended', 'var(--red)'); return Promise.resolve(); }
     busy = true;
     return api('/rest/v1/rpc/push_state', {
       method: 'POST',
@@ -21566,6 +21626,11 @@ window.csSync = (function () {
             })
           }).catch(function () {});
         }
+      } else if (/access_expired/.test(res.body)) {
+        // The server stopped saving: the trial or plan has ended.
+        accessBlocked = true;
+        setBadge('Plan ended', 'var(--red)');
+        return syncAccessFromCloud();
       } else if (/stale_rev/.test(res.body)) {
         // someone else wrote first — pull their state, then the next save pushes
         return pull(true);
@@ -21642,6 +21707,38 @@ window.csSync = (function () {
     }).catch(function () { return false; });
   }
 
+  // --- access from the server (trial, plan, payment review) ---
+  // The server's my_access() is the source of truth once the venue is signed
+  // in to the cloud. Falls back to reading venue_accounts directly if the
+  // database hasn't been upgraded yet (migration 0010 not run).
+  var accessBlocked = false;
+  function syncAccessFromCloud() {
+    if (!session) return Promise.resolve(false);
+    return api('/rest/v1/rpc/my_access', { method: 'POST', body: '{}' })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        return r.ok ? r.json() : undefined;
+      })
+      .then(function (j) {
+        if (j === null) return syncPlanFromCloud();
+        if (!j || !j.status) return false;
+        accessBlocked = (j.status === 'expired');
+        if (typeof applyServerAccess === 'function') applyServerAccess(j);
+        return true;
+      }).catch(function () { return false; });
+  }
+  function claimPaymentInCloud(plan, ref) {
+    if (!session) return Promise.resolve(false);
+    return api('/rest/v1/rpc/claim_payment', { method: 'POST', body: JSON.stringify({ p_plan: plan, p_ref: ref }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.status) return false;
+        accessBlocked = (j.status === 'expired');
+        if (typeof applyServerAccess === 'function') applyServerAccess(j);
+        return true;
+      }).catch(function () { return false; });
+  }
+
   // --- plan activation from the cloud ---
   // The owner verifies a QR payment and sets plan/plan_started_at on the
   // venue's venue_accounts row (RLS + trigger guard: only app owners can).
@@ -21696,10 +21793,10 @@ window.csSync = (function () {
     renderPanel();
     if (session) {
       // verify token still valid and pull latest on load
-      pull(false).then(syncPlanFromCloud);
+      pull(false).then(syncAccessFromCloud);
       // pull again when the tab regains focus / comes online
-      window.addEventListener('focus', function () { pull(false).then(syncPlanFromCloud); });
-      window.addEventListener('online', function () { pull(false).then(pushNow).then(syncPlanFromCloud); });
+      window.addEventListener('focus', function () { pull(false).then(syncAccessFromCloud); });
+      window.addEventListener('online', function () { pull(false).then(pushNow).then(syncAccessFromCloud); });
       // poll for remote pending bookings every 2 minutes so admin sees online requests promptly
       setInterval(function () { if (session) pullRemotePending(); }, 2 * 60 * 1000);
     }
@@ -21714,7 +21811,9 @@ window.csSync = (function () {
     signupWith: function (email, pass, meta) { return authWith('signup', email, pass, meta); },
     signinWith: function (email, pass) { return authWith('signin', email, pass); },
     firstSync: firstSync,
-    syncPlan: syncPlanFromCloud,
+    syncPlan: syncAccessFromCloud,
+    syncAccess: syncAccessFromCloud,
+    claimPayment: claimPaymentInCloud,
     signout: signout,
     isOn: function () { return !!session; },
     pushNow: function () { pushNow().then(function () { toast('Synced to cloud', 'success'); }); },
@@ -22847,7 +22946,7 @@ function _raMonthly() {
       return s + (typeof durationHours === 'function' ? durationHours(b.start, b.end) : 0) * ((c && c.rate) || 0);
     }, 0);
     let label;
-    try { label = new Date(y, m - 1, 1).toLocaleDateString('en-PH', { month: 'short' }).slice(0, 3).toUpperCase(); }
+    try { label = new Date(y, m - 1, 1).toLocaleDateString('en-PH', { month: 'short' }).slice(0, 3); }
     catch (_) { label = key.slice(5); }
     months.push({ key, rev, label, isCurrent: key === today.slice(0, 7) });
   }
@@ -22950,7 +23049,7 @@ function _raCourtUtil() {
   const el = document.getElementById('raCourtUtil');
   const lbl = document.getElementById('raUtilLabel');
   if (!el) return;
-  const periodLabel = ({ week: 'This Week', month: 'This Month', all: 'All Time' })[revenuePeriod] || 'This Period';
+  const periodLabel = ({ week: 'This week', month: 'This month', all: 'All time' })[revenuePeriod] || 'This period';
   if (lbl) lbl.textContent = periodLabel;
 
   const bookings = typeof bookingsForRevenuePeriod === 'function' ? bookingsForRevenuePeriod() : [];
@@ -24035,6 +24134,22 @@ body:not(.cs-public) .btn-ghost:hover { border-color: var(--border-strong) !impo
   #modalOverlay .form-field.full, #walkinOverlay .form-field.full, #modalOverlay .recur-block { grid-column: 1 / -1 !important; }
   #modalOverlay .form-field:has(#courtSelect), #modalOverlay .form-field:has(#dateInput) { grid-column: 1 / -1 !important; }
 }
+</style>
+<style id="r7-ui">
+/* ROUND 7: customers, empty screens, trial chip */
+.cust-no-contact { color: var(--text-3); font-size: 12.5px; }
+.customer-actions { display: flex !important; flex-wrap: wrap; gap: 6px !important; }
+.customer-actions > * { flex: 1 1 0; min-width: 0; justify-content: center; border-radius: 10px !important;
+  font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 600 !important; }
+.customer-actions .primary { background: color-mix(in oklab, var(--ember) 10%, var(--surface)) !important; color: var(--text) !important; border-color: color-mix(in oklab, var(--ember) 30%, var(--border)) !important; }
+.customer-card .label, .customer-stat .label { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; color: var(--text-3) !important; }
+.customer-card .value { font-family: var(--font-body) !important; letter-spacing: -0.02em !important; font-weight: 700 !important; }
+.empty { border-radius: 18px !important; padding: 44px 24px !important; text-align: center; background: var(--cs-grad-soft) !important; border: 1px dashed var(--border) !important; box-shadow: none !important; }
+.empty-title { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.015em !important; font-size: 19px !important; font-weight: 700 !important; }
+.empty-desc { font-size: 14px !important; color: var(--text-2) !important; max-width: 420px; margin: 6px auto 18px !important; line-height: 1.5; }
+.empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.trial-chip { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 12.5px !important; font-weight: 600 !important; }
+.trend-label, .rev-month-label, .heatmap-label, .bar-row .name { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; }
 </style>
 </body>
 </html>
