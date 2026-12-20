@@ -7295,7 +7295,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-schedule">
     <div class="page-header">
       <span class="section-tag">Schedule</span>
-      <h1 class="page-title">WEEK AT A GLANCE</h1>
+      <h1 class="page-title">Week at a glance</h1>
       <div class="page-controls">
         <div class="date-nav">
           <button class="date-nav-btn" onclick="navWeek(-1)" aria-label="Previous week">
@@ -7332,7 +7332,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-calendar">
     <div class="page-header">
       <span class="section-tag">Calendar</span>
-      <h1 class="page-title">BOOKED HOURS</h1>
+      <h1 class="page-title">Booked hours</h1>
       <div class="page-controls">
         <div class="date-nav">
           <button class="date-nav-btn" onclick="navMonth(-1)" aria-label="Previous month">
@@ -7348,7 +7348,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </div>
         <div class="calendar-stats">
           <div class="calendar-stat">
-            <div class="label">Booked</div>
+            <div class="label">Booked this month</div>
             <div class="value" id="monthHours">0H</div>
           </div>
           <div class="calendar-stat">
@@ -7378,7 +7378,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-courts">
     <div class="page-header">
       <span class="section-tag">Courts</span>
-      <h1 class="page-title">COURT AVAILABILITY</h1>
+      <h1 class="page-title">Court availability</h1>
       <p class="courts-desc">A live look at every court for the selected day. Empty cells show open windows, ember blocks show games, neutral blocks show practices.</p>
       <div class="courts-hint">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11.5a2.5 2.5 0 015 0V14"/><path d="M14 16V8.5a2.5 2.5 0 00-5 0V14"/><path d="M19 11.5a2.5 2.5 0 00-5 0V14"/><path d="M19 14a7 7 0 01-14 0v-4"/></svg>
@@ -7423,12 +7423,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-revenue">
     <div class="page-header">
       <span class="section-tag">Revenue</span>
-      <h1 class="page-title">EARNINGS</h1>
+      <h1 class="page-title">Earnings</h1>
       <div class="page-controls">
         <div class="revenue-period" id="revenuePeriod">
-          <button data-period="week" class="active">This Week</button>
-          <button data-period="month">This Month</button>
-          <button data-period="all">All Time</button>
+          <button data-period="week" class="active">This week</button>
+          <button data-period="month">This month</button>
+          <button data-period="all">All time</button>
         </div>
         <button class="btn-ghost no-print" onclick="window.print()" style="padding:10px 16px;font-size:11px" aria-label="Print earnings report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:6px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -7472,7 +7472,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-pending">
     <div class="page-header">
       <span class="section-tag">Inbox</span>
-      <h1 class="page-title">PENDING REQUESTS</h1>
+      <h1 class="page-title">Booking requests</h1>
     </div>
 
     <div class="pending-stats" id="pendingStats"></div>
@@ -7509,7 +7509,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-history">
     <div class="page-header">
       <span class="section-tag">Archive</span>
-      <h1 class="page-title">BOOKING HISTORY</h1>
+      <h1 class="page-title">Booking history</h1>
       <div class="page-controls history-controls">
         <div class="seg" id="historyRange">
           <button class="seg-btn" data-range="7">7 Days</button>
@@ -7548,7 +7548,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   <section class="view" id="view-customers">
     <div class="page-header">
       <span class="section-tag">Customers</span>
-      <h1 class="page-title">CUSTOMER LIST</h1>
+      <h1 class="page-title">Customers</h1>
       <div class="page-controls">
         <input type="search" class="form-input" id="customerSearch" placeholder="Search by name, phone, or email" style="max-width:340px" oninput="renderCustomers()" />
         <div class="seg" id="customerSort">
@@ -7889,7 +7889,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           </div>
           <div class="form-field">
             <span class="form-label">Booking Page Look</span>
-            <select class="form-input" id="sPublicTheme">
+            <select class="form-input form-select" id="sPublicTheme">
               <option value="light">Light (clean, white)</option>
               <option value="dark">Dark</option>
             </select>
@@ -8111,7 +8111,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           </div>
           <div class="form-field full">
             <span class="form-label">Auto-Lock After Idle</span>
-            <select class="form-input" id="sAutoLock">
+            <select class="form-input form-select" id="sAutoLock">
               <option value="0">Off — never auto-lock</option>
               <option value="2">2 minutes</option>
               <option value="5">5 minutes</option>
@@ -10364,7 +10364,7 @@ function renderPaymentChip(b) {
   // delegation) so we can stop propagation BEFORE the parent .schedule-card's
   // inline onclick="openModal(...)" fires. Otherwise clicking the chip would
   // also open the booking edit modal.
-  return `<button class="pay-chip" type="button" onclick="event.stopPropagation(); cyclePaymentStatus('${esc(b.id)}')" data-status="${esc(status)}" style="--chip-color:${meta.color};--chip-dim:${meta.dim}" title="Click to cycle: ${PAYMENT_STATUSES.map(s => PAYMENT_META[s].label).join(' → ')}" aria-label="Payment status: ${esc(meta.label)}. Click to change.">${esc(meta.short)}</button>`;
+  return `<button class="pay-chip" type="button" onclick="event.stopPropagation(); cyclePaymentStatus('${esc(b.id)}')" data-status="${esc(status)}" style="--chip-color:${meta.color};--chip-dim:${meta.dim}" title="Click to cycle: ${PAYMENT_STATUSES.map(s => PAYMENT_META[s].label).join(' → ')}" aria-label="Payment status: ${esc(meta.label)}. Click to change.">${esc(meta.label)}</button>`;
 }
 
 // ============================================================
@@ -11130,15 +11130,15 @@ const DAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','
 
 function formatMonthYear(iso) {
   const d = fromISO(iso);
-  return `${MONTHS[d.getMonth()].toUpperCase()} ${d.getFullYear()}`;
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 function formatLongDate(iso) {
   const d = fromISO(iso);
-  return `${DAYS_FULL[d.getDay()].toUpperCase()}, ${MONTHS_SHORT[d.getMonth()].toUpperCase()} ${d.getDate()}`;
+  return `${DAYS_FULL[d.getDay()]}, ${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
 }
 function formatShortDate(iso) {
   const d = fromISO(iso);
-  return `${MONTHS_SHORT[d.getMonth()].toUpperCase()} ${d.getDate()}, ${d.getFullYear()}`;
+  return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 }
 function formatWeekRange(weekStartISO) {
   const start = fromISO(weekStartISO);
@@ -11146,9 +11146,9 @@ function formatWeekRange(weekStartISO) {
   end.setDate(start.getDate() + 6);
   const sameMonth = start.getMonth() === end.getMonth();
   if (sameMonth) {
-    return `${MONTHS_SHORT[start.getMonth()].toUpperCase()} ${start.getDate()} – ${end.getDate()}`;
+    return `${MONTHS_SHORT[start.getMonth()]} ${start.getDate()} – ${end.getDate()}`;
   }
-  return `${MONTHS_SHORT[start.getMonth()].toUpperCase()} ${start.getDate()} – ${MONTHS_SHORT[end.getMonth()].toUpperCase()} ${end.getDate()}`;
+  return `${MONTHS_SHORT[start.getMonth()]} ${start.getDate()} – ${MONTHS_SHORT[end.getMonth()]} ${end.getDate()}`;
 }
 
 function timeToMinutes(t) {
@@ -11604,9 +11604,9 @@ function renderCard(b) {
       </div>
       <div class="card-title">${titleHTML}</div>
       <div class="card-info">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(pbRange(b.start, b.end))}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc((court && court.loc) || '')}</span>
-        ${b.coach ? `<span class="sep">·</span><span>${esc(b.coach)}</span>` : ''}
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(pbHours(durationHours(b.start, b.end)))}</span>
+        ${court && court.loc ? `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(court.loc)}</span>` : ''}
+        ${b.coach && b.coach !== b.title ? `<span>${esc(b.coach)}</span>` : ''}
         ${renderPaymentChip(b)}
       </div>
       ${b.notes ? `<div style="font-size:11px;color:var(--text-3);font-style:italic;margin-top:5px;padding:0 2px">"${esc(b.notes)}"</div>` : ''}
@@ -11688,9 +11688,9 @@ function renderSchedule() {
     return `
       <div class="day-group">
         <div class="day-label">
-          <div class="day-name ${isToday ? 'today' : ''}">${esc(dayName.toUpperCase())}</div>
+          <div class="day-name ${isToday ? 'today' : ''}">${esc(dayName)}</div>
           <div class="day-num ${isToday ? 'today' : ''}">${dateObj.getDate()}</div>
-          <div class="day-month">${MONTHS_SHORT[dateObj.getMonth()].toUpperCase()}</div>
+          <div class="day-month">${MONTHS_SHORT[dateObj.getMonth()]}</div>
         </div>
         <div class="day-events">
           ${byDate[d].map(b => renderCard(b)).join('')}
@@ -11917,7 +11917,7 @@ function renderCalendar() {
   const games = monthBookings.filter(b => b.type === 'game').length;
   const practices = monthBookings.filter(b => b.type === 'practice').length;
 
-  document.getElementById('monthHours').textContent = `${totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1)}H`;
+  document.getElementById('monthHours').textContent = `${Number(totalHours.toFixed(1))} hrs`;
   document.getElementById('monthGames').textContent = games;
   document.getElementById('monthPractices').textContent = practices;
 
@@ -11955,8 +11955,8 @@ function renderCalendar() {
           ${events.length > 0 ? `<div class="cal-day-count">${hours % 1 === 0 ? hours : hours.toFixed(1)}H</div>` : ''}
         </div>
         <div class="cal-events">
-          ${showEvents.map(e => `<div class="cal-event ${e.type === 'game' ? 'game' : ''}">${esc(e.start)} ${esc(shortTitle(e))}</div>`).join('')}
-          ${more > 0 ? `<div class="cal-event-more">+${more} MORE</div>` : ''}
+          ${showEvents.map(e => `<div class="cal-event ${e.type === 'game' ? 'game' : ''}">${esc(pbTime(e.start))} ${esc(shortTitle(e))}</div>`).join('')}
+          ${more > 0 ? `<div class="cal-event-more">+${more} more</div>` : ''}
         </div>
       </div>
     `;
@@ -11997,11 +11997,11 @@ function renderDayPanel() {
             <div class="panel-event-top">
               <div class="panel-event-meta">
                 <span class="type ${b.type === 'game' ? 'game' : ''}">${b.type === 'game' ? 'Game' : 'Practice'}</span>
-                · Court ${esc(b.court)}
+                · ${esc(((courtById(b.court) || {}).name) || ('Court ' + b.court))}
               </div>
               <div class="panel-event-time">
-                <div class="start">${esc(b.start)}</div>
-                <div class="end">${esc(b.end)}</div>
+                <div class="start">${esc(pbTime(b.start))}</div>
+                <div class="end">to ${esc(pbTime(b.end))}</div>
               </div>
             </div>
             <div class="panel-event-title">${esc(getDisplayTitle(b))}</div>
@@ -17293,7 +17293,7 @@ function toggleSharePreview() {
   window.renderCard = function(b) {
     let html = window._origRenderCard_v12(b);
     // Inject share button just before the closing </div> of .card-info
-    const shareBtn = `<button class="card-share-btn" onclick="event.stopPropagation();shareNative(${JSON.stringify(b.id)})" title="Share booking" aria-label="Share booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .87h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></button>`;
+    const shareBtn = `<button class="card-share-btn" onclick="event.stopPropagation();shareNative(${JSON.stringify(b.id)})" title="Share booking" aria-label="Share booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>`;
     html = html.replace(/<\/div>\s*$/, `${shareBtn}</div>`);
     return html;
   };
@@ -23678,5 +23678,182 @@ body.cs-public .pb-pop { animation: pbPop .5s var(--ease-out) both .1s; }
   sync();
 })();
 </script>
+<style id="r4-ui">
+/* ============================================================
+   ROUND 4: one calm UI language across the owner app
+   Sentence-case labels in the body font, one refined accent gradient,
+   softer cards, and lighter controls. Theme-aware through the theme vars.
+   ============================================================ */
+:root {
+  --cs-grad: linear-gradient(135deg,
+    color-mix(in oklab, var(--ember) 78%, #fff) 0%,
+    var(--ember) 52%,
+    color-mix(in oklab, var(--ember) 80%, #000) 100%);
+  --cs-grad-soft: linear-gradient(135deg,
+    color-mix(in oklab, var(--ember) 10%, var(--surface)) 0%,
+    var(--surface) 70%);
+  --cs-shadow-card: 0 1px 2px rgba(20, 16, 10, 0.04), 0 8px 24px rgba(20, 16, 10, 0.05);
+  --cs-shadow-btn: 0 6px 18px color-mix(in oklab, var(--ember) 26%, transparent);
+}
+:root[data-theme="ember"], :root[data-theme="midnight"], :root[data-theme="court"], :root[data-theme="mono"],
+:root[data-theme="crimson"], :root[data-theme="royal"], :root[data-theme="forest"], :root[data-theme="sunset"],
+:root[data-theme="cobalt"], :root[data-theme="gold"], :root[data-theme="slate"], :root[data-theme="volt"],
+:root[data-theme="sangria"], :root[data-theme="arctic"] {
+  --cs-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- type: titles and labels speak in sentences ---------- */
+.page-title {
+  font-family: var(--font-body) !important; text-transform: none !important;
+  font-size: clamp(26px, 3vw, 32px) !important; font-weight: 700 !important;
+  letter-spacing: -0.025em !important; line-height: 1.15 !important;
+}
+.section-tag, .form-label, .stat-label, .stat-chip-delta, .date-nav-label, .card-meta,
+.seg-btn, select.select, .section-link, .revenue-card .label, .revenue-card .delta,
+.cust-stat-card .lbl, .cal-header > div, .day-name, .day-month, .settings-tab,
+.history-month-label, .court-util-label, .day-panel-label, .pay-chip, .walkin-badge,
+.pending-no-proof, .court-tag, .date-tag, .age-tag, .settings-help, .footer {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.section-tag { font-size: 12.5px !important; font-weight: 600 !important; color: var(--ember) !important; opacity: 1 !important; }
+.section-tag::before { display: none !important; }
+.form-label { font-size: 12.5px !important; font-weight: 600 !important; color: var(--text-2) !important; }
+.settings-help { font-size: 12.5px !important; line-height: 1.5 !important; color: var(--text-3) !important; }
+.seg-btn { font-size: 13px !important; font-weight: 600 !important; }
+select.select { font-size: 13.5px !important; font-weight: 600 !important; }
+.section-link { font-size: 13px !important; font-weight: 600 !important; color: var(--text-2) !important; }
+.section-link:hover { color: var(--ember) !important; }
+.section-title { text-transform: none !important; letter-spacing: -0.015em !important; }
+.date-nav-label { font-size: 12px !important; color: var(--text-3) !important; }
+.date-nav-value, .date-nav .value { font-family: var(--font-body) !important; letter-spacing: -0.01em !important; text-transform: none !important; }
+
+/* ---------- buttons: one gradient, sentence case ---------- */
+body:not(.cs-public) .btn-primary {
+  background: var(--cs-grad) !important;
+  box-shadow: var(--cs-shadow-btn) !important;
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 600 !important;
+  border-radius: 11px !important;
+}
+body:not(.cs-public) .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+body:not(.cs-public) .btn-ghost {
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 600 !important;
+  border-radius: 11px !important; background: var(--surface) !important;
+}
+body:not(.cs-public) .btn-ghost:hover { border-color: var(--border-strong) !important; }
+.fab-new { background: var(--cs-grad) !important; box-shadow: var(--cs-shadow-btn) !important; }
+.pending-card-actions .approve, .pending-actions .approve, .settings-save, .modal-save, .btn-save {
+  background: var(--cs-grad) !important; color: #fff !important; border: none !important;
+}
+.pending-card-actions button, .pending-card-actions a {
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 13.5px !important; font-weight: 600 !important;
+}
+
+/* ---------- cards: softer, lighter, shadow instead of heavy borders ---------- */
+.schedule-card, .stat, .revenue-card, .revenue-panel, .customer-card, .pending-page-card,
+.cust-stat-card, .day-panel, .calendar-grid, .pending-stat {
+  border-color: var(--border-soft) !important;
+  box-shadow: var(--cs-shadow-card) !important;
+  border-radius: 14px !important;
+}
+.schedule-card { background: var(--surface) !important; padding: 16px 18px !important; }
+.schedule-card::before { width: 3px !important; border-radius: 3px; top: 14px !important; bottom: 14px !important; }
+.schedule-card:hover { transform: translateY(-1px) !important; border-color: var(--border) !important; }
+.card-top { margin-bottom: 6px !important; align-items: flex-start !important; }
+.card-meta { font-size: 12.5px !important; font-weight: 500; gap: 6px !important; }
+.card-meta .court { color: var(--text-2) !important; font-weight: 600; }
+.card-title { font-size: 16px !important; letter-spacing: -0.01em; }
+.card-info { gap: 6px 14px !important; font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 13px !important; color: var(--text-3) !important; align-items: center; margin-top: 8px !important; padding-right: 34px; }
+.card-info svg { width: 13px !important; height: 13px !important; }
+.card-share-btn { position: absolute !important; right: 12px; bottom: 12px; width: 30px !important; height: 30px !important; border-radius: 9px !important; color: var(--text-3) !important; }
+.card-share-btn:hover { background: var(--surface-2) !important; color: var(--text) !important; }
+.card-share-btn svg { width: 15px !important; height: 15px !important; }
+.pay-chip {
+  min-height: 0 !important; min-width: 0 !important; height: auto !important;
+  padding: 3px 10px !important; font-size: 12px !important; font-weight: 600 !important;
+  border-radius: 999px !important; line-height: 1.4 !important;
+}
+.walkin-badge { font-size: 11px !important; }
+
+/* Schedule day column: calmer date stack */
+.day-name { font-size: 12.5px !important; font-weight: 600 !important; color: var(--text-3) !important; }
+.day-name.today { color: var(--ember) !important; }
+.day-num { font-family: var(--font-body) !important; font-weight: 700 !important; font-size: 34px !important; letter-spacing: -0.03em !important; line-height: 1.05 !important; }
+.day-num.today { background: var(--cs-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.day-month { font-size: 12.5px !important; color: var(--text-3) !important; }
+
+/* Stats and money: body font numbers, tabular */
+.stat-value, .revenue-card .value, .cust-stat-card .val, .pending-stat .val, .pending-amount-block .amount {
+  font-family: var(--font-body) !important; font-weight: 700 !important;
+  letter-spacing: -0.025em !important; font-variant-numeric: tabular-nums;
+}
+.revenue-card .label, .cust-stat-card .lbl { font-size: 13px !important; font-weight: 500 !important; color: var(--text-3) !important; }
+.revenue-card .delta { font-size: 12.5px !important; }
+.pending-amount-block .amount { color: var(--text) !important; font-size: 20px !important; }
+
+/* Calendar: light out-of-month days, softer grid */
+.cal-header > div { font-size: 12px !important; font-weight: 600 !important; color: var(--text-3) !important; }
+.cal-day.other-month { background: color-mix(in oklab, var(--text) 3%, transparent) !important; }
+.cal-day.other-month .cal-day-num { color: var(--text-muted, var(--text-3)) !important; opacity: 0.55; }
+.cal-day-num { font-family: var(--font-body) !important; font-weight: 600 !important; }
+.cal-day.today { box-shadow: inset 0 0 0 2px var(--ember) !important; }
+
+/* Forms and settings */
+.form-input, .form-select, .form-textarea { border-radius: 10px !important; }
+.settings-tab { font-size: 13.5px !important; font-weight: 600 !important; }
+.settings-tab.active { background: color-mix(in oklab, var(--ember) 10%, transparent) !important; color: var(--text) !important; }
+
+/* Stats row under the top bar */
+.stat-chip-value { font-family: var(--font-body) !important; letter-spacing: -0.02em !important; }
+.stat-chip-delta { font-size: 11.5px !important; color: var(--text-3) !important; }
+
+/* Today header sits on a soft gradient panel */
+.ov-today {
+  margin-top: 22px; padding: 26px 28px !important; border-radius: 18px;
+  background: var(--cs-grad-soft);
+  border: 1px solid var(--border-soft); box-shadow: var(--cs-shadow-card);
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) { .ov-today { padding: 20px 18px !important; margin-top: 14px; border-radius: 16px; } }
+
+/* Page header spacing */
+.page-header { padding-top: 28px !important; }
+@media (max-width: 720px) { .page-title { font-size: 24px !important; } .day-num { font-size: 28px !important; } }
+.section-tag { padding-left: 0 !important; }
+.date-nav-label .small { font-family: var(--font-body) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-3) !important; }
+.date-nav-label .big { font-family: var(--font-body) !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+.day-panel-date { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+/* One type voice everywhere in the owner app: the body font, normal case.
+   Zero-specificity, so the specific rules above still set sizes and tracking. */
+:where(main .view, main .view *:not(svg):not(path):not(kbd),
+       #settingsOverlay, #settingsOverlay *:not(svg):not(path),
+       #modalOverlay, #modalOverlay *:not(svg):not(path)) {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+/* Every accent gradient in the app uses the same calm, single-hue blend. */
+:root[data-theme] { --gradient-ember: var(--cs-grad); }
+:where(main .view) :is(.value, .val, .amount, .trend-amount) { font-variant-numeric: tabular-nums; }
+.calendar-stat .label { font-size: 12.5px !important; color: var(--text-3) !important; }
+.calendar-stat .value { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.revenue-period button { font-size: 13px !important; font-weight: 600 !important; }
+.revenue-panel-title { letter-spacing: -0.01em; }
+.revenue-panel-title .meta { font-size: 12px !important; color: var(--text-3) !important; font-weight: 500 !important; }
+.panel-event { border-radius: 12px !important; background: var(--surface) !important; border-color: var(--border-soft) !important; }
+.panel-event-meta { font-size: 12.5px !important; color: var(--text-3) !important; }
+.panel-event-time .start { font-weight: 700 !important; font-size: 16px !important; letter-spacing: -0.01em !important; }
+.panel-event-time .end { font-size: 12px !important; color: var(--text-3) !important; }
+.cal-event { font-size: 11px !important; font-weight: 600 !important; border-radius: 6px !important; }
+.modal-title, .modal h2, .settings-title { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.015em !important; font-weight: 700 !important; }
+@media (max-width: 480px) {
+  /* Tiny calendar cells: a dot per booking instead of unreadable text */
+  .cal-event { font-size: 0 !important; height: 5px !important; padding: 0 !important; margin-top: 3px !important; border-radius: 3px !important; overflow: hidden; }
+  .cal-event-more { font-size: 9px !important; }
+}
+</style>
 </body>
 </html>
