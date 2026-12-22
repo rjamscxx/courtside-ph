@@ -898,10 +898,10 @@ function showStatus(msg, type) {
   try {
     if (!/^https:$/.test(location.protocol)) return;
     if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/rest/v1/page_views', {
+    fetch('https://qmeoieuecmmrtzkgxiad.supabase.co/rest/v1/page_views', {
       method: 'POST',
       headers: {
-        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q',
+        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc',
         'Content-Type': 'application/json', 'Prefer': 'return=minimal'
       },
       body: JSON.stringify({
