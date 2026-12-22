@@ -1,0 +1,13 @@
+{
+  "name": "courtside-e2e",
+  "private": true,
+  "description": "Playwright end-to-end tests for Courtside (booking page, owner app, layout at 8 screen widths)",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

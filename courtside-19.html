@@ -8828,7 +8828,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <div class="onboard-foot">
       <button class="btn-ghost" id="onboardBack" type="button">Back</button>
       <div class="onboard-foot-spacer"></div>
-      <button class="btn-secondary" id="onboardSkip" type="button" data-action="dismiss-onboarding">Skip Setup</button>
+      <button class="btn-secondary" id="onboardSkip" type="button" data-action="dismiss-onboarding">Skip setup</button>
       <button class="btn-primary" id="onboardNext" type="button">Continue
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
@@ -8961,7 +8961,10 @@ function getSec() {
 function setSec(sec) { return storage.set(SEC_KEY, sec); }
 function genSalt() {
   const arr = new Uint8Array(16);
-  (crypto.getRandomValues || (() => arr))(arr);
+  // Round 10 fix: call getRandomValues on crypto itself. The old unbound call threw
+  // "Illegal invocation" in real browsers, so a PIN set in the setup wizard was never saved.
+  if (window.crypto && typeof crypto.getRandomValues === 'function') crypto.getRandomValues(arr);
+  else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
   return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
 }
 async function hashPin(pin, salt) {
@@ -9175,7 +9178,8 @@ function genTrialToken() {
   // 10-char token, URL-safe, ~57 bits of entropy — fine for an opt-in trial.
   // Not a security token — anyone with the URL can use it. That's by design.
   const bytes = new Uint8Array(8);
-  (crypto.getRandomValues || (() => bytes))(bytes);
+  if (window.crypto && typeof crypto.getRandomValues === 'function') crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
   // Base32-ish: drop confusable chars (0/O, 1/I/L)
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   return Array.from(bytes, b => A[b % A.length]).join('');
@@ -10478,6 +10482,10 @@ function dismissOnboarding() {
     save();
   }
   audit('onboarding.dismiss', { atStep: __onboard.steps[__onboard.step] });
+  if (window.__csGuideAfterSetup && typeof showOnboardingGuide === 'function') {
+    window.__csGuideAfterSetup = false;
+    setTimeout(showOnboardingGuide, 900);
+  }
 }
 function renderOnboardStep() {
   const body = document.getElementById('onboardBody');
@@ -10497,10 +10505,10 @@ function renderOnboardStep() {
   skip.style.display = stepName === 'done' ? 'none' : 'inline-flex';
 
   if (stepName === 'welcome') {
-    next.innerHTML = `Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+    next.innerHTML = `Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
       <div class="onboard-step-tag">Welcome</div>
-      <div class="onboard-step-title">WELCOME TO<br>COURTSIDE.</div>
+      <div class="onboard-step-title">Welcome to Courtside.</div>
       <div class="onboard-step-desc">
         Let's get your venue set up in about a minute. We'll cover branding, your first court,
         and security. You can change anything later in <strong>Settings</strong>.
@@ -10515,7 +10523,7 @@ function renderOnboardStep() {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
       <div class="onboard-step-tag">Step 1 of 3 · Brand</div>
-      <div class="onboard-step-title">NAME YOUR VENUE.</div>
+      <div class="onboard-step-title">Name your venue.</div>
       <div class="onboard-step-desc">This appears in the topbar, on receipts, and on the public booking page.</div>
       <div class="onboard-field">
         <label for="obBrandName">Brand / Organization</label>
@@ -10540,7 +10548,7 @@ function renderOnboardStep() {
     next.innerHTML = `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     body.innerHTML = `
       <div class="onboard-step-tag">Step 2 of 3 · Court</div>
-      <div class="onboard-step-title">YOUR FIRST COURT.</div>
+      <div class="onboard-step-title">Your first court.</div>
       <div class="onboard-step-desc">Set up one court to start. You can add more in <strong>Settings → Courts &amp; Rates</strong>.</div>
       <div class="onboard-field">
         <label for="obCourtName">Court Name</label>
@@ -10556,10 +10564,10 @@ function renderOnboardStep() {
       </div>
     `;
   } else if (stepName === 'security') {
-    next.innerHTML = `Finish Setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`;
+    next.innerHTML = `Finish setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`;
     body.innerHTML = `
       <div class="onboard-step-tag">Step 3 of 3 · Security</div>
-      <div class="onboard-step-title">LOCK IT DOWN.</div>
+      <div class="onboard-step-title">Lock it down.</div>
       <div class="onboard-step-desc">Pick a PIN to keep the admin app private. Leave blank to skip — you can set one later in Settings → Security.</div>
       <div class="onboard-field">
         <label for="obPin">Admin PIN (4-6 digits)</label>
@@ -10585,7 +10593,7 @@ function renderOnboardStep() {
     const cur = d.currency || '₱';
     body.innerHTML = `
       <div class="onboard-step-tag">All set</div>
-      <div class="onboard-step-title">YOU'RE READY<br>TO RUN THE FLOOR.</div>
+      <div class="onboard-step-title">You're ready to run the floor.</div>
       <div class="onboard-step-desc">Here's what we configured:</div>
       <div class="onboard-summary">
         <div>· Brand: <strong>${esc(d.brandName || 'COURTSIDE')}</strong>${d.venueName ? ' · <strong>' + esc(d.venueName) + '</strong>' : ''}</div>
@@ -10650,12 +10658,16 @@ function finishOnboarding() {
       const t = document.getElementById('bookedFlashText');
       if (t) {
         const orig = t.textContent;
-        t.textContent = "LET'S RUN THE FLOOR.";
+        t.textContent = "Let's run the floor.";
         showBookedMoment();
         setTimeout(() => { t.textContent = orig; }, 1400);
       }
     } catch (_) {}
     toast('Setup complete — welcome aboard', 'success');
+    if (window.__csGuideAfterSetup && typeof showOnboardingGuide === 'function') {
+      window.__csGuideAfterSetup = false;
+      setTimeout(showOnboardingGuide, 1600);
+    }
   }, 480);
 }
 async function commitOnboarding() {
@@ -21889,6 +21901,9 @@ window.csSync = (function () {
 
   function showOnboardingGuide() {
     if (localStorage.getItem(SHOWN_KEY) === '1') return;
+    // Round 10: never open the guide on top of the setup wizard; it waits until setup is done.
+    var wiz = document.getElementById('onboardOverlay');
+    if (wiz && wiz.classList.contains('open')) { window.__csGuideAfterSetup = true; return; }
     _openGuide();
     localStorage.setItem(SHOWN_KEY, '1');
   }
@@ -24562,6 +24577,37 @@ body:has(.cs-more-sheet.open) :is(.fab-new, .fab-walkin) { display: none !import
   .pending-checkbox::after { content: ''; position: absolute; inset: -12px; }
   .recur-toggle { position: relative; }
   .recur-toggle::after { content: ''; position: absolute; inset: -12px; }
+}
+
+/* ---------- Round 10: setup wizard fits small phones, calm sentence-case titles ---------- */
+.onboard-step-title { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.02em !important; font-weight: 700 !important; line-height: 1.15 !important; }
+.onboard-foot { flex-wrap: wrap; gap: 8px !important; }
+.onboard-foot button { min-height: 44px; }
+@media (max-width: 480px) {
+  .onboard-foot #onboardNext { order: -1; flex: 1 1 100%; justify-content: center; }
+  .onboard-foot #onboardSkip, .onboard-foot #onboardBack { flex: 1 1 0; justify-content: center; }
+  .onboard-foot-spacer { display: none; }
+  .onboard-foot #onboardBack[style*="hidden"] { display: none; }
+}
+
+/* History filters wrap instead of pushing the page wider on tablets */
+#view-history .filter-group, #view-history .page-controls { flex-wrap: wrap !important; min-width: 0; row-gap: 8px; }
+#view-history #historySearch { min-width: 0 !important; flex: 1 1 200px; max-width: 100%; }
+
+/* Wide screens: give the menu a little more room so its last item is never cut */
+@media (min-width: 1200px) { .nav-btn { padding-left: 9px !important; padding-right: 9px !important; } }
+@media (min-width: 1600px) { .topbar-inner { max-width: 1560px !important; } }
+/* Walk-in form fits the smallest phones */
+@media (max-width: 380px) {
+  #walkinOverlay .modal, .walkin-modal { width: calc(100vw - 16px) !important; max-width: calc(100vw - 16px) !important; margin: 0 auto !important; }
+  #walkinOverlay .form-grid, #walkinOverlay .walkin-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #walkinOverlay .form-field, #walkinOverlay .form-input, #walkinOverlay .form-select { min-width: 0 !important; max-width: 100% !important; }
+}
+
+/* Requests filters wrap on small phones instead of hiding the first and last choice */
+@media (max-width: 480px) {
+  #view-pending .seg { flex-wrap: wrap !important; overflow: visible !important; width: 100%; }
+  #view-pending .seg-btn { flex: 1 1 auto; }
 }
 </style>
 </body>
