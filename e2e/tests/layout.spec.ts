@@ -57,6 +57,9 @@ test.describe('layout @desktop-only', () => {
       await audit(page, 'setup wizard: welcome', problems);
       await page.locator('#onboardNext').click();
       await audit(page, 'setup wizard: venue', problems);
+      await page.evaluate(() => { dismissOnboarding(); showOnboardingGuideForce(); });
+      await audit(page, 'owner guide', problems);
+      await page.evaluate(() => hideOnboardingGuide());
       expect(problems, problems.join('\n')).toEqual([]);
     });
 

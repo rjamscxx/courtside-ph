@@ -7015,63 +7015,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
      JS removes it from DOM after animation completes (~3.7s).
 ══════════════════════════════════════════ -->
 <div id="introSplash" aria-hidden="true">
-
-  <!-- Generic top-down court: works for Basketball · Tennis · Volleyball
-       Pickleball · Badminton · Soccer · Football                          -->
-  <div class="intro-court-logo">
-    <svg class="intro-court-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Court logo">
-      <defs>
-        <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%"   stop-color="#fb923c"/>
-          <stop offset="45%"  stop-color="#f97316"/>
-          <stop offset="100%" stop-color="#dc2626"/>
-        </linearGradient>
-      </defs>
-      <!-- Outer boundary -->
-      <rect class="ic ic-outer"   x="3"   y="3"  width="194" height="114" rx="3"
-            fill="none" stroke="url(#ig)" stroke-width="2.5"/>
-      <!-- Center (half-court) line -->
-      <line class="ic ic-cline"   x1="100" y1="3" x2="100" y2="117"
-            stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Center circle (tip-off / service) -->
-      <circle class="ic ic-ccircle" cx="100" cy="60" r="18.5"
-              fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Left key / paint / penalty area -->
-      <rect class="ic ic-lkey"    x="3"   y="30" width="40"  height="60"
-            fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Left free-throw / service arc (bulges right into court) -->
-      <path class="ic ic-larc"    d="M43,42 A18,18 0 0,1 43,78"
-            fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Right key / paint / penalty area -->
-      <rect class="ic ic-rkey"    x="157" y="30" width="40"  height="60"
-            fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Right free-throw / service arc (bulges left into court) -->
-      <path class="ic ic-rarc"    d="M157,42 A18,18 0 0,0 157,78"
-            fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Center spot -->
-      <circle class="ic ic-dot"   cx="100" cy="60" r="3" fill="url(#ig)"/>
-      <!-- Left goal / basket marker -->
-      <circle class="ic ic-ldot"  cx="11"  cy="60" r="4"
-              fill="none" stroke="url(#ig)" stroke-width="1.5"/>
-      <!-- Right goal / basket marker -->
-      <circle class="ic ic-rdot"  cx="189" cy="60" r="4"
-              fill="none" stroke="url(#ig)" stroke-width="1.5"/>
+  <!-- Round 11: a short, light opening. A brand tile with the court drawing itself, then the name. -->
+  <div class="cs-splash-tile">
+    <svg class="intro-court-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect class="ic ic-outer" x="3" y="3" width="194" height="114" rx="10" fill="none" stroke="#fff" stroke-width="7"/>
+      <line class="ic ic-cline" x1="100" y1="3" x2="100" y2="117" stroke="#fff" stroke-width="5"/>
+      <circle class="ic ic-ccircle" cx="100" cy="60" r="20" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect class="ic ic-lkey" x="3" y="32" width="38" height="56" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect class="ic ic-rkey" x="159" y="32" width="38" height="56" fill="none" stroke="#fff" stroke-width="5"/>
     </svg>
   </div>
-
-  <div class="intro-brand">COURTSIDE</div>
-  <div class="intro-tagline">Multi-Sport Court Management</div>
-
-  <div class="intro-sports">
-    <span>Basketball</span>
-    <span>Tennis</span>
-    <span>Volleyball</span>
-    <span>Pickleball</span>
-    <span>Badminton</span>
-    <span>Soccer</span>
-    <span>Football</span>
-  </div>
-
+  <div class="intro-brand">Courtside</div>
+  <div class="intro-tagline">Court bookings, made simple</div>
 </div>
 <!-- /introSplash -->
 
@@ -8390,7 +8345,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     <aside class="guide-sidebar">
       <div class="gsb-head">
         <div>
-          <div class="gsb-brand">COURT<span>SIDE</span></div>
+          <div class="gsb-brand">Courtside</div>
           <div class="gsb-brand-sub">Owner Guide</div>
         </div>
         <button class="gsb-close" onclick="hideOnboardingGuide()" aria-label="Close guide">
@@ -8431,8 +8386,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
         <!-- HERO -->
         <div class="guide-hero">
-          <div class="guide-hero-tag">Step-by-Step Owner Guide</div>
-          <h1>YOUR COMPLETE <em>OPERATIONS MANUAL.</em></h1>
+          <div class="guide-hero-tag">Step by step</div>
+          <h1>Your complete <em>owner guide</em></h1>
           <p>Follow the steps in order your first week, then use this as a reference. Tap <strong>?</strong> in the top bar to reopen anytime. This guide covers every feature — from first login to running a fully automated booking operation.</p>
         </div>
 
@@ -8459,7 +8414,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <div class="gstep"><div class="gstep-n">1</div><div><h4>Open Settings (⚙ gear icon, top right)</h4><p>All venue config lives here. Tap the gear icon at any time.</p></div></div>
             <div class="gstep"><div class="gstep-n">2</div><div><h4>Venue Name</h4><p>Set your official venue name — this is what customers see on the public booking page and in confirmation emails.</p></div></div>
             <div class="gstep"><div class="gstep-n">3</div><div><h4>Sport(s) &amp; Operating Hours</h4><p>Choose your sport(s) — Badminton, Basketball, Pickleball, etc. Set your Timeline Start and End hours (e.g., 6:00 AM–10:00 PM). The schedule view only shows this window.</p></div></div>
-            <div class="gstep"><div class="gstep-n">4</div><div><h4>Theme (optional)</h4><p>Settings → Appearance lets you switch color themes. The default dark/ember theme is optimized for bright outdoor use on phones.</p></div></div>
+            <div class="gstep"><div class="gstep-n">4</div><div><h4>Theme (optional)</h4><p>Settings → Appearance lets you switch color themes. The default is the light theme; Ember is a dark option for evening use.</p></div></div>
           </div>
         </div>
 
@@ -8718,7 +8673,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       <!-- FOOTER -->
       <div class="guide-footer">
         <div class="guide-footer-note">Tap <kbd>?</kbd> in the top bar anytime to reopen this guide.</div>
-        <button class="guide-done-btn" onclick="hideOnboardingGuide()">Got it — let's go! →</button>
+        <button class="guide-done-btn" onclick="hideOnboardingGuide()">Got it</button>
       </div>
     </div><!-- /guide-main -->
   </div><!-- /guide-modal -->
@@ -16015,8 +15970,12 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       if (detectMode() !== 'admin') { splash.style.display = 'none'; return; }
     } catch(e) { splash.style.display = 'none'; return; }
-    // Remove from DOM after CSS fade-out finishes (3.1s delay + 0.55s duration + buffer)
-    setTimeout(function() { try { splash.remove(); } catch(_) {} }, 3800);
+    // Round 11: show once per browser tab session, and keep it short (gone after about 1.6 s)
+    try {
+      if (sessionStorage.getItem('cs.splash.seen') === '1') { splash.remove(); return; }
+      sessionStorage.setItem('cs.splash.seen', '1');
+    } catch (_) {}
+    setTimeout(function() { try { splash.remove(); } catch(_) {} }, 1700);
   })();
 
   // === iOS Safari viewport height fallback for browsers without dvh support ===
@@ -24609,6 +24568,53 @@ body:has(.cs-more-sheet.open) :is(.fab-new, .fab-walkin) { display: none !import
   #view-pending .seg { flex-wrap: wrap !important; overflow: visible !important; width: 100%; }
   #view-pending .seg-btn { flex: 1 1 auto; }
 }
+
+/* ---------- Round 11: opening splash, light and short ---------- */
+#introSplash { background: var(--bg, #faf8f4) !important; gap: 18px !important; animation: introFadeOut .35s ease-in 1.25s forwards !important; }
+:root[data-theme="ember"] #introSplash { background: #0b0a09 !important; }
+.cs-splash-tile { width: 88px; height: 88px; border-radius: 26px; background: var(--cs-grad, linear-gradient(135deg,#fb923c,#ea580c)); display: grid; place-items: center; box-shadow: 0 18px 44px color-mix(in oklab, var(--ember, #f97316) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.28); opacity: 0; transform: scale(.92); animation: csSplashTile .45s cubic-bezier(.22,1,.36,1) .05s forwards; }
+.cs-splash-tile .intro-court-svg { width: 58px; height: auto; }
+.cs-splash-tile .ic-outer   { stroke-dasharray: 640; stroke-dashoffset: 640; animation: courtDraw .5s ease-out .2s forwards; }
+.cs-splash-tile .ic-cline   { stroke-dasharray: 120; stroke-dashoffset: 120; animation: courtDraw .25s ease-out .45s forwards; }
+.cs-splash-tile .ic-ccircle { stroke-dasharray: 130; stroke-dashoffset: 130; animation: courtDraw .3s ease-out .5s forwards; }
+.cs-splash-tile .ic-lkey, .cs-splash-tile .ic-rkey { stroke-dasharray: 190; stroke-dashoffset: 190; animation: courtDraw .3s ease-out .55s forwards; }
+#introSplash .intro-brand { font-family: var(--font-body) !important; font-size: 28px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; text-transform: none !important; color: var(--text, #1c1917) !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; animation: introBrandIn .4s cubic-bezier(.22,1,.36,1) .45s forwards !important; transform: translateY(8px); }
+#introSplash .intro-tagline { font-size: 13.5px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-3, #78716c) !important; margin-top: -10px; animation: introFadeIn .35s ease-out .65s forwards !important; }
+@keyframes csSplashTile { to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  #introSplash, #introSplash * { animation-duration: .01s !important; animation-delay: 0s !important; }
+  #introSplash { animation: introFadeOut .2s ease-in .6s forwards !important; }
+}
+
+/* ---------- Round 11: owner guide, readable light pages ---------- */
+.guide-overlay { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.guide-main, .guide-content { background: var(--bg) !important; }
+.guide-sidebar { background: var(--surface) !important; border-right-color: var(--cs-hair, var(--border)) !important; }
+.gsb-brand { font-family: var(--font-body) !important; font-size: 17px !important; font-weight: 700 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--text) !important; }
+.gsb-brand-sub, .gsb-sec-label, .guide-hero-tag, .gpart-badge, .gsec-tag, .gcl, .gcheat-head, .gstep-n, .gsb-sn, .guide-footer-note {
+  font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+.gsb-sec-label { font-size: 12px !important; font-weight: 600 !important; color: var(--text-3) !important; }
+.gsb-link { font-size: 13.5px !important; min-height: 40px; border-radius: 10px !important; }
+.guide-hero { background: radial-gradient(ellipse 70% 60% at 0% 0%, color-mix(in oklab, var(--ember) 12%, transparent), transparent 60%), var(--bg) !important; border-bottom-color: var(--cs-hair, var(--border)) !important; }
+.guide-hero-tag { font-size: 12.5px !important; font-weight: 600 !important; }
+.guide-hero h1, .gsec h2 { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: -0.02em !important; font-weight: 700 !important; line-height: 1.15 !important; color: var(--text) !important; }
+.guide-hero h1 { font-size: clamp(26px, 4vw, 34px) !important; }
+.guide-hero h1 em { background: var(--cs-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.gsec h2 { font-size: 22px !important; margin-bottom: 6px !important; }
+.gpart-badge { font-size: 12px !important; font-weight: 600 !important; border-radius: 999px !important; padding: 5px 12px !important; }
+.gsec-tag { font-size: 12.5px !important; font-weight: 600 !important; }
+.gsec { border-bottom-color: var(--cs-hair, var(--border-soft)) !important; }
+.gsec-desc, .gstep p, .gstep ul { color: var(--text-2) !important; font-size: 14px !important; }
+.gstep h4 { font-size: 14.5px !important; }
+.gstep-n { font-size: 12px !important; background: var(--surface) !important; border-color: var(--cs-hair, var(--border-strong)) !important; }
+.gcallout { border-radius: 14px !important; padding: 14px 16px !important; color: var(--text-2) !important; }
+.gcl { font-size: 12px !important; }
+.gcheat-card { border-radius: 14px !important; background: var(--surface) !important; border-color: var(--cs-hair, var(--border)) !important; overflow: hidden; }
+.gcheat-head { font-size: 12.5px !important; font-weight: 700 !important; }
+.gcheat-val { font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.guide-footer { background: color-mix(in oklab, var(--bg) 86%, transparent) !important; -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-top-color: var(--cs-hair, var(--border)) !important; }
+.guide-done-btn { white-space: nowrap; padding-left: 22px !important; padding-right: 22px !important; background: var(--cs-grad) !important; border-radius: 12px !important; min-height: 44px; font-family: var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; }
 </style>
 </body>
 </html>

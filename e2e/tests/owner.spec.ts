@@ -81,3 +81,28 @@ test('a customer request shows up for the owner and can be approved', async ({ p
   await owner.evaluate(() => setView('schedule'));
   await expect(owner.locator('#view-schedule')).toContainText('Miguel Santos');
 });
+
+test('owner guide is readable: dark text sits on a light page', async ({ page }) => {
+  await signUpOwner(page);
+  await page.evaluate(() => showOnboardingGuideForce());
+  const guide = page.locator('#guideOverlay');
+  await expect(guide).toBeVisible();
+  const lum = await page.evaluate(() => {
+    const rgb = (c: string) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    const L = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const bg = getComputedStyle(document.getElementById('guideOverlay')!).backgroundColor;
+    const h2 = getComputedStyle(document.querySelector('#guideContent .gsec h2')!).color;
+    return { bg: L(rgb(bg)), text: L(rgb(h2)) };
+  });
+  expect(lum.bg - lum.text).toBeGreaterThan(120);
+  await page.getByRole('button', { name: 'Got it' }).click();
+  await expect(guide).toBeHidden();
+});
+
+test('opening splash is short and shows once per visit', async ({ page }) => {
+  await page.goto('/courtside-19.html');
+  await expect(page.locator('#introSplash')).toBeAttached();
+  await expect(page.locator('#introSplash')).not.toBeAttached({ timeout: 2_500 });
+  await page.reload();
+  await expect(page.locator('#introSplash')).not.toBeAttached({ timeout: 500 });
+});
