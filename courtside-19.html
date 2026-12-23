@@ -9340,8 +9340,8 @@ function handleForgotPassword() {
     return;
   }
   err.textContent = '';
-  const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
-  fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/auth/v1/recover?redirect_to=' +
+  const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
+  fetch('https://qmeoieuecmmrtzkgxiad.supabase.co/auth/v1/recover?redirect_to=' +
         encodeURIComponent('https://courtside-ph.vercel.app/reset'), {
     method: 'POST',
     headers: { apikey: ANON_KEY, 'Content-Type': 'application/json' },
@@ -12623,8 +12623,8 @@ function applyMode() {
       document.body.classList.add('pb-light');
       const pb = document.getElementById('publicBody');
       if (pb) pb.innerHTML = '<div style="text-align:center;padding:56px 20px;color:var(--text-3)">Loading venue…</div>';
-      const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-      const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+      const SB_URL = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+      const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
       fetch(SB_URL + '/rest/v1/venue_public_config?user_id=eq.' + encodeURIComponent(remoteVId) + '&select=courts,config,booked_slots', {
         headers: { 'apikey': SB_ANON }
       }).then(r => r.ok ? r.json() : [])
@@ -15119,8 +15119,8 @@ function submitPublicBooking() {
   if (btn && btn.disabled) return; // already sending
   setBusy(true);
 
-  const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+  const SB_URL = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
   const rows = created.map(p => ({
     id: p.id, venue_id: REMOTE_VENUE_ID,
     court: p.court, date: p.date, start_time: p.start, end_time: p.end,
@@ -15506,7 +15506,7 @@ function verifyPaymentGroup(idsStr) {
 // this device may reach the cloud a few seconds after approval, so a "not your
 // customer" answer is retried once after the next sync. Never blocks the UI.
 function _postVenueEmail(fn, payload, anon, token, onOk) {
-  const send = (attempt) => fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/functions/v1/' + fn, {
+  const send = (attempt) => fetch('https://qmeoieuecmmrtzkgxiad.supabase.co/functions/v1/' + fn, {
     method: 'POST',
     headers: { apikey: anon, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -15527,7 +15527,7 @@ function sendBookingConfirmationEmail(booking) {
     let sess = null;
     try { sess = JSON.parse(localStorage.getItem('courtside.sb_session') || 'null'); } catch (_) {}
     if (!sess || !sess.access_token) return;  // confirmation emails need cloud sign-in
-    const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+    const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
     const fmt12 = (t) => {
       if (!t || !/^\d{1,2}:\d{2}/.test(t)) return t || '';
       const parts = t.split(':'); const h = +parts[0], m = +parts[1];
@@ -15558,7 +15558,7 @@ function sendBookingRejectionEmail(booking) {
     let sess = null;
     try { sess = JSON.parse(localStorage.getItem('courtside.sb_session') || 'null'); } catch (_) {}
     if (!sess || !sess.access_token) return;
-    const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+    const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
     const fmt12 = (t) => {
       if (!t || !/^\d{1,2}:\d{2}/.test(t)) return t || '';
       const parts = t.split(':'); const h = +parts[0], m = +parts[1];
@@ -21445,10 +21445,10 @@ body.cs-public .demo-banner { display: none !important; }
     if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
     if (sessionStorage.getItem('cs.pv')) return;
     sessionStorage.setItem('cs.pv', '1');
-    fetch('https://ljdcqoeleqtttzjpcwoi.supabase.co/rest/v1/page_views', {
+    fetch('https://qmeoieuecmmrtzkgxiad.supabase.co/rest/v1/page_views', {
       method: 'POST',
       headers: {
-        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q',
+        apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc',
         'Content-Type': 'application/json', 'Prefer': 'return=minimal'
       },
       body: JSON.stringify({
@@ -21474,8 +21474,8 @@ body.cs-public .demo-banner { display: none !important; }
 <script>
 window.csSync = (function () {
   'use strict';
-  var URL_BASE = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+  var URL_BASE = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
   var SESS_KEY = 'courtside.sb_session';
   var REV_KEY = 'courtside.sb_rev';
   var DEVICE_KEY = 'courtside.sb_device';
@@ -22134,8 +22134,8 @@ function exportCalendarICS() {
 // ── WEB PUSH NOTIFICATIONS ───────────────────────────────────────────────────
 var csPush = (function() {
   var VAPID_PUBLIC = 'BCdkgH9qPy7C0EXXupG1DX21j99FrE44nLhAtKd0jGwoL7Ab6Xb_LK3M-Mv4MkLAzrCG0aGXQ8yILXlM4y3dGmk';
-  var SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-  var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+  var SB_URL = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+  var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
 
   function urlB64ToUint8Array(b64) {
     var pad = '='.repeat((4 - b64.length % 4) % 4);
@@ -22355,8 +22355,8 @@ function renderShareSection() {
   // Load booking page view count for this venue
   var viewsEl = document.getElementById('shareViewsCount');
   if (viewsEl && sess.access_token) {
-    var SB_URL_S = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-    var SB_ANON_S = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+    var SB_URL_S = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+    var SB_ANON_S = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
     fetch(SB_URL_S + '/rest/v1/rpc/get_booking_page_views', {
       method: 'POST',
       headers: { 'apikey': SB_ANON_S, 'Authorization': 'Bearer ' + sess.access_token, 'Content-Type': 'application/json' },

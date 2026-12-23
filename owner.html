@@ -426,8 +426,8 @@ setInterval(() => { if (document.getElementById('console').style.display === 'bl
 // Sign in with the owner account; RLS + the plan-guard trigger mean
 // only app_owners can read all rows or change plans.
 // ============================================================
-const SB_URL = 'https://ljdcqoeleqtttzjpcwoi.supabase.co';
-const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqZGNxb2VsZXF0dHR6anBjd29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNTg2NTksImV4cCI6MjA5NjczNDY1OX0.xTCr66fPiz9E54DrnKta2pOIcFG2s-g9hKoMPnqFe3Q';
+const SB_URL = 'https://qmeoieuecmmrtzkgxiad.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtZW9pZXVlY21tcnR6a2d4aWFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDgzNzksImV4cCI6MjExMzUyNDM3OX0.ncbuBtgtGb5vELZbt3y2IrPep96LTtEP2l7c73T7PIc';
 const SB_TOK_KEY = 'courtside.owner.sb';
 
 function sbToken() { try { return JSON.parse(localStorage.getItem(SB_TOK_KEY) || 'null'); } catch (_) { return null; } }

@@ -1,7 +1,7 @@
 # Courtside PH — Database Schema
 
 **Project:** `courtside-ph` · region `ap-southeast-1` (Singapore) · Postgres 17
-**Project ref:** `ljdcqoeleqtttzjpcwoi` · URL `https://ljdcqoeleqtttzjpcwoi.supabase.co`
+**Project ref:** `qmeoieuecmmrtzkgxiad` · URL `https://qmeoieuecmmrtzkgxiad.supabase.co`
 
 ## Design in one sentence
 The app stays **local-first** and syncs **one JSON blob per venue** (`venue_state`); a database trigger automatically **shreds that blob into proper relational tables** on every sync. The blob is the *write model* (simple, conflict-safe). The tables are the *read model* (typed, indexed, queryable).
@@ -67,10 +67,10 @@ The app stays **local-first** and syncs **one JSON blob per venue** (`venue_stat
 ```bash
 # 1) Supabase dashboard > SQL Editor: paste supabase/migrations/0009_security_hardening.sql and Run
 # 2) Then deploy the four functions:
-npx supabase functions deploy confirm-request-email --no-verify-jwt --project-ref ljdcqoeleqtttzjpcwoi
-npx supabase functions deploy send-booking-push --no-verify-jwt --project-ref ljdcqoeleqtttzjpcwoi
-npx supabase functions deploy send-booking-email --project-ref ljdcqoeleqtttzjpcwoi
-npx supabase functions deploy send-rejection-email --project-ref ljdcqoeleqtttzjpcwoi
+npx supabase functions deploy confirm-request-email --no-verify-jwt --project-ref qmeoieuecmmrtzkgxiad
+npx supabase functions deploy send-booking-push --no-verify-jwt --project-ref qmeoieuecmmrtzkgxiad
+npx supabase functions deploy send-booking-email --project-ref qmeoieuecmmrtzkgxiad
+npx supabase functions deploy send-rejection-email --project-ref qmeoieuecmmrtzkgxiad
 ```
 
 ## Access: trial, plan and payment review (0010)
